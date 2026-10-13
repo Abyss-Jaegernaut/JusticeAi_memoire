@@ -1,0 +1,65 @@
+@startuml
+!include common.iuml
+skinparam sequence {
+  ParticipantBackgroundColor #F2F6FB
+  ParticipantBorderColor #2F5D8A
+  LifeLineBorderColor #8A97A8
+}
+title Diagramme de séquence — poser une question
+
+actor Utilisateur
+participant "Interface web" as UI
+participant "API Django" as API
+participant "Contrôle de quota" as Q
+participant "Moteur de recherche" as M
+database "ChromaDB / SQL" as DB
+participant "Reclasseur" as R
+participant "Fournisseur LLM" as L
+participant "Vérificateur\nde citations" as V
+participant "Reconnaissance\nvocale" as ASR
+participant "Traducteur" as T
+
+opt saisie vocale (dioula, baoulé ou agni)
+  Utilisateur -> UI : enregistre sa question
+  UI -> API : POST /api/voix {audio, langue}
+  API -> ASR : transcrire(audio, langue)
+  ASR --> API : texte + confiance
+  API -> T : vers_francais(texte, langue)
+  T --> API : question en français
+  API --> UI : transcription + question en français
+  Utilisateur -> UI : confirme ou corrige
+  note right of API : l'audio n'est pas conservé
+end
+Utilisateur -> UI : saisit ou valide sa question
+UI -> API : POST /api/chat {question, domaine?}
+API -> Q : vérifier(utilisateur ou IP)
+alt quota dépassé
+  Q --> API : refus
+  API --> UI : 429 + message clair
+else quota disponible
+  Q --> API : ok
+  API -> M : rechercher(question, domaine)
+  M -> DB : recherche vectorielle + BM25
+  DB --> M : candidats
+  M -> M : fusion RRF
+  M -> R : scorer(question, candidats)
+  R --> M : articles reclassés + scores
+  M --> API : résultats
+  alt meilleur score < seuil
+    API --> UI : abstention + avertissement légal
+  else sources suffisantes
+    API -> L : générer(question, articles retenus)
+    L --> API : réponse
+    API -> V : vérifier(réponse, articles retenus)
+    alt citation absente de la liste
+      V --> API : invalide
+      API --> UI : abstention (réponse non vérifiable)
+    else citations valides
+      V --> API : valide
+      API -> DB : enregistrer message, citations, usage
+      API --> UI : réponse + articles cités
+    end
+  end
+end
+UI --> Utilisateur : affiche la réponse ou le refus,\nles sources et l'avertissement légal
+@enduml

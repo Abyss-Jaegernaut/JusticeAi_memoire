@@ -1,0 +1,114 @@
+@startuml
+!include common.iuml
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F2F6FB
+  BorderColor #2F5D8A
+}
+hide empty methods
+title Diagramme de classes — modèle de données
+
+package "Comptes et usage" {
+  class Utilisateur {
+    +id : int
+    +nom_utilisateur : str
+    +email : str
+    +mot_de_passe_hash : str
+    +email_verifie : bool
+    +date_inscription : datetime
+  }
+  class Quota {
+    +plan : str
+    +questions_limite : int
+    +questions_utilisees : int
+    +debut_periode : date
+  }
+  class CleApi {
+    +empreinte : str
+    +libelle : str
+    +active : bool
+    +derniere_utilisation : datetime
+  }
+  class JournalUsage {
+    +operation : str
+    +tokens_entree : int
+    +tokens_sortie : int
+    +cout_usd : decimal
+    +date : datetime
+  }
+}
+
+package "Conversations" {
+  class Conversation {
+    +titre : str
+    +epinglee : bool
+    +creee_le : datetime
+    +modifiee_le : datetime
+  }
+  class Message {
+    +role : str
+    +contenu : text
+    +abstention : bool
+    +langue_saisie : str
+    +creee_le : datetime
+  }
+  class Citation {
+    +rang : int
+    +score_reclassement : float
+    +extrait : text
+  }
+}
+
+package "Corpus juridique" {
+  enum Domaine {
+    droit_travail
+    droit_foncier
+    droit_affaires
+  }
+  class Document {
+    +nom : str
+    +domaine : Domaine
+    +titre_general : str
+    +source_url : str
+    +date_publication : date
+    +version : str
+    +empreinte_sha256 : str
+    +date_collecte : datetime
+    +date_indexation : datetime
+  }
+  class Fragment {
+    +reference_complete : str
+    +numero_article : str
+    +titre / chapitre / section : str
+    +texte : text
+    +page : int
+    +id_vecteur : str
+    +est_abroge : bool
+    +date_abrogation : date
+  }
+  class Favori {
+    +note : text
+    +date_ajout : datetime
+  }
+  class Signalement {
+    +commentaire : text
+    +statut : str
+    +date : datetime
+  }
+}
+
+Utilisateur "1" -- "1" Quota
+Utilisateur "1" -- "0..*" CleApi
+Utilisateur "1" -- "0..*" JournalUsage
+Utilisateur "1" -- "0..*" Conversation
+Conversation "1" *-- "1..*" Message
+Message "1" *-- "0..*" Citation
+Citation "0..*" --> "1" Fragment
+Document "1" *-- "1..*" Fragment
+Document --> Domaine
+Fragment "0..*" --> "0..1" Fragment : remplacé par
+Utilisateur "1" -- "0..*" Favori
+Favori "0..*" -- "1" Fragment
+Utilisateur "1" -- "0..*" Signalement
+Signalement "0..*" -- "1" Fragment
+@enduml

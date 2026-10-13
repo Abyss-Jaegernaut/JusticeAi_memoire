@@ -1,0 +1,39 @@
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+.next/
+.vercel/
+
+# Données locales (jamais dans le dépôt)
+data/*
+!data/.gitkeep
+chroma_db/
+*.sqlite3
+
+# Audio : enregistrements de locuteurs (données personnelles)
+voice/**/*.wav
+voice/**/*.mp3
+voice/**/*.m4a
+voice/**/*.ogg
+voice/**/*.webm
+
+# Modèles téléchargés
+models/
+*.safetensors
+*.gguf
+
+# Éditeurs et système
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

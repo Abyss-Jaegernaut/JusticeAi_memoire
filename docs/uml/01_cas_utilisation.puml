@@ -1,0 +1,72 @@
+@startuml
+!include common.iuml
+left to right direction
+skinparam actorBorderColor #2F5D8A
+skinparam usecase {
+  BackgroundColor #F2F6FB
+  BorderColor #2F5D8A
+}
+skinparam rectangle {
+  BorderColor #8A97A8
+  BackgroundColor #FFFFFF
+}
+title Diagramme de cas d'utilisation — JusticeAi
+
+actor "Visiteur" as V
+actor "Utilisateur\ninscrit" as U
+actor "Administrateur" as A
+actor "Client API" as C
+actor "Fournisseur LLM\n<<système externe>>" as L
+
+V <|-- U
+
+rectangle "JusticeAi" {
+  usecase "Poser une question\njuridique" as UC1
+  usecase "Dicter sa question\n(dioula, puis baoulé et agni)" as UC20
+  usecase "Transcrire la voix\nen texte" as UC21
+  usecase "Traduire la question\nvers le français" as UC22
+  usecase "Confirmer ou corriger\nla transcription" as UC23
+  usecase "Retrouver les articles\npertinents" as UC2
+  usecase "Générer une réponse\ncitant ses sources" as UC3
+  usecase "Refuser de répondre\n(abstention)" as UC4
+  usecase "Vérifier le quota" as UC5
+  usecase "Consulter la\nbibliothèque" as UC6
+  usecase "Rechercher\nun article" as UC7
+  usecase "S'inscrire /\nse connecter" as UC8
+  usecase "Gérer ses\nconversations" as UC9
+  usecase "Gérer ses favoris" as UC10
+  usecase "Signaler un article\nabrogé" as UC11
+  usecase "Gérer ses clés API" as UC12
+  usecase "Interroger via l'API" as UC13
+  usecase "Ingérer un corpus" as UC14
+  usecase "Extraire le texte\n(OCR si scan)" as UC17
+  usecase "Traiter les\nsignalements" as UC15
+  usecase "Suivre usage, qualité\net budget LLM" as UC16
+}
+
+V --> UC1
+V --> UC20
+V --> UC6
+V --> UC7
+V --> UC8
+U --> UC9
+U --> UC10
+U --> UC11
+U --> UC12
+C --> UC13
+A --> UC14
+A --> UC15
+A --> UC16
+
+UC1 ..> UC2 : <<include>>
+UC1 ..> UC3 : <<include>>
+UC1 ..> UC5 : <<include>>
+UC4 .up.> UC1 : <<extend>>
+UC13 ..> UC1 : <<include>>
+UC20 .up.> UC1 : <<extend>>
+UC20 ..> UC21 : <<include>>
+UC20 ..> UC22 : <<include>>
+UC20 ..> UC23 : <<include>>
+UC14 ..> UC17 : <<include>>
+UC3 --> L
+@enduml

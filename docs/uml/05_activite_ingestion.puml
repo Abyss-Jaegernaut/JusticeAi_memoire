@@ -1,0 +1,41 @@
+@startuml
+!include common.iuml
+skinparam activity {
+  BackgroundColor #F2F6FB
+  BorderColor #2F5D8A
+  DiamondBackgroundColor #FFF7E6
+  DiamondBorderColor #B07A00
+}
+title Diagramme d'activité — ingestion d'un texte juridique
+
+start
+:L'administrateur dépose un PDF dans le dossier du domaine;
+:Calculer l'empreinte SHA-256\net lire les métadonnées (source, version);
+if (Même empreinte déjà indexée ?) then (oui)
+  :Ignorer le fichier\n(journal : déjà à jour);
+  stop
+else (non)
+endif
+:Extraire le texte du PDF;
+if (Texte suffisant ?) then (non)
+  :Lancer l'OCR local;
+  if (OCR exploitable ?) then (non)
+    :Mettre en revue manuelle\net journaliser l'échec;
+    stop
+  else (oui)
+  endif
+else (oui)
+endif
+:Détecter la structure\n(titres, chapitres, sections, articles);
+:Découper en fragments\n(un article = un fragment,\narticles longs scindés);
+if (Contrôle qualité réussi ?\n(numérotation continue, pas de fragment vide)) then (non)
+  :Mettre en revue manuelle;
+  stop
+else (oui)
+endif
+:Générer les embeddings;
+:Enregistrer les fragments (SQL)\net les vecteurs (ChromaDB);
+:Marquer les articles remplacés\nou abrogés quand l'information existe;
+:Produire le rapport d'ingestion\n(fragments créés, échecs);
+stop
+@enduml

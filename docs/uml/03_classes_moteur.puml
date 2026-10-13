@@ -1,0 +1,108 @@
+@startuml
+!include common.iuml
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F2F6FB
+  BorderColor #2F5D8A
+}
+hide empty attributes
+title Diagramme de classes — moteur de recherche et de réponse
+
+class ServiceQuestion {
+  +traiter(question, domaine?) : Reponse
+}
+class RouteurDomaine {
+  +detecter(question) : Domaine
+}
+class MoteurRecherche {
+  +rechercher(question, domaine) : List<Resultat>
+}
+interface Retriever {
+  +chercher(question, n) : List<Resultat>
+}
+class RechercheVectorielle
+class RechercheBM25
+class FusionRRF {
+  +k : int
+  +fusionner(listes) : List<Resultat>
+}
+class Reclasseur {
+  +scorer(question, resultats) : List<Resultat>
+}
+class PolitiqueAbstention {
+  +seuil : float
+  +doit_s_abstenir(resultats) : bool
+}
+class GenerateurReponse {
+  +generer(question, resultats) : str
+}
+interface ClientLLM {
+  +completer(prompt) : str
+}
+class ClientMuseGlimmer
+class ClientLocal
+class ClientDeepSeek
+interface ReconnaisseurVocal {
+  +transcrire(audio, langue) : Transcription
+}
+class ReconnaisseurDioula
+class ReconnaisseurBaoule
+class ReconnaisseurAgni
+class Transcription {
+  +texte : str
+  +langue : str
+  +confiance : float
+}
+class Traducteur {
+  +vers_francais(texte, langue) : str
+}
+class ServiceVoix {
+  +dicter(audio, langue) : Transcription
+  +confirmer(transcription) : str
+}
+class VerificateurCitations {
+  +verifier(texte, resultats) : bool
+}
+class Resultat {
+  +fragment : Fragment
+  +score : float
+}
+class Reponse {
+  +texte : str
+  +citations : List<Fragment>
+  +abstention : bool
+}
+class StockVectoriel {
+  +ajouter(vecteurs)
+  +rechercher(vecteur, n)
+}
+class Embedder {
+  +encoder(textes) : vecteurs
+}
+
+ServiceQuestion --> RouteurDomaine
+ServiceQuestion --> MoteurRecherche
+ServiceQuestion --> PolitiqueAbstention
+ServiceQuestion --> GenerateurReponse
+ServiceQuestion --> VerificateurCitations
+ServiceQuestion ..> Reponse : produit
+MoteurRecherche o-- "2" Retriever
+MoteurRecherche --> FusionRRF
+MoteurRecherche --> Reclasseur
+Retriever <|.. RechercheVectorielle
+Retriever <|.. RechercheBM25
+RechercheVectorielle --> StockVectoriel
+RechercheVectorielle --> Embedder
+GenerateurReponse --> ClientLLM
+ClientLLM <|.. ClientMuseGlimmer
+ClientLLM <|.. ClientLocal
+ClientLLM <|.. ClientDeepSeek
+ServiceVoix --> ReconnaisseurVocal
+ServiceVoix --> Traducteur
+ServiceVoix ..> Transcription : produit
+ServiceVoix ..> ServiceQuestion : alimente
+ReconnaisseurVocal <|.. ReconnaisseurDioula
+ReconnaisseurVocal <|.. ReconnaisseurBaoule
+ReconnaisseurVocal <|.. ReconnaisseurAgni
+MoteurRecherche ..> Resultat
+@enduml
