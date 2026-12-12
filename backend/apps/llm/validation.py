@@ -1,6 +1,6 @@
 """Contrôle de la réponse de l'IA : tout ce qui dépasse ce qu'on lui a
 fourni est refusé."""
-from rag.controle import valider_texte
+from apps.rag.controle import valider_texte
 
 STATUTS = {'reconnue', 'a_confirmer', 'hors_champ'}
 

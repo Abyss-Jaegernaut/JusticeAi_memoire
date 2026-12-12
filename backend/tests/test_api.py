@@ -7,12 +7,12 @@ from unittest import mock
 from django.core.cache import cache
 from django.test import SimpleTestCase, override_settings
 
-from api.protections import masquage_secours
-from api.services import service
-from ia.fournisseur import (ErreurIA, FournisseurChaine, FournisseurFactice, FournisseurGemini,
+from apps.api.protections import masquage_secours
+from apps.api.services import service
+from apps.llm.fournisseur import (ErreurIA, FournisseurChaine, FournisseurFactice, FournisseurGemini,
                             creer_chaine)
-from ia.validation import valider_reponse_ia
-from rag.controle import valider_texte
+from apps.llm.validation import valider_reponse_ia
+from apps.rag.controle import valider_texte
 
 
 class Base(SimpleTestCase):

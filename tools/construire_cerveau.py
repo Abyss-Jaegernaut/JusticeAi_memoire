@@ -25,9 +25,9 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / 'backend'))
 
-from rag.cerveau import DIMENSION, EncodeurSens, lire_table_pliage  # noqa: E402
-from rag.controle import valider_texte  # noqa: E402
-from rag.texte import Regles  # noqa: E402
+from apps.rag.cerveau import DIMENSION, EncodeurSens, lire_table_pliage  # noqa: E402
+from apps.rag.controle import valider_texte  # noqa: E402
+from apps.rag.texte import Regles  # noqa: E402
 
 CORPUS = RACINE / 'DOC FAIT AICHA/Monjuriste_Juridique/Contenus/corpus_rag_vbg_enfant_ci.json'
 SOURCES = RACINE / 'cerveau/sources'

@@ -29,8 +29,8 @@ INSTALLED_APPS = []
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.middleware.common.CommonMiddleware',
-    'api.protections.JournalSansContenu',
-    'api.protections.CorsDeDeveloppement',
+    'apps.api.protections.JournalSansContenu',
+    'apps.api.protections.CorsDeDeveloppement',
 ]
 ROOT_URLCONF = 'config.urls'
 WSGI_APPLICATION = 'config.wsgi.application'

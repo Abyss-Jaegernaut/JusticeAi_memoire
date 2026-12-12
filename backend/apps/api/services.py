@@ -4,9 +4,9 @@ import logging
 
 from django.conf import settings
 
-from ia.fournisseur import creer_chaine
-from rag.cerveau import Cerveau, EncodeurSens
-from rag.moteur import Moteur
+from apps.llm.fournisseur import creer_chaine
+from apps.rag.cerveau import Cerveau, EncodeurSens
+from apps.rag.moteur import Moteur
 
 journal = logging.getLogger('monjuriste')
 

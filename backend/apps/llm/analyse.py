@@ -3,7 +3,7 @@ problème, la réponse du moteur est rendue telle quelle : la personne ne voit
 jamais d'erreur."""
 import logging
 
-from rag import composeur
+from apps.rag import composeur
 
 from .consignes import CONSIGNES, SCHEMA, rediger_demande
 from .fournisseur import ErreurIA

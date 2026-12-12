@@ -4,7 +4,7 @@ from django.conf import settings
 from django.http import JsonResponse
 from ninja import Router
 
-from ia.analyse import enrichir
+from apps.llm.analyse import enrichir
 
 from .protections import appel_autorise, masquage_secours
 from .schemas import Requete

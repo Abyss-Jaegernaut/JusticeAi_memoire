@@ -3,7 +3,7 @@ from django.urls import path
 
 from ninja import NinjaAPI
 
-from api.routes import router
+from apps.api.routes import router
 
 # La documentation interactive n'est ouverte qu'en développement.
 api = NinjaAPI(title='Mon juriste', version='1', docs_url='/docs' if settings.DEBUG else None,

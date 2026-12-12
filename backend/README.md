@@ -5,7 +5,7 @@ journalisé. Plan complet : `docs/PLAN_RAG_DJANGO.md`.
 
 ```bash
 cd backend
-pip install -r requirements.txt
+pip install -r requirements/base.txt
 cp .env.exemple .env          # puis compléter
 python manage.py test tests   # tests, sans réseau
 python manage.py runserver    # http://127.0.0.1:8000/api/v1/sante
@@ -44,3 +44,14 @@ flutter build apk --release --split-per-abi --target-platform android-arm64 \
 
 En dehors de `127.0.0.1`, l'application n'accepte que le HTTPS. Dans
 l'application, il faut aussi activer le mode en ligne et donner son accord.
+
+## Organisation
+
+| Dossier | Role |
+|---|---|
+| config/ | reglages Django, URL, WSGI |
+| pps/api/ | routes (/api/v1/sante, /api/v1/analyser), protections, service |
+| pps/rag/ | moteur de recherche : mots, sens, controle des citations, composition |
+| pps/llm/ | fournisseurs d'IA interchangeables, consignes, validation de la sortie |
+| 	ests/ | tests sans reseau |
+| equirements/ | ase.txt (API), oice.txt (voix, environnement separe) |
