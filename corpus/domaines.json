@@ -3,18 +3,26 @@
  "domaines": {
   "travail": "travail",
   "protection sociale": "travail",
+  "civil": "civil",
+  "penal": "penal",
+  "famille": "famille",
   "foncier": "foncier",
   "affaires": "affaires"
  },
  "titres": {
   "travail": "Travail et protection sociale",
   "foncier": "Foncier",
-  "affaires": "OHADA et affaires"
+  "affaires": "OHADA et affaires",
+  "civil": "Droit civil",
+  "penal": "Droit penal",
+  "famille": "Famille, mariage et successions"
  },
  "domaine_force": {
   "pc-rci-decret-2021-28-administration-gestion-societes-etat": "affaires"
  },
  "exclus": [
+  "pc-nouveau-code-penal-2025-nouveau",
+  "ci-guide-etat-civil-mffe",
   "ci-loi-2015-532-travail",
   "pc-le-code-du-travail-ivoirien-13-05-17",
   "pc-loi-2015-532-rci-code-2015-travail",
