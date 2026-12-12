@@ -22,7 +22,8 @@ def erreur(code, message):
 def sante(request):
     s = service()
     return {'etat': 'ok', 'cerveau_version': s.cerveau.version, 'corpus_version': s.cerveau.corpus_version,
-            'modele_de_sens': s.moteur.encodeur is not None, 'ia': bool(s.ia)}
+            'modele_de_sens': s.moteur.encodeur is not None, 'ia': bool(s.ia),
+            'live': bool(getattr(settings, 'LIVE_ACTIF', False))}
 
 
 @router.post('analyser')

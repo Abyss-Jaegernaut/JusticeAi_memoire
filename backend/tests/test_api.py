@@ -33,6 +33,7 @@ class SansIATests(Base):
         self.assertEqual(r['etat'], 'ok')
         self.assertEqual(r['cerveau_version'], self.version)
         self.assertFalse(r['ia'])
+        self.assertFalse(r['live'])
 
     def test_propose_puis_repond_apres_confirmation(self):
         r = self.poster('Mon mari me frappe presque tous les soirs').json()

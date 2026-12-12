@@ -39,3 +39,12 @@ export async function lireDetails(articles: string[], services: string[]): Promi
   if (!r.ok) throw new ErreurApi(r.status, "Détails indisponibles.");
   return (await r.json()) as Details;
 }
+// Le mode Live (conversation vocale en direct) n'est propose que si le serveur l'a active.
+export async function liveDisponible(): Promise<boolean> {
+  try {
+    const r = await fetch("/api/v1/sante", { cache: "no-store" });
+    return r.ok && Boolean((await r.json()).live);
+  } catch {
+    return false;
+  }
+}
