@@ -37,3 +37,9 @@ Le registre est produit par `python tools/enregistrer_corpus.py`. Chaque fichier
 ## Etat de depart
 
 48 fichiers recus de la juriste de l'equipe (Mon juriste, violences basees sur le genre), 7 textes connus comme manquants. Le perimetre de JusticeAi est plus large : droit du travail, foncier et affaires (Actes uniformes OHADA) restent a collecter.
+## Textes trouves sur le PC et telechargements du 12/12/2026
+
+- `corpus/brut/08_PC_existant/` : 69 textes distincts retrouves dans d'anciens dossiers du projet (travail, protection sociale, foncier, OHADA, affaires). Origine inconnue : fiabilite « reproduction (origine a confirmer) », a comparer au Journal officiel avant de s'en servir comme source citee. Les cours et notes (par ex. Initiation au droit du travail) sont classes « non officiel ».
+- `corpus/brut/07_Telecharges/` : textes telecharges avec leur URL et leur date dans `sources.csv` (OHADA : societes, droit commercial general, suretes, cooperatives, procedures collectives, comptable, transport ; foncier rural).
+- Qualite d'extraction : `python -I tools/diagnostic_corpus.py <sortie.csv> <dossier>`. Les PDF « scan » n'ont pas de texte : il faut les passer a l'OCR avant d'en extraire les articles (Convention collective de 1977, loi 99-477, ordonnance 2019-636, decret 2022-986).
+- Pour regenerer le registre : `python -I tools/enregistrer_corpus.py`.
