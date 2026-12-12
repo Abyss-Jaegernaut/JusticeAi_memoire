@@ -46,7 +46,60 @@ def _index(version):
 
 
 def _resume(a):
-    return {'id': a['id'], 'reference': a['reference'], 'apercu': ' '.join(a['texte'].split())[:APERCU]}
+    plat = _TITRE.sub('', ' '.join(a['texte'].split())).strip()  # le titre de la partie suivante n'est pas le sujet de cet article
+    return {'id': a['id'], 'reference': a['reference'], 'apercu': plat[:APERCU]}
+
+
+_CLASSES = {'a': '[aàâä]', 'e': '[eéèêë]', 'i': '[iîï]', 'o': '[oôö]', 'u': '[uùûü]', 'c': '[cç]'}
+
+
+def _motif(mot):
+    return ''.join(_CLASSES.get(c, re.escape(c)) for c in mot)
+
+
+def _extrait(texte, mots):
+    """Un extrait centré sur le premier mot cherché, pour voir tout de suite de quoi parle l'article."""
+    plat = ' '.join(texte.split())
+    m = re.search('|'.join(_motif(x) for x in mots), plat, re.I) if mots else None
+    if not m:
+        return plat[:APERCU]
+    debut = max(0, m.start() - 50)
+    if debut:
+        espace = plat.rfind(' ', 0, debut)
+        debut = espace + 1 if espace != -1 else debut
+    return ('… ' if debut else '') + plat[debut:debut + APERCU + 30]
+
+
+_MOTS_TITRE = r'(?:LIVRE|TITRE|CHAPITRE|SECTION|SOUS[- ]SECTION|PARTIE)'
+_TITRE = re.compile(r"(" + _MOTS_TITRE + r"\s+(?:[IVXLC]+|\d+(?:ER|ÈRE)?|PREMIER|PREMIÈRE|UNIQUE|PRÉLIMINAIRE)\b(?:[\s:.\-–]+[A-ZÀ-ÖØ-Þ0-9'’ ,/()\-]{3,150})?)\s*$")
+_DECOUPE = re.compile(r"^(" + _MOTS_TITRE + r")\s+(\S+)\s*[:.\-–]*\s*(.*)$")
+
+
+def _sections(ids, articles):
+    """Les titres de parties (« Section 3 · Contrat stage… ») se trouvent à la fin de l'article qui les précède dans le texte brut."""
+    sortie = []
+    for k, i in enumerate(ids[:-1]):
+        fin = ' '.join(articles[i]['texte'].split())[-260:]
+        m = _TITRE.search(fin)
+        if not m:
+            continue
+        h = m.group(1).strip()
+        morceaux = []
+        for part in re.split(r'(?=\b' + _MOTS_TITRE + r'\s)', h):
+            part = part.strip()
+            if not part:
+                continue
+            d = _DECOUPE.match(part)
+            if d:
+                mot, num, reste = d.groups()
+                morceaux.append(mot.capitalize() + ' ' + num + (' · ' + reste.strip().capitalize() if reste.strip() else ''))
+            else:
+                morceaux.append(part.capitalize())
+        titre = ' › '.join(morceaux)
+        if sortie and sortie[-1]['titre'] == titre:
+            continue
+        sortie.append({'avant': ids[k + 1], 'titre': titre})
+    return sortie
 
 
 @router.get('')
@@ -66,7 +119,8 @@ def texte(request, doc: str):
     if not t:
         return JsonResponse({'erreur': 'texte inconnu'}, status=404)
     return {'id': t['id'], 'titre': t['titre'], 'domaine': t['domaine'],
-            'articles': [_resume(s.cerveau.article[i]) for i in t['ids']]}
+            'articles': [_resume(s.cerveau.article[i]) for i in t['ids']],
+            'sections': _sections(t['ids'], s.cerveau.article)}
 
 
 @router.get('article')
@@ -118,6 +172,15 @@ def recherche(request, q: str, domaine: str = '', doc: str = ''):
             else:
                 pts = 0
         if pts:
+            if mots:  # plus le mot revient et plus il est près du début de l'article, plus l'article parle du sujet
+                pts += min(sum(n.count(m) for m in mots), 6) * 0.25
+                debut = _norm(a['texte'][:160])
+                if all(m in debut for m in mots):
+                    pts += 1.5
+                elif any(m in debut for m in mots):
+                    pts += 0.5
+            if i.startswith(('ci-code-', 'ohada-')):
+                pts += 0.4
             scores[i] = pts
     if len(q.split()) >= 3 and not doc:  # question en langage courant : on ajoute la proximité de sens
         try:
@@ -136,5 +199,5 @@ def recherche(request, q: str, domaine: str = '', doc: str = ''):
         if empreinte in vus:
             continue
         vus.add(empreinte)
-        sortie.append({**_resume(a), 'loi': a['loi'], 'domaine': a.get('domaine', 'vbg')})
-    return {'resultats': sortie[:MAX_RESULTATS], 'total': len(sortie)}
+        sortie.append({**_resume(a), 'apercu': _extrait(a['texte'], mots), 'loi': a['loi'], 'domaine': a.get('domaine', 'vbg')})
+    return {'resultats': sortie[:MAX_RESULTATS], 'total': len(sortie), 'mots': mots}
