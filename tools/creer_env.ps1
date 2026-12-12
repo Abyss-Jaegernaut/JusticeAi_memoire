@@ -6,10 +6,14 @@
 # Ensuite, supprime ton fichier de cles si tu n'en as plus besoin.
 param(
     [Parameter(Mandatory = $true)][string]$Cles,
-    [string]$Sortie = (Join-Path (Join-Path (Split-Path -Parent $PSScriptRoot) 'backend') '.env'),
+    [string]$Sortie,
     [switch]$Forcer
 )
 $ErrorActionPreference = 'Stop'
+if (-not $Sortie) {
+    $scriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+    $Sortie = Join-Path (Join-Path (Split-Path -Parent $scriptDir) 'backend') '.env'
+}
 if ((Test-Path $Sortie) -and -not $Forcer) { throw "$Sortie existe deja : relance avec -Forcer pour le remplacer." }
 
 $k = [ordered]@{}
@@ -34,7 +38,7 @@ $lignes.Add('POSTGRES_DB=justiceai')
 $lignes.Add('POSTGRES_USER=justiceai')
 $lignes.Add('POSTGRES_PASSWORD=' + (Aleatoire 24))
 $lignes.Add('POSTGRES_HOST=127.0.0.1')
-$lignes.Add('POSTGRES_PORT=5433')
+$lignes.Add('POSTGRES_PORT=5434')
 $lignes.Add('# --- IA de reponse : Gemini d''abord, DeepSeek en secours ---')
 $lignes.Add('IA_FOURNISSEUR=gemini')
 $lignes.Add('IA_MODELE=gemini-3.5-flash-lite')
