@@ -3,6 +3,10 @@
   {
    "id": "coups_conjoint",
    "titre": "Coups du conjoint ou du concubin",
+   "cadre": {
+    "quand": "Violences physiques (coups, gifles, étranglement, blessures) commises par le conjoint, le concubin, le partenaire ou un ex, sur une personne adulte.",
+    "pas_quand": "La victime est un enfant (maltraitance). Seulement des menaces, sans coups (menaces). Seulement des insultes ou du contrôle (violences psychologiques). Rapport sexuel imposé (viol)."
+   },
    "danger_possible": true,
    "phrases_exemples": [
     "mon mari me bat",
@@ -99,6 +103,10 @@
   {
    "id": "menaces",
    "titre": "Menaces de mort ou de violences",
+   "cadre": {
+    "quand": "Menaces de mort ou de violences, dites, écrites ou envoyées, par quelqu'un (conjoint, ex, proche ou autre), sans coups racontés.",
+    "pas_quand": "Des coups ont été donnés par le conjoint (coups). La menace est seulement de mettre dehors (chassée du logement). Menace de diffuser des photos (non couvert)."
+   },
    "danger_possible": true,
    "phrases_exemples": [
     "il me menace de mort",
@@ -194,6 +202,10 @@
   {
    "id": "violences_psychologiques",
    "titre": "Violences morales et harcèlement du conjoint",
+   "cadre": {
+    "quand": "Violences morales répétées par le conjoint ou un ex : insultes, humiliations, rabaissement, isolement, surveillance, interdiction de sortir ou de voir sa famille, harcèlement.",
+    "pas_quand": "Des coups (coups du conjoint). Harcèlement au travail ou à l'école, ou par un inconnu en ligne (non couvert). Un enfant maltraité."
+   },
    "danger_possible": false,
    "phrases_exemples": [
     "mon mari m’insulte tout le temps",
@@ -274,6 +286,10 @@
   {
    "id": "viol_adulte",
    "titre": "Viol ou violences sexuelles sur une personne adulte",
+   "cadre": {
+    "quand": "Rapport ou acte sexuel imposé à une personne adulte, par n'importe qui, y compris le conjoint : viol, agression ou attouchements non voulus.",
+    "pas_quand": "La victime est mineure (violences sexuelles sur un enfant). Seulement des remarques ou propositions au travail (non couvert)."
+   },
    "danger_possible": true,
    "phrases_exemples": [
     "j’ai été violée",
@@ -377,6 +393,10 @@
   {
    "id": "violences_sexuelles_enfant",
    "titre": "Violences sexuelles sur un enfant",
+   "cadre": {
+    "quand": "Tout acte ou geste sexuel sur un enfant ou un mineur : attouchements, viol, inceste, exhibition, propositions sexuelles.",
+    "pas_quand": "La victime est adulte. L'excision (excision). Des coups sans geste sexuel (maltraitance)."
+   },
    "danger_possible": true,
    "phrases_exemples": [
     "un adulte a touché le sexe de mon enfant",
@@ -475,6 +495,10 @@
   {
    "id": "maltraitance_enfant",
    "titre": "Maltraitance ou privation de soins d’un enfant",
+   "cadre": {
+    "quand": "Un enfant ou un mineur (y compris une petite domestique) battu, brûlé, enfermé, affamé, privé de soins ou négligé.",
+    "pas_quand": "Geste sexuel (violences sexuelles sur un enfant). Excision. Mariage forcé. Seulement la pension impayée (pension)."
+   },
    "danger_possible": true,
    "phrases_exemples": [
     "les parents frappent leur enfant très fort",
@@ -562,6 +586,10 @@
   {
    "id": "mariage_force",
    "titre": "Mariage forcé ou précoce",
+   "cadre": {
+    "quand": "Une personne que l'on veut marier ou qu'on a mariée sans son accord, ou un mariage d'une personne mineure (coutumier, religieux ou civil).",
+    "pas_quand": "Une question sur le divorce ou sur les biens du mariage (non couvert)."
+   },
    "danger_possible": true,
    "phrases_exemples": [
     "ma famille veut me marier de force",
@@ -646,6 +674,10 @@
   {
    "id": "excision",
    "titre": "Excision et mutilations génitales",
+   "cadre": {
+    "quand": "Excision ou mutilation génitale féminine : prévue, tentée ou déjà faite, ou demande d'information pour l'empêcher.",
+    "pas_quand": "Une autre blessure sur un enfant (maltraitance)."
+   },
    "danger_possible": true,
    "phrases_exemples": [
     "ils veulent exciser ma fille",
@@ -716,6 +748,10 @@
   {
    "id": "chassee_logement",
    "titre": "Chassé·e du logement familial",
+   "cadre": {
+    "quand": "Une personne mise ou menacée d'être mise hors du logement du couple ou de la famille par le conjoint, la belle-famille ou des parents : serrure changée, affaires jetées, après une dispute, une séparation ou un décès.",
+    "pas_quand": "Un litige de loyer avec un propriétaire qui n'est pas de la famille (non couvert). Un partage d'héritage sans que personne soit mis dehors (non couvert)."
+   },
    "danger_possible": false,
    "phrases_exemples": [
     "il m’a mise à la porte",
@@ -804,6 +840,10 @@
   {
    "id": "pension_abandon",
    "titre": "Pension non payée ou abandon de famille",
+   "cadre": {
+    "quand": "Un conjoint ou un parent qui a quitté la famille ou ne participe plus aux dépenses : pension alimentaire non payée, enfants ou épouse laissés sans argent.",
+    "pas_quand": "Un salaire non payé par un employeur (non couvert). Une dette entre amis (non couvert). Des violences (autres fiches)."
+   },
    "danger_possible": false,
    "phrases_exemples": [
     "mon ex ne paie pas la pension de notre fils",
