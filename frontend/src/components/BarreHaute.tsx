@@ -1,5 +1,6 @@
 "use client";
 
+import { NUMERO_ECOUTE_VBG } from "@/config/vbg";
 import { choisirTheme, useTheme } from "@/lib/theme";
 
 export default function BarreHaute() {
@@ -22,8 +23,8 @@ export default function BarreHaute() {
         {theme === "dark" ? "☀" : "☾"}
       </button>
       <div className="barre-droite">
-        <a className="pastille-urgence" href="tel:1308" aria-label="Appeler le 1308, numéro gratuit">
-          <span aria-hidden="true">☎</span> 1308
+        <a className="pastille-urgence" href={`tel:${NUMERO_ECOUTE_VBG}`} aria-label={`Appeler le ${NUMERO_ECOUTE_VBG}, numéro gratuit`}>
+          <span aria-hidden="true">☎</span> {NUMERO_ECOUTE_VBG}
         </a>
         <button type="button" className="pastille-quitter" onClick={quitter}>Quitter</button>
       </div>

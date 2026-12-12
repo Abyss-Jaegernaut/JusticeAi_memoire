@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { SITUATIONS_VBG } from "@/config/vbg";
 import { analyser, ErreurApi } from "@/lib/api";
 import type { Reponse } from "@/lib/types";
 import BandeauUrgences from "./BandeauUrgences";
@@ -8,10 +9,7 @@ import BarreHaute from "./BarreHaute";
 import EauVivante from "./EauVivante";
 import Resultat from "./Resultat";
 
-const SITUATIONS = [
-  "Coups du conjoint", "Menaces", "Violences morales", "Violences sexuelles", "Enfant maltraité",
-  "Mariage forcé", "Excision", "Chassé du logement", "Pension non payée",
-];
+
 
 type Phase = "saisie" | "resultat";
 
@@ -65,7 +63,7 @@ export default function Accueil() {
               <p className="mj-body-secondary">Racontez ce qui se passe, avec vos mots. Rien n&apos;est enregistré.</p>
             </div>
             <ul className="chips" aria-label="Situations fréquentes">
-              {SITUATIONS.map((s) => (
+              {SITUATIONS_VBG.map((s) => (
                 <li key={s}>
                   <button type="button" className="chip" onClick={() => { setTexte(s); champ.current?.focus(); }}>{s}</button>
                 </li>

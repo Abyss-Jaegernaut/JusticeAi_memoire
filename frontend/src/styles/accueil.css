@@ -81,3 +81,7 @@
 .danger a { color: #fff; font-weight: 700; }
 .badge { display: inline-block; padding: 4px 10px; border-radius: var(--mj-radius-pill); background: var(--mj-advisory-badge-bg); color: var(--mj-secondary-text); font-size: 12px; }
 .recommencer { min-height: var(--mj-touch-min); border-radius: var(--mj-radius-pill); background: none; border: 1px solid var(--mj-border-input-8); color: var(--mj-secondary-text); }
+/* Articles cites : replies par defaut, le texte de loi s'ouvre au toucher */
+.articles { list-style: none; padding-left: 0; }
+.articles summary { min-height: var(--mj-touch-min); display: flex; align-items: center; cursor: pointer; }
+.articles blockquote { margin: var(--mj-space-sm) 0; padding-left: var(--mj-space-md); border-left: 2px solid var(--mj-border-input-8); white-space: pre-line; }

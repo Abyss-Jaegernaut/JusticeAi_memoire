@@ -30,3 +30,22 @@ export interface Contexte {
   reponses?: Record<string, string>;
   refus?: boolean;
 }
+export interface ArticleDetail {
+  id: string;
+  loi: string;
+  reference: string;
+  texte: string;
+  explication: string;
+  a_valider: boolean;
+}
+
+export interface ServiceDetail {
+  id: string;
+  nom: string;
+  numero: string | null;
+}
+
+export interface Details {
+  articles: ArticleDetail[];
+  services: ServiceDetail[];
+}

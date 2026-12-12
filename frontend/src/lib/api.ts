@@ -1,5 +1,5 @@
 import { masquer } from "./masquage";
-import type { Contexte, Reponse } from "./types";
+import type { Contexte, Details, Reponse } from "./types";
 
 export class ErreurApi extends Error {
   constructor(public code: number, message: string) { super(message); }
@@ -27,4 +27,15 @@ export async function analyser(texte: string, pour: "moi" | "proche", contexte: 
   if (r.status === 413) throw new ErreurApi(413, "Le texte est vide ou trop long.");
   if (!r.ok) throw new ErreurApi(r.status, "Une erreur est survenue. Réessayez.");
   return (await r.json()) as Reponse;
+}
+// Texte des articles et noms des services cités : n'envoie que des identifiants.
+export async function lireDetails(articles: string[], services: string[]): Promise<Details> {
+  const r = await fetch("/api/v1/details", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ cerveau_version: await versionCerveau(), articles, services }),
+  });
+  if (r.status === 409) versionCache = null;
+  if (!r.ok) throw new ErreurApi(r.status, "Détails indisponibles.");
+  return (await r.json()) as Details;
 }
