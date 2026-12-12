@@ -82,7 +82,15 @@ def traiter(tesseract, pdf, identifiant, dpi, psm):
     pages_txt, confiances, mots = [], [], 0
     with fitz.open(pdf) as doc:
         for page in doc:
-            lignes, conf, n = lire_page(tesseract, preparer(page, dpi), psm)
+            try:
+                lignes, conf, n = lire_page(tesseract, preparer(page, dpi), psm)
+            except subprocess.TimeoutExpired:
+                # page trop lourde : seconde tentative a resolution reduite, sinon page vide (comptee faible)
+                try:
+                    lignes, conf, n = lire_page(tesseract, preparer(page, max(150, dpi * 2 // 3)), psm)
+                except subprocess.TimeoutExpired:
+                    print('   page %d illisible (delai depasse) : %s' % (page.number + 1, identifiant))
+                    lignes, conf, n = [], 0.0, 0
             pages_txt.append('\n'.join(lignes))
             confiances.append(conf)
             mots += n
@@ -91,6 +99,18 @@ def traiter(tesseract, pdf, identifiant, dpi, psm):
     moyenne = sum(confiances) / len(confiances) if confiances else 0.0
     return {'id': identifiant, 'pages': len(pages_txt), 'mots': mots, 'confiance_moyenne': round(moyenne, 1),
             'pages_faibles': sum(c < CONFIANCE_FAIBLE for c in confiances)}
+
+
+def ajouter_rapport(res):
+    """Une ligne par texte, ecrite tout de suite : un plantage plus loin ne perd rien."""
+    OCR.mkdir(parents=True, exist_ok=True)
+    chemin = OCR / '_rapport.csv'
+    neuf = not chemin.exists() or chemin.stat().st_size == 0
+    with chemin.open('a', encoding='utf-8', newline='') as f:
+        w = csv.DictWriter(f, ['id', 'pages', 'mots', 'confiance_moyenne', 'pages_faibles'])
+        if neuf:
+            w.writeheader()
+        w.writerow(res)
 
 
 def main():
@@ -117,7 +137,7 @@ def main():
         with (RACINE / 'corpus' / 'texte' / '_rapport.csv').open(encoding='utf-8', newline='') as f:
             cibles = [r['id'] for r in csv.DictReader(f) if r['verdict'].startswith('scan')]
     # Deux copies identiques d'un meme scan : une seule lecture suffit.
-    vus, rapport = {}, []
+    vus = {}
     for identifiant in cibles:
         src = registre[identifiant]
         if src['sha256'] in vus:
@@ -126,14 +146,8 @@ def main():
             continue
         res = traiter(tesseract, RACINE / src['fichier_local'], identifiant, a.dpi, a.psm)
         vus[src['sha256']] = identifiant
-        rapport.append(res)
+        ajouter_rapport(res)
         print('%5.1f %% %3d p. %s' % (res['confiance_moyenne'], res['pages'], identifiant), flush=True)
-    OCR.mkdir(parents=True, exist_ok=True)
-    with (OCR / '_rapport.csv').open('a', encoding='utf-8', newline='') as f:
-        w = csv.DictWriter(f, ['id', 'pages', 'mots', 'confiance_moyenne', 'pages_faibles'])
-        if f.tell() == 0:
-            w.writeheader()
-        w.writerows(rapport)
     return 0
 
 
