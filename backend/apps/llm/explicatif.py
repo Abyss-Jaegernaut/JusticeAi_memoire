@@ -203,7 +203,7 @@ def _classement(moteur, requete, profondeur):
 
 def reformuler(service, texte):
     try:
-        sortie = service.ia.analyser(CONSIGNES_REQUETES, 'Texte de la personne :\n"""\n%s\n"""' % texte[:1200],
+        sortie = service.ia.analyser(CONSIGNES_REQUETES, 'Texte de la personne :\n"""\n%s\n"""' % texte[:3000],
                                      SCHEMA_REQUETES)
         requetes = sortie.get('requetes') if isinstance(sortie, dict) else None
         if isinstance(requetes, list):

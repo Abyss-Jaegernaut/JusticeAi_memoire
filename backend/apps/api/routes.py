@@ -1,6 +1,6 @@
 """Routes : état du serveur, analyse, détails (texte des articles et noms des
-services cités dans une réponse). Aucune route pour des documents, des photos, du son
-ou un historique."""
+services cités dans une réponse). Les documents et photos passent par /document (lecture sur place, rien de conservé) ;
+aucune route pour du son ou un historique."""
 from django.conf import settings
 from django.http import JsonResponse
 from ninja import Router
@@ -8,12 +8,14 @@ from ninja import Router
 from apps.llm.analyse import enrichir
 
 from .bibliotheque import router as routes_bibliotheque
+from .documents import router as routes_documents
 from .protections import appel_autorise
 from .schemas import DemandeDetails, Requete
 from .services import service
 
 router = Router()
 router.add_router('/bibliotheque', routes_bibliotheque)
+router.add_router('/document', routes_documents)
 
 
 def erreur(code, message):
@@ -35,18 +37,22 @@ def sante(request):
 def analyser(request, requete: Requete):
     if not appel_autorise(request):
         return erreur(429, 'trop d\'appels, réessayez dans une minute')
-    texte = requete.texte.strip()
-    if not texte or len(texte) > settings.TAILLE_MAX_TEXTE or len(requete.contexte.reponses) > 10:
+    question = requete.texte.strip()
+    document = requete.document.strip()[:settings.TAILLE_MAX_DOCUMENT]
+    if (not question and not document) or len(question) > settings.TAILLE_MAX_TEXTE or len(requete.contexte.reponses) > 10:
         return erreur(413, 'texte vide ou trop long')
+    # Un document joint (contrat, lettre, photo lue par l'OCR) s'ajoute à la question : le moteur lit le début, l'IA lit tout.
+    question = question or 'Que dit la loi sur ce document ?'
+    texte = '%s\n\nDocument joint :\n%s' % (question, document) if document else question
     s = service()
     if requete.cerveau_version != s.cerveau.version:
         return erreur(409, 'version du cerveau différente')
 
     contexte = requete.contexte
-    base = s.moteur.analyser(texte, pour=requete.pour, situation_id=contexte.situation_id,
+    base = s.moteur.analyser((question + '\n' + document[:1200]).strip() if document else texte, pour=requete.pour, situation_id=contexte.situation_id,
                              reponses=contexte.reponses, refus=contexte.refus)
     base['source'] = 'en_ligne'
-    if s.ia is None or s.cerveau.regles.est_politesse(texte):
+    if s.ia is None or s.cerveau.regles.est_politesse(question):
         return base
     return enrichir(s, texte, requete.pour, contexte, base)
 

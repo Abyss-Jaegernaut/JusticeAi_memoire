@@ -39,7 +39,8 @@ TEMPLATES = []
 USE_I18N = False
 TIME_ZONE = 'Africa/Abidjan'
 APPEND_SLASH = False
-DATA_UPLOAD_MAX_MEMORY_SIZE = 32 * 1024
+DATA_UPLOAD_MAX_MEMORY_SIZE = 96 * 1024
+TAILLE_MAX_DOCUMENT = int(os.environ.get('TAILLE_MAX_DOCUMENT', '12000'))
 
 CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}}
 

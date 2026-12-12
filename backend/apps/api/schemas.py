@@ -14,6 +14,7 @@ class Contexte(Schema):
 class Requete(Schema):
     cerveau_version: str
     texte: str
+    document: str = ''  # texte d'un document joint, déjà lu par /document
     pour: Literal['moi', 'proche'] = 'moi'
     contexte: Contexte = Contexte()
 
