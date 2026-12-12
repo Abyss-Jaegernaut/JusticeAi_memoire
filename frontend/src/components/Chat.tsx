@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { analyser, ErreurApi } from "@/lib/api";
 import { useSession, type Echange, type Pour } from "@/lib/session";
 import { CARTES } from "@/config/accueil";
+import { useDictee } from "@/lib/dictee";
 import { noterUsage } from "@/lib/reglages";
 import { Logo } from "./Coque";
-import { IcEnvoyer, IcOndes, IcPlus } from "./Icones";
+import { IcEnvoyer, IcMicro, IcOndes, IcPlus } from "./Icones";
 import Live from "./Live";
 import Resultat from "./Resultat";
 
@@ -20,6 +21,11 @@ export default function Chat() {
   const champ = useRef<HTMLTextAreaElement>(null);
   const zone = useRef<HTMLDivElement>(null);
   const fil = actif?.fil ?? [];
+  const [salut, setSalut] = useState("Bonjour");
+  const dictee = useDictee((t) => { setBrouillon(t); requestAnimationFrame(() => { if (champ.current) ajuster(champ.current); }); });
+
+  // Salutation selon l'heure de l'appareil.
+  useEffect(() => { const h = new Date().getHours(); setSalut(h >= 5 && h < 18 ? "Bonjour" : "Bonsoir"); }, []);
 
   // Descend au dernier message quand le fil change.
   useEffect(() => {
@@ -42,6 +48,7 @@ export default function Chat() {
   function envoyer() {
     const question = brouillon.trim();
     if (!question) return;
+    dictee.arreter();
     const { discussionId, echange } = ajouter(question, pour);
     setBrouillon("");
     if (champ.current) champ.current.style.height = "auto";
@@ -62,7 +69,8 @@ export default function Chat() {
           {fil.length === 0 ? (
             <div className="accueil">
               <Logo className="logo-grand" />
-              <h1>Comment puis-je vous aider ?</h1>
+              <h1>{salut}, comment puis-je vous aider ?</h1>
+              <p className="bienvenue">Décrivez votre situation avec vos mots, à l&apos;écrit ou à la voix : je vous explique ce que dit la loi ivoirienne et OHADA, article à l&apos;appui.</p>
             </div>
           ) : (
             <div className="fil" aria-live="polite" aria-label="Conversation">
@@ -108,14 +116,22 @@ export default function Chat() {
           <button type="button" className="rond" disabled title="Joindre un document ou une photo : bientôt" aria-label="Joindre un document, bientôt disponible"><IcPlus /></button>
           <label htmlFor="recit" className="visuellement-cache">Votre question</label>
           <textarea id="recit" ref={champ} value={brouillon} rows={1} maxLength={2000} autoComplete="off" spellCheck
-            placeholder="Posez votre question"
+            placeholder={dictee.ecoute ? "Je vous écoute…" : "Votre question…"}
             onChange={(ev) => { setBrouillon(ev.target.value); ajuster(ev.target); }}
             onKeyDown={(ev) => { if (ev.key === "Enter" && !ev.shiftKey && !ev.nativeEvent.isComposing) { ev.preventDefault(); if (!occupe) envoyer(); } }} />
+          {dictee.dispo && (
+            <button type="button" className={`rond micro${dictee.ecoute ? " ecoute" : ""}`} aria-pressed={dictee.ecoute}
+              onClick={() => (dictee.ecoute ? dictee.arreter() : dictee.demarrer(brouillon))}
+              aria-label={dictee.ecoute ? "Arrêter la dictée" : "Dicter ma question à la voix"} title={dictee.ecoute ? "Arrêter la dictée" : "Dicter à la voix"}>
+              <IcMicro />
+            </button>
+          )}
           <button type="button" className="live-bouton" onClick={() => setLive(true)} aria-label="Ouvrir le mode Live (voix)" title="Parler à Justice AI à voix haute">
             <IcOndes /><span>Live</span>
           </button>
           <button type="submit" className="envoyer" disabled={occupe || !brouillon.trim()} aria-label="Envoyer"><IcEnvoyer /></button>
         </form>
+        {dictee.erreur && <p className="mention erreur-dictee" role="alert">{dictee.erreur}</p>}
         <p className="mention">Justice AI peut se tromper : vérifiez les articles cités.</p>
       </div>
       {live && <Live onCouper={() => setLive(false)} />}

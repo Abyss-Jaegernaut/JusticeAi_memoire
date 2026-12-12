@@ -25,3 +25,5 @@ export const IcFermer = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M6
 export const IcReglages = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></Base>;
 
 export const IcEpingle = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M12 17v5M9 3h6l-1 6 3 3H7l3-3-1-6z" /></Base>;
+
+export const IcMicro = (p: SVGProps<SVGSVGElement>) => <Base {...p}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></Base>;
