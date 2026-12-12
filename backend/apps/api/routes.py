@@ -1,5 +1,6 @@
-"""Deux routes seulement : état du serveur et analyse. Aucune route pour des
-documents, des photos, du son ou un historique."""
+"""Trois routes : état du serveur, analyse et détails (texte des articles et noms des
+services cités dans une réponse). Aucune route pour des documents, des photos, du son
+ou un historique."""
 from django.conf import settings
 from django.http import JsonResponse
 from ninja import Router
@@ -7,7 +8,7 @@ from ninja import Router
 from apps.llm.analyse import enrichir
 
 from .protections import appel_autorise, masquage_secours
-from .schemas import Requete
+from .schemas import DemandeDetails, Requete
 from .services import service
 
 router = Router()
@@ -43,3 +44,25 @@ def analyser(request, requete: Requete):
     if s.ia is None or s.cerveau.regles.est_politesse(texte):
         return base
     return enrichir(s, texte, requete.pour, contexte, base)
+
+
+MAX_DETAILS = 20
+
+
+@router.post('details')
+def details(request, demande: DemandeDetails):
+    """Texte de loi et explication des articles cités, noms des services : la réponse de
+    /analyser ne porte que des identifiants. Ne reçoit rien de ce que la personne a écrit."""
+    if not appel_autorise(request):
+        return erreur(429, 'trop d\'appels, réessayez dans une minute')
+    if len(demande.articles) > MAX_DETAILS or len(demande.services) > MAX_DETAILS:
+        return erreur(413, 'trop d\'identifiants demandés')
+    c = service().cerveau
+    if demande.cerveau_version != c.version:
+        return erreur(409, 'version du cerveau différente')
+    articles = [{'id': a['id'], 'loi': a['loi'], 'reference': a['reference'], 'texte': a['texte'],
+                 'explication': a['explication'], 'a_valider': a['a_valider']}
+                for a in (c.article.get(i) for i in demande.articles) if a]
+    services = [{'id': i, 'nom': c.services[i]['nom'], 'numero': c.services[i].get('numero')}
+                for i in demande.services if i in c.services]
+    return {'articles': articles, 'services': services}

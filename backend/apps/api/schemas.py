@@ -1,4 +1,4 @@
-from typing import Dict, Literal, Optional
+from typing import Dict, List, Literal, Optional
 
 from ninja import Schema
 
@@ -16,3 +16,10 @@ class Requete(Schema):
     texte: str  # déjà masqué par l'application
     pour: Literal['moi', 'proche'] = 'moi'
     contexte: Contexte = Contexte()
+
+
+class DemandeDetails(Schema):
+    # Identifiants renvoyes par /analyser ; aucun texte de la personne n'est envoye ici.
+    cerveau_version: str
+    articles: List[str] = []
+    services: List[str] = []
