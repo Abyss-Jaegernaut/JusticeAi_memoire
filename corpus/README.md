@@ -52,3 +52,15 @@ Le registre est produit par `python tools/enregistrer_corpus.py`. Chaque fichier
 - Les PDF sans couche texte sont signales `scan : OCR necessaire` et ne produisent rien.
 - `corpus/texte/` reste hors de Git (voir `.gitignore`) : les fichiers se regenerent a partir de `corpus/brut/`, et l'origine de beaucoup de reproductions n'est pas confirmee.
 - Etat au 12/12/2026 : 81 textes lus, 7 060 articles, 19 scans en attente d'OCR.
+
+## Textes scannes (OCR local)
+
+Dix-neuf PDF sont des images sans texte. `tools/ocr_scans.py` les lit avec Tesseract (langue `fra`), en local : rien ne quitte la machine. Chaque page est rendue a 300 dpi, son fond est uniformise (OpenCV), puis lue. Le texte va dans `corpus/ocr/<id>.txt` (pages separees par un saut de page, fichiers ignores par git) et une ligne par texte dans `corpus/ocr/_rapport.csv` (pages, mots, confiance moyenne de Tesseract).
+
+    python -I tools/ocr_scans.py --verifier    # Tesseract et langue fra trouves ?
+    python -I tools/ocr_scans.py               # tous les scans signales par corpus/texte/_rapport.csv
+    python -I tools/ocr_scans.py --id <id>     # un seul texte
+
+Tesseract est cherche dans `--tesseract`, la variable `TESSERACT_CMD`, le PATH, puis `C:\Program Files\Tesseract-OCR` et `D:\Tesseract-OCR`. Si une page depasse le delai, elle est relue a resolution reduite, sinon laissee vide.
+
+Resultat du 12/12/2026 : 18 textes lus (le 19e est une copie identique de la convention collective de 1977), 211 pages, confiance moyenne par texte entre 84 % et 95 %, environ 790 articles de plus. `tools/extraire_articles.py` prefere `corpus/ocr/<id>.txt` au PDF quand il existe et marque ces articles `ocr: true` : un texte lu par reconnaissance optique doit etre relu avant d'etre cite.
