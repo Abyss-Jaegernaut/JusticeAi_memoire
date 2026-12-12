@@ -1,3 +1,5 @@
+> **Note de reprise (JusticeAi).** Ce plan decrit le depot d'origine (VBG). Dans JusticeAi, pi/, ag/ et ia/ sont devenus ackend/apps/api, ackend/apps/rag et ackend/apps/llm, et 	ests_rag/ est devenu evaluation/rag/. Le texte ci-dessous n'est pas modifie.
+
 # Mon juriste : plan du RAG (hors ligne et en ligne) et du back-end Django
 
 Version du 30/11/2026. Ce document remplace le plan précédent. Il rassemble toutes les décisions validées. Une relecture critique a été faite le même jour : ses 18 corrections sont intégrées.
