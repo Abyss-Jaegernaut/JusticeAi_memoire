@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import BandeauUrgences from "./BandeauUrgences";
 import { NUMERO_ECOUTE_VBG } from "@/config/vbg";
 import { lireDetails } from "@/lib/api";
 import type { Details, Reponse } from "@/lib/types";
@@ -53,6 +54,8 @@ export default function Resultat({ reponse: r, reponses, occupe, onConfirmer, on
           Si vous ou un proche êtes en danger maintenant, appelez le <a href={`tel:${NUMERO_ECOUTE_VBG}`}>{NUMERO_ECOUTE_VBG}</a> (gratuit) ou la police (110, 111, 170).
         </p>
       )}
+
+      {r.danger_possible && <BandeauUrgences />}
 
       {propose && (
         <section className="carte">

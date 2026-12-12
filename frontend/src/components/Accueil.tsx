@@ -1,10 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
-import { SITUATIONS_VBG } from "@/config/vbg";
+import { PUCES } from "@/config/accueil";
 import { analyser, ErreurApi } from "@/lib/api";
 import type { Reponse } from "@/lib/types";
-import BandeauUrgences from "./BandeauUrgences";
 import BarreHaute from "./BarreHaute";
 import EauVivante from "./EauVivante";
 import Resultat from "./Resultat";
@@ -52,7 +52,6 @@ export default function Accueil() {
     <div className="page">
       <EauVivante />
       <BarreHaute />
-      <BandeauUrgences />
       <main className="accueil">
         {phase !== "resultat" || !reponse ? (
           <>
@@ -60,12 +59,12 @@ export default function Accueil() {
               <span className="hero-icone" aria-hidden="true">⚖</span>
               <h1 className="mj-hero-serif">JusticeAi</h1>
               <p className="hero-sous-titre">Information et orientation juridique</p>
-              <p className="mj-body-secondary">Racontez ce qui se passe, avec vos mots. Rien n&apos;est enregistré.</p>
+              <p className="mj-body-secondary">Travail, terrain, affaires, famille : posez votre question avec vos mots. Rien n&apos;est enregistré.</p>
             </div>
-            <ul className="chips" aria-label="Situations fréquentes">
-              {SITUATIONS_VBG.map((s) => (
-                <li key={s}>
-                  <button type="button" className="chip" onClick={() => { setTexte(s); champ.current?.focus(); }}>{s}</button>
+            <ul className="chips" aria-label="Exemples de questions">
+              {PUCES.map((p) => (
+                <li key={p.libelle}>
+                  <button type="button" className="chip" onClick={() => { setTexte(p.phrase); champ.current?.focus(); }}>{p.libelle}</button>
                 </li>
               ))}
             </ul>
@@ -90,14 +89,18 @@ export default function Accueil() {
               <button type="button" aria-pressed={pour === "moi"} onClick={() => setPour("moi")}>Pour moi</button>
               <button type="button" aria-pressed={pour === "proche"} onClick={() => setPour("proche")}>Pour un proche</button>
             </div>
-            <label htmlFor="recit" className="visuellement-cache">Votre situation</label>
+            <label htmlFor="recit" className="visuellement-cache">Votre question</label>
             <textarea id="recit" ref={champ} value={texte} onChange={(e) => setTexte(e.target.value)} rows={3}
-              maxLength={2000} placeholder="Racontez ici, avec vos mots" autoComplete="off" spellCheck />
+              maxLength={2000} placeholder="Posez votre question ici, avec vos mots" autoComplete="off" spellCheck />
             <div className="saisie-bas">
               <button type="button" className="micro" disabled title="La voix (dioula, baoulé, agni) arrive bientôt">
                 <span className="micro-rond" aria-hidden="true">🎙</span>
                 <span>Voix bientôt</span>
               </button>
+              <Link href="/live" className="live" title="Parler à JusticeAi en direct, à voix haute">
+                <span className="live-point" aria-hidden="true" />
+                <span>Live</span>
+              </Link>
               <button type="submit" className="envoyer" disabled={occupe || !texte.trim()}>
                 {occupe ? "Analyse…" : "Envoyer"}
               </button>
