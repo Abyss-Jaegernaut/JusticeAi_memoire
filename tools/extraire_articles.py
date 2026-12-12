@@ -29,7 +29,7 @@ ENTETE = re.compile(
     r'^(?:article|art\.?)\s*(premier|1er|\d{1,4}(?:\.\d{1,3})*)(?:\s*(bis|ter|quater|quinquies|nouveau))?(?![\w])\s*(.*)$',
     re.I)
 BRUIT = re.compile(
-    r'^\s*(\d{1,4}|-\s*\d{1,4}\s*-|page\s+\d+.*|journal officiel.*|ceci est une copie.*|copie de l.officiel.*)\s*$', re.I)
+    r'^\s*(\d{1,4}|-\s*\d{1,4}\s*-|page\s+\d+.*|journal officiel.*|ceci est une copie.*|copie de l.officiel.*|.*@.*|.*page vierge.*)\s*$', re.I)
 LISTE = re.compile(r'^\s*(\d{1,2}[\.\)°]|[a-z]\)|[-•–])\s')
 
 
@@ -43,7 +43,7 @@ def lignes_propres(pdf):
     pages = []
     for page in PdfReader(str(pdf)).pages:
         try:
-            pages.append((page.extract_text() or '').replace('\u00ad', '').splitlines())
+            pages.append((page.extract_text() or '').replace('\u00ad', '').replace('\u2010', '-').replace('\u2011', '-').splitlines())
         except Exception:  # page illisible : on continue
             pages.append([])
     compte = collections.Counter(l.strip() for p in pages for l in set(p) if 3 < len(l.strip()) < 90)
