@@ -56,3 +56,4 @@ backend/donnees_ia/
 backend/**/cache/
 backend/**/journaux/
 cerveau/build/modele.onnx
+corpus/ocr/*.txt
