@@ -1,0 +1,107 @@
+{
+  "id": "viol_adulte",
+  "titre": "Viol ou violences sexuelles sur une personne adulte",
+  "cadre": {
+    "quand": "Rapport ou acte sexuel imposé à une personne adulte, par n'importe qui, y compris le conjoint : viol, agression ou attouchements non voulus.",
+    "pas_quand": "La victime est mineure (violences sexuelles sur un enfant). Seulement des remarques ou propositions au travail (non couvert)."
+  },
+  "danger_possible": true,
+  "phrases_exemples": [
+    "j’ai été violée",
+    "il m’a obligée à faire l’amour",
+    "un homme m’a forcée à avoir un rapport sexuel",
+    "mon patron a abusé de moi sexuellement",
+    "on m’a droguée et on a couché avec moi",
+    "il a couché avec moi sans mon accord",
+    "plusieurs garçons m’ont violée",
+    "mon amie a été agressée sexuellement hier",
+    "mon ex m’a forcée à coucher",
+    "il m’a pénétrée alors que je disais non",
+    "je dormais et il a fait des choses sexuelles",
+    "agression sexuelle dans la nuit"
+  ],
+  "articles_principaux": [
+    "ci_cp_art403",
+    "ci_cp_art404"
+  ],
+  "articles_secondaires": [
+    "ci_loi2021_894_art11",
+    "ci_loi2021_894_art12",
+    "ci_loi2021_894_art13",
+    "ci_cp_art406"
+  ],
+  "questions": [
+    {
+      "id": "auteur",
+      "texte": "L’auteur est-il le mari ?",
+      "choix": [
+        "oui",
+        "non",
+        "je préfère ne pas dire"
+      ],
+      "effets": {
+        "oui": {
+          "note": "Attention : entre époux, la loi présume le consentement jusqu’à preuve du contraire. La situation reste à examiner avec un professionnel ; ne renoncez pas à demander de l’aide."
+        }
+      }
+    },
+    {
+      "id": "domicile",
+      "texte": "Les faits ont-ils eu lieu là où la personne habite ?",
+      "choix": [
+        "oui",
+        "non"
+      ],
+      "effets": {
+        "oui": {
+          "ajouter": [
+            "ci_loi2021_894_art10"
+          ],
+          "note": "Une ordonnance de protection peut alors être délivrée en urgence."
+        }
+      }
+    },
+    {
+      "id": "grossesse",
+      "texte": "Y a-t-il une grossesse liée à ces faits ?",
+      "choix": [
+        "oui",
+        "non",
+        "je ne sais pas"
+      ],
+      "effets": {
+        "oui": {
+          "ajouter": [
+            "ci_cp_art427"
+          ],
+          "note": "La loi prévoit des conditions pour une interruption de grossesse après un viol, dont une information judiciaire ouverte et une demande écrite de la victime. Parlez-en vite à un professionnel de santé."
+        }
+      }
+    }
+  ],
+  "reponse": "Toute pénétration à but sexuel imposée sans consentement, par violence, menace, contrainte ou surprise, pourrait être un viol, quel que soit le lien avec l’auteur ; entre époux, la loi prévoit une présomption de consentement qui peut être contredite par des preuves. Le viol est puni de prison, plus lourdement dans certaines circonstances (par exemple une victime vulnérable, plusieurs auteurs ou une arme). Aucun certificat médical n’est exigé pour que des poursuites soient lancées. Quand la police reçoit la plainte, elle doit entendre immédiatement la victime, et l’examen par un médecin est de droit si la victime ou sa famille le demande.",
+  "demarches": [
+    "Se mettre en sécurité.",
+    "Aller vite dans un centre de santé : certains traitements de prévention ne sont efficaces que dans les premiers jours.",
+    "Si possible, ne pas se laver avant l’examen et garder les vêtements dans un sac en papier.",
+    "Porter plainte au commissariat, à la gendarmerie ou au parquet, quand vous le décidez.",
+    "Appeler le 1308 ; demander l’assistance judiciaire."
+  ],
+  "pieces": [
+    "Certificat médical",
+    "Vêtements portés",
+    "Récit daté des faits",
+    "Messages de l’auteur"
+  ],
+  "services": [
+    "1308",
+    "hopital",
+    "commissariat",
+    "aide_juridictionnelle"
+  ],
+  "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+  }
+}

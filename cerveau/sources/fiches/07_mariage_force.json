@@ -1,0 +1,88 @@
+{
+  "id": "mariage_force",
+  "titre": "Mariage forcé ou précoce",
+  "cadre": {
+    "quand": "Une personne que l'on veut marier ou qu'on a mariée sans son accord, ou un mariage d'une personne mineure (coutumier, religieux ou civil).",
+    "pas_quand": "Une question sur le divorce ou sur les biens du mariage (non couvert)."
+  },
+  "danger_possible": true,
+  "phrases_exemples": [
+    "ma famille veut me marier de force",
+    "on m’oblige à épouser un homme",
+    "je ne veux pas de ce mariage mais mes parents insistent",
+    "mon père a promis ma main sans me demander",
+    "une fille de quatorze ans va être donnée en mariage",
+    "mariage coutumier prévu contre ma volonté",
+    "ils ont pris la dot sans mon accord",
+    "on veut me donner à mon cousin en mariage religieux",
+    "ma nièce mineure doit se marier au village",
+    "si je refuse le mariage ils vont me chasser",
+    "le mariage est prévu la semaine prochaine et je ne veux pas",
+    "on force ma sœur à devenir la deuxième femme d’un vieux"
+  ],
+  "articles_principaux": [
+    "ci_cp_art439",
+    "ci_loi2021_894_art10",
+    "ci_mariage_art4",
+    "ci_mariage_art2"
+  ],
+  "articles_secondaires": [
+    "ci_loi2021_894_art5",
+    "ci_loi2021_894_art7"
+  ],
+  "questions": [
+    {
+      "id": "mineure",
+      "texte": "La personne menacée a-t-elle moins de 18 ans ?",
+      "choix": [
+        "oui",
+        "non"
+      ],
+      "effets": {
+        "oui": {
+          "ajouter": [
+            "ci_cadbe_art21"
+          ],
+          "note": "Pour une personne mineure, appelez aussi le 116."
+        }
+      }
+    },
+    {
+      "id": "date",
+      "texte": "Le mariage est-il prévu bientôt ?",
+      "choix": [
+        "oui",
+        "non",
+        "je ne sais pas"
+      ],
+      "effets": {
+        "oui": {
+          "note": "Agissez vite : demandez une ordonnance de protection en urgence."
+        }
+      }
+    }
+  ],
+  "reponse": "Personne ne doit être forcé à se marier, que l’union soit civile, coutumière ou religieuse. Contraindre quelqu’un à cette union pourrait être puni, de même que le fait, pour une personne qui a autorité sur un mineur, d’autoriser son union. La peine maximale s’applique quand la personne forcée est mineure, et l’autorité qui célèbre l’union en sachant cela risque la même peine. Le mariage civil n’est pas possible avant dix-huit ans et chaque époux doit consentir personnellement. Une personne menacée d’un mariage forcé peut demander une ordonnance de protection en urgence.",
+  "demarches": [
+    "Se mettre en sécurité et en parler à une personne de confiance.",
+    "Appeler le 1308 (et le 116 pour une personne mineure).",
+    "Demander une ordonnance de protection au président du tribunal.",
+    "Signaler les faits à la police, à la gendarmerie ou au procureur."
+  ],
+  "pieces": [
+    "Acte de naissance ou pièce d’identité",
+    "Preuves des préparatifs ou des pressions",
+    "Témoignages"
+  ],
+  "services": [
+    "1308",
+    "116",
+    "juge_protection",
+    "commissariat"
+  ],
+  "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+  }
+}

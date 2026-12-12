@@ -1,0 +1,74 @@
+{
+  "id": "excision",
+  "titre": "Excision et mutilations génitales",
+  "cadre": {
+    "quand": "Excision ou mutilation génitale féminine : prévue, tentée ou déjà faite, ou demande d'information pour l'empêcher.",
+    "pas_quand": "Une autre blessure sur un enfant (maltraitance)."
+  },
+  "danger_possible": true,
+  "phrases_exemples": [
+    "ils veulent exciser ma fille",
+    "ma famille prépare l’excision de la petite",
+    "une grand-mère veut couper le sexe de l’enfant",
+    "j’ai été excisée quand j’étais petite",
+    "on va faire l’excision au village pendant les vacances",
+    "une exciseuse est arrivée dans le quartier",
+    "ma belle-famille veut que ma fille soit coupée",
+    "la tradition veut qu’on excise les filles",
+    "un infirmier propose de faire l’excision",
+    "comment empêcher une excision",
+    "ma petite sœur risque la mutilation génitale",
+    "on a coupé le clitoris de ma nièce au couteau"
+  ],
+  "articles_principaux": [
+    "ci_cp_art394",
+    "ci_cp_art397",
+    "ci_cp_art395"
+  ],
+  "articles_secondaires": [
+    "ci_maputo_art5",
+    "ci_cadbe_art21"
+  ],
+  "questions": [
+    {
+      "id": "moment",
+      "texte": "Où en est la situation ?",
+      "choix": [
+        "prévue bientôt",
+        "déjà faite",
+        "je ne sais pas"
+      ],
+      "effets": {
+        "prévue bientôt": {
+          "note": "Agissez maintenant : le 116, la police, la gendarmerie ou le procureur peuvent intervenir avant les faits."
+        },
+        "déjà faite": {
+          "note": "La personne peut avoir besoin de soins : orientez-la vers un centre de santé."
+        }
+      }
+    }
+  ],
+  "reponse": "L’excision et toute autre atteinte à l’organe génital de la femme sont des infractions. La tentative est punie, et la peine est plus lourde quand l’auteur appartient au corps médical ou paramédical ou si la victime en meurt. Les parents et les proches de la victime qui savent qu’une mutilation va avoir lieu et ne préviennent pas les autorités pourraient aussi être punis. Le juge peut interdire à un professionnel de santé auteur des faits d’exercer son métier.",
+  "demarches": [
+    "Prévenir vite les autorités (police, gendarmerie, procureur) ou une personne qui peut empêcher les faits.",
+    "Appeler le 116 pour une enfant, ou le 1308.",
+    "Faire examiner et soigner la personne si les faits ont eu lieu."
+  ],
+  "pieces": [
+    "Récit des faits ou du projet",
+    "Témoignages",
+    "Certificat médical si les faits ont eu lieu"
+  ],
+  "services": [
+    "116",
+    "1308",
+    "commissariat",
+    "hopital",
+    "plateforme_vbg"
+  ],
+  "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+  }
+}

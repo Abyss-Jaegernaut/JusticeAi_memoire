@@ -1,0 +1,24 @@
+{
+ "cerveau_version": "2026.11-4a189e891f",
+ "corpus_version": "2026.11-ci-vbg-enfant-v2.1",
+ "strict": false,
+ "construit_le": "2026-11-30",
+ "dimension": 384,
+ "modele": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (vocabulaire français, int8)",
+ "fichiers": {
+  "articles.f32": "26f4f1fed9fe2f5546f2967791ec11279ada63f0fa1a6463d607f015b289e729",
+  "corpus.json": "d5911aeba6fe1515efee477ebb1517372042a178f8157acdffa7f9ec75687ec7",
+  "fiches.json": "65a6c5b274905aee9d7e307a2114f3e38d154851e2354457cf279880bf09f07c",
+  "index_morceaux.json": "665ad9d2f5d8c01e18a89c145a1fa17290b65c11a43b900713109d6947ffeb94",
+  "index_mots.json": "8e7db7cc3f9d30f22d25160f0323c6d3f00fd236d6f83a82e5811fc4c7a4cc4f",
+  "modele.onnx": "17d8096709f35151064105b938ae49b5fdb49c204b99cda2a3b29673d3041410",
+  "norm.tsv": "edd3bd16024688ed7c557bb54d0954728fb737b39a247f77df49d2ba84761190",
+  "phrases.f32": "1b5af9ed1f3859ded8ee5ae14107e3f2ca38b1c8ce553c7c2489c507d4a6c10c",
+  "phrases.json": "5d8429325c76c1e50f38180f1ff1071806e5eaca7dcda6a24830a52bf7b51bec",
+  "plier.tsv": "7432bb1e0ac1198b17693475486afbb4877385ff502566052aa2ea91d007534d",
+  "regles.json": "27b46c36d007dbdba7f9714385854eecf7e789696e4b7083a08f8c840d3d8efa",
+  "services.json": "8af05d02af80034c78cbad7323a0a29b97fa40820f5e44540e12df951fc81d8b",
+  "special.json": "b02f4affdeb3f91574c1a2a98daaecf678e657fd4db83201fb1964f714bfb4f3",
+  "vocab.tsv": "349407393ac06579ee939b2126fbb90493f7d3a4a6627456a061d02b1b906601"
+ }
+}

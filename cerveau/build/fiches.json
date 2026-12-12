@@ -1,0 +1,892 @@
+{
+ "fiches": [
+  {
+   "id": "coups_conjoint",
+   "titre": "Coups du conjoint ou du concubin",
+   "danger_possible": true,
+   "phrases_exemples": [
+    "mon mari me bat",
+    "mon copain me cogne",
+    "il me donne des gifles et des coups de pied",
+    "mon concubin m’a frappée au visage",
+    "quand il rentre saoul il me tape dessus",
+    "mon ex m’a donné des coups",
+    "le père de mes enfants lève la main sur moi",
+    "il m’a étranglée pendant une dispute",
+    "mon homme me frape tout le temps",
+    "j’ai des bleus partout à cause de mon mari",
+    "il me chicote comme une enfant",
+    "ma femme me frappe et me blesse",
+    "ma sœur est battue par son mari",
+    "mon compagnon m’a cassé la dent",
+    "mon type me bastonne"
+   ],
+   "articles_principaux": [
+    "ci_cp_art383",
+    "ci_cp_art381",
+    "ci_loi2021_894_art1"
+   ],
+   "articles_secondaires": [
+    "ci_loi2021_894_art4",
+    "ci_loi2021_894_art5",
+    "ci_loi2021_894_art7",
+    "ci_loi2021_894_art12",
+    "ci_loi2021_894_art13"
+   ],
+   "questions": [
+    {
+     "id": "maries",
+     "texte": "Le couple est-il marié civilement ?",
+     "choix": [
+      "oui",
+      "non",
+      "je ne sais pas"
+     ],
+     "effets": {
+      "oui": {
+       "ajouter": [
+        "ci_mariage_art46"
+       ],
+       "note": "Entre époux, une résidence séparée peut aussi être demandée au président du tribunal quand la vie commune présente un danger."
+      }
+     }
+    },
+    {
+     "id": "enfants",
+     "texte": "Des enfants sont-ils aussi victimes de violences à la maison ?",
+     "choix": [
+      "oui",
+      "non"
+     ],
+     "effets": {
+      "oui": {
+       "ajouter": [
+        "ci_loi2021_894_art10",
+        "ci_cp_art421"
+       ],
+       "note": "Quand un enfant mineur est victime de violences là où il habite, une ordonnance de protection peut aussi être demandée en urgence. Pour un enfant, appelez le 116."
+      }
+     }
+    }
+   ],
+   "reponse": "Les coups et les violences sont punis par le Code pénal. La peine pourrait être plus lourde quand ils visent le conjoint ou le concubin ; elle dépend notamment des blessures et de la durée de l’incapacité de travail. La loi sur les violences domestiques vise aussi les anciens conjoints et concubins. Une ordonnance de protection pourrait être demandée au président du tribunal : elle doit être délivrée dans les vingt-quatre heures quand les violences et le danger paraissent vraisemblables, et elle ne demande ni plainte préalable ni certificat médical. Le juge peut notamment interdire à l’auteur de s’approcher et décider qui reste au logement.",
+   "demarches": [
+    "Se mettre en sécurité ; en cas de danger immédiat, appeler la police ou la gendarmerie.",
+    "Appeler le 1308 pour être écouté et orienté.",
+    "Se faire soigner et faire constater les blessures si possible (ce n’est pas obligatoire pour que des poursuites soient lancées).",
+    "Porter plainte au commissariat, à la gendarmerie ou au parquet.",
+    "Demander une ordonnance de protection au président du tribunal.",
+    "Demander l’assistance judiciaire : la loi l’accorde à la victime qui la demande."
+   ],
+   "pieces": [
+    "Certificat médical si possible",
+    "Photos des blessures",
+    "Témoignages",
+    "Messages de menaces"
+   ],
+   "services": [
+    "1308",
+    "commissariat",
+    "juge_protection",
+    "hopital"
+   ],
+   "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+   }
+  },
+  {
+   "id": "menaces",
+   "titre": "Menaces de mort ou de violences",
+   "danger_possible": true,
+   "phrases_exemples": [
+    "il me menace de mort",
+    "il m’a dit qu’il allait me tuer",
+    "mon ex me menace par message",
+    "il dit qu’il va me blesser si je le quitte",
+    "je reçois des menaces au téléphone",
+    "il m’envoie des vocaux pour me faire peur",
+    "mon oncle a promis de me faire du mal",
+    "il m’a montré un couteau et m’a menacée",
+    "si je parle il va me faire du mal",
+    "quelqu’un m’écrit qu’il va brûler ma maison",
+    "il menace mes enfants",
+    "mon voisin me menace tous les jours",
+    "j’ai peur parce qu’il a juré de me finir"
+   ],
+   "articles_principaux": [
+    "ci_cp_art444",
+    "ci_cyber_art66"
+   ],
+   "articles_secondaires": [
+    "ci_loi2021_894_art1",
+    "ci_loi2021_894_art3",
+    "ci_loi2021_894_art4",
+    "ci_loi2021_894_art5",
+    "ci_loi2021_894_art12"
+   ],
+   "questions": [
+    {
+     "id": "auteur",
+     "texte": "Qui fait ces menaces ?",
+     "choix": [
+      "conjoint ou ex",
+      "membre de la famille",
+      "autre personne"
+     ],
+     "effets": {
+      "conjoint ou ex": {
+       "ajouter": [
+        "ci_loi2021_894_art7"
+       ],
+       "note": "Quand la menace vient du conjoint ou du concubin, l’article 444 prévoit une peine particulière : son application à une menace seulement orale est à faire vérifier."
+      },
+      "membre de la famille": {
+       "ajouter": [
+        "ci_loi2021_894_art7"
+       ]
+      }
+     }
+    },
+    {
+     "id": "trace",
+     "texte": "Les menaces sont-elles écrites ou enregistrées (messages, vocaux, vidéos) ?",
+     "choix": [
+      "oui",
+      "non"
+     ],
+     "effets": {
+      "oui": {
+       "note": "Gardez les messages et les captures d’écran. Ne supprimez pas la conversation."
+      },
+      "non": {
+       "note": "Notez les dates, les paroles exactes et les personnes qui ont entendu."
+      }
+     }
+    }
+   ],
+   "reponse": "Les menaces de mort ou de violences graves pourraient être punies, notamment quand elles sont faites par écrit, image ou symbole. Une menace dite à l’oral est visée quand elle est accompagnée d’un ordre ou d’une condition. Des menaces envoyées par téléphone ou sur les réseaux, sous forme d’écrit, d’image, de son ou de vidéo, pourraient aussi relever de la loi sur la cybercriminalité. Si la personne qui menace vit avec vous, fait partie de la famille ou a été en couple avec vous, une ordonnance de protection pourrait être demandée quand les violences et le danger paraissent vraisemblables.",
+   "demarches": [
+    "En cas de danger immédiat, se mettre à l’abri et appeler la police ou la gendarmerie.",
+    "Garder les preuves sans répondre aux provocations.",
+    "Appeler le 1308.",
+    "Porter plainte au commissariat, à la gendarmerie ou au parquet.",
+    "Demander une ordonnance de protection si les conditions sont réunies."
+   ],
+   "pieces": [
+    "Captures des messages",
+    "Messages vocaux",
+    "Témoignages",
+    "Dates et paroles exactes"
+   ],
+   "services": [
+    "1308",
+    "commissariat",
+    "juge_protection"
+   ],
+   "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+   }
+  },
+  {
+   "id": "violences_psychologiques",
+   "titre": "Violences morales et harcèlement du conjoint",
+   "danger_possible": false,
+   "phrases_exemples": [
+    "mon mari m’insulte tout le temps",
+    "il me dit que je ne vaux rien",
+    "il me rabaisse devant les enfants",
+    "mon conjoint me surveille et me contrôle sans arrêt",
+    "il m’humilie chaque jour",
+    "il crie sur moi et me traite de tous les noms",
+    "je n’ai plus de force à cause de ses paroles",
+    "mon ex ne me laisse pas tranquille, il me harcèle",
+    "il m’interdit de voir ma famille et me traite de folle",
+    "ma femme m’insulte et me dévalorise tous les jours",
+    "il me fait du mal avec ses mots",
+    "à force de ses insultes je fais des crises d’angoisse"
+   ],
+   "articles_principaux": [
+    "ci_cp_art419_2",
+    "ci_cp_art390_1"
+   ],
+   "articles_secondaires": [
+    "ci_loi2021_894_art1",
+    "ci_loi2021_894_art4",
+    "ci_loi2021_894_art5",
+    "ci_loi2021_894_art12"
+   ],
+   "questions": [
+    {
+     "id": "mineur",
+     "texte": "Un enfant assiste-t-il à ces scènes ?",
+     "choix": [
+      "oui",
+      "non"
+     ],
+     "effets": {
+      "oui": {
+       "note": "La présence d’un mineur qui assiste aux faits est prise en compte par la loi. Elle est importante à signaler."
+      }
+     }
+    },
+    {
+     "id": "sante",
+     "texte": "Cela a-t-il abîmé votre santé (sommeil, angoisse, arrêt de travail) ?",
+     "choix": [
+      "oui",
+      "non"
+     ],
+     "effets": {
+      "oui": {
+       "note": "Un certificat médical ou psychologique peut montrer l’effet sur la santé."
+      }
+     }
+    }
+   ],
+   "reponse": "Des propos ou des comportements répétés d’un conjoint, d’un ancien conjoint ou d’un concubin qui dégradent les conditions de vie et abîment la santé physique ou mentale pourraient être punis comme harcèlement moral. La peine dépend notamment de l’effet sur la santé et de la présence d’un mineur. Le Code pénal précise aussi que les violences sont réprimées quelle que soit leur nature, y compris les violences morales.",
+   "demarches": [
+    "Noter les faits avec leurs dates.",
+    "Parler à une personne de confiance ou appeler le 1308.",
+    "Consulter un professionnel de santé si la santé est atteinte.",
+    "Porter plainte si vous le souhaitez ; un professionnel peut vous aider à préparer le récit."
+   ],
+   "pieces": [
+    "Messages écrits ou vocaux",
+    "Témoignages",
+    "Certificat médical ou psychologique"
+   ],
+   "services": [
+    "1308",
+    "plateforme_vbg",
+    "commissariat",
+    "juge_protection"
+   ],
+   "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+   }
+  },
+  {
+   "id": "viol_adulte",
+   "titre": "Viol ou violences sexuelles sur une personne adulte",
+   "danger_possible": true,
+   "phrases_exemples": [
+    "j’ai été violée",
+    "il m’a obligée à faire l’amour",
+    "un homme m’a forcée à avoir un rapport sexuel",
+    "mon patron a abusé de moi sexuellement",
+    "on m’a droguée et on a couché avec moi",
+    "il a couché avec moi sans mon accord",
+    "plusieurs garçons m’ont violée",
+    "mon amie a été agressée sexuellement hier",
+    "mon ex m’a forcée à coucher",
+    "il m’a pénétrée alors que je disais non",
+    "je dormais et il a fait des choses sexuelles",
+    "agression sexuelle dans la nuit"
+   ],
+   "articles_principaux": [
+    "ci_cp_art403",
+    "ci_cp_art404"
+   ],
+   "articles_secondaires": [
+    "ci_loi2021_894_art11",
+    "ci_loi2021_894_art12",
+    "ci_loi2021_894_art13",
+    "ci_cp_art406"
+   ],
+   "questions": [
+    {
+     "id": "auteur",
+     "texte": "L’auteur est-il le mari ?",
+     "choix": [
+      "oui",
+      "non",
+      "je préfère ne pas dire"
+     ],
+     "effets": {
+      "oui": {
+       "note": "Attention : entre époux, la loi présume le consentement jusqu’à preuve du contraire. La situation reste à examiner avec un professionnel ; ne renoncez pas à demander de l’aide."
+      }
+     }
+    },
+    {
+     "id": "domicile",
+     "texte": "Les faits ont-ils eu lieu là où la personne habite ?",
+     "choix": [
+      "oui",
+      "non"
+     ],
+     "effets": {
+      "oui": {
+       "ajouter": [
+        "ci_loi2021_894_art10"
+       ],
+       "note": "Une ordonnance de protection peut alors être délivrée en urgence."
+      }
+     }
+    },
+    {
+     "id": "grossesse",
+     "texte": "Y a-t-il une grossesse liée à ces faits ?",
+     "choix": [
+      "oui",
+      "non",
+      "je ne sais pas"
+     ],
+     "effets": {
+      "oui": {
+       "ajouter": [
+        "ci_cp_art427"
+       ],
+       "note": "La loi prévoit des conditions pour une interruption de grossesse après un viol, dont une information judiciaire ouverte et une demande écrite de la victime. Parlez-en vite à un professionnel de santé."
+      }
+     }
+    }
+   ],
+   "reponse": "Toute pénétration à but sexuel imposée sans consentement, par violence, menace, contrainte ou surprise, pourrait être un viol, quel que soit le lien avec l’auteur ; entre époux, la loi prévoit une présomption de consentement qui peut être contredite par des preuves. Le viol est puni de prison, plus lourdement dans certaines circonstances (par exemple une victime vulnérable, plusieurs auteurs ou une arme). Aucun certificat médical n’est exigé pour que des poursuites soient lancées. Quand la police reçoit la plainte, elle doit entendre immédiatement la victime, et l’examen par un médecin est de droit si la victime ou sa famille le demande.",
+   "demarches": [
+    "Se mettre en sécurité.",
+    "Aller vite dans un centre de santé : certains traitements de prévention ne sont efficaces que dans les premiers jours.",
+    "Si possible, ne pas se laver avant l’examen et garder les vêtements dans un sac en papier.",
+    "Porter plainte au commissariat, à la gendarmerie ou au parquet, quand vous le décidez.",
+    "Appeler le 1308 ; demander l’assistance judiciaire."
+   ],
+   "pieces": [
+    "Certificat médical",
+    "Vêtements portés",
+    "Récit daté des faits",
+    "Messages de l’auteur"
+   ],
+   "services": [
+    "1308",
+    "hopital",
+    "commissariat",
+    "aide_juridictionnelle"
+   ],
+   "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+   }
+  },
+  {
+   "id": "violences_sexuelles_enfant",
+   "titre": "Violences sexuelles sur un enfant",
+   "danger_possible": true,
+   "phrases_exemples": [
+    "un adulte a touché le sexe de mon enfant",
+    "mon fils dit qu’un monsieur lui fait des attouchements",
+    "ma fille de dix ans a été violée",
+    "le maître d’école caresse une élève",
+    "mon beau-père vient dans la chambre de la petite la nuit",
+    "un grand a fait des choses sexuelles à mon petit frère",
+    "on a abusé sexuellement d’un enfant",
+    "le voisin montre des images sexuelles aux enfants",
+    "mon enfant a mal à ses parties et dit qu’on l’a touché",
+    "le père couche avec sa propre fille",
+    "un jeune a embrassé de force une fillette",
+    "on a déshabillé mon enfant pour le toucher",
+    "inceste dans la famille avec une mineure",
+    "un oncle met la main dans la culotte d’une petite fille",
+    "un membre de la famille fait des attouchements à une enfant"
+   ],
+   "articles_principaux": [
+    "ci_cp_art403",
+    "ci_cp_art404",
+    "ci_cp_art407",
+    "ci_cp_art414",
+    "ci_cp_art406"
+   ],
+   "articles_secondaires": [
+    "ci_cpp_art786",
+    "ci_cpp_art784",
+    "ci_cpp_art785"
+   ],
+   "questions": [
+    {
+     "id": "proche",
+     "texte": "L’auteur est-il un parent ou un adulte qui a autorité sur l’enfant (père, oncle, enseignant, tuteur) ?",
+     "choix": [
+      "oui",
+      "non",
+      "je ne sais pas"
+     ],
+     "effets": {
+      "oui": {
+       "ajouter": [
+        "ci_cp_art408",
+        "ci_cp_art410",
+        "ci_cp_art412"
+       ],
+       "note": "Le lien avec un parent ou une personne ayant autorité peut aggraver les faits. Si les auteurs sont les parents, des règles particulières protègent l’audition de l’enfant."
+      }
+     }
+    },
+    {
+     "id": "domicile",
+     "texte": "Les faits se passent-ils là où l’enfant habite ?",
+     "choix": [
+      "oui",
+      "non",
+      "je ne sais pas"
+     ],
+     "effets": {
+      "oui": {
+       "ajouter": [
+        "ci_loi2021_894_art10"
+       ],
+       "note": "Une ordonnance de protection peut être demandée en urgence."
+      }
+     }
+    }
+   ],
+   "reponse": "Les faits sexuels sur un enfant sont très graves. Une pénétration à but sexuel sur un mineur de quinze ans est un viol, même s’il a consenti, et le viol d’un mineur est puni de l’emprisonnement à vie. Des attouchements sans pénétration pourraient relever de l’attentat à la pudeur, puni plus lourdement avec violences ; des gestes à but sexuel sur un mineur de quinze ans pourraient aussi être qualifiés de pédophilie. Un mineur de moins de seize ans est entendu par la police ou la justice en présence de son représentant légal ou d’un éducateur spécialisé. Une victime mineure peut encore agir pendant deux ans après sa majorité.",
+   "demarches": [
+    "Mettre l’enfant à l’abri de la personne mise en cause.",
+    "Appeler le 116, ou le 1308.",
+    "Emmener l’enfant dans un centre de santé sans attendre.",
+    "L’écouter sans le forcer et éviter de lui faire répéter son récit.",
+    "Signaler les faits à la police, à la gendarmerie ou au procureur."
+   ],
+   "pieces": [
+    "Certificat médical",
+    "Acte de naissance si possible",
+    "Récit daté, avec les mots de l’enfant",
+    "Témoignages"
+   ],
+   "services": [
+    "116",
+    "hopital",
+    "commissariat",
+    "1308",
+    "plateforme_vbg"
+   ],
+   "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+   }
+  },
+  {
+   "id": "maltraitance_enfant",
+   "titre": "Maltraitance ou privation de soins d’un enfant",
+   "danger_possible": true,
+   "phrases_exemples": [
+    "les parents frappent leur enfant très fort",
+    "ma voisine maltraite son fils",
+    "un enfant est battu tous les jours chez sa tante",
+    "on ne donne pas à manger à la petite",
+    "mon ex bat notre fils quand il est chez lui",
+    "le tuteur brûle l’enfant pour le punir",
+    "la belle-mère fait souffrir les enfants de son mari",
+    "un enfant dort dehors et n’est pas soigné",
+    "une fillette confiée à la famille est maltraitée",
+    "les parents sont toujours ivres et abandonnent les enfants à eux-mêmes",
+    "on tape mon enfant jusqu’au sang",
+    "un enfant porte des traces de coups",
+    "la petite bonne est frappée par sa patronne",
+    "une petite fille placée comme domestique reçoit des coups"
+   ],
+   "articles_principaux": [
+    "ci_cp_art421",
+    "ci_minorite_art27",
+    "ci_minorite_art22"
+   ],
+   "articles_secondaires": [
+    "ci_cde_art19",
+    "ci_minorite_art29",
+    "ci_cpp_art785"
+   ],
+   "questions": [
+    {
+     "id": "auteur",
+     "texte": "Qui fait cela à l’enfant ?",
+     "choix": [
+      "un parent ou tuteur",
+      "une autre personne"
+     ],
+     "effets": {
+      "un parent ou tuteur": {
+       "note": "La peine pourrait être plus lourde quand l’auteur est un parent, un tuteur ou une personne chargée de l’enfant."
+      }
+     }
+    },
+    {
+     "id": "domicile",
+     "texte": "Les violences ont-elles lieu là où l’enfant habite ?",
+     "choix": [
+      "oui",
+      "non"
+     ],
+     "effets": {
+      "oui": {
+       "ajouter": [
+        "ci_loi2021_894_art10"
+       ],
+       "note": "Une ordonnance de protection peut être demandée en urgence par le parent de l’enfant."
+      }
+     }
+    }
+   ],
+   "reponse": "Les violences contre un mineur, ou le fait de le priver de nourriture ou de soins au point de mettre sa santé en danger, pourraient être punis. Le juge des tutelles peut prendre des mesures pour protéger un mineur dont la santé, la moralité ou l’éducation sont compromises ; il peut, si nécessaire, le confier à une autre personne ou à un service de protection. Quand les personnes qui exercent l’autorité parentale mettent l’enfant en danger, elles pourraient en être privées, même sans condamnation pénale.",
+   "demarches": [
+    "En cas de danger immédiat, appeler la police ou la gendarmerie.",
+    "Appeler le 116.",
+    "Faire soigner l’enfant.",
+    "Signaler la situation à un service social, à la police ou au procureur : ils peuvent saisir le juge."
+   ],
+   "pieces": [
+    "Certificat médical",
+    "Photos des traces",
+    "Témoignages des voisins ou de l’école",
+    "Rapport social"
+   ],
+   "services": [
+    "116",
+    "plateforme_vbg",
+    "commissariat",
+    "juge_famille",
+    "hopital"
+   ],
+   "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+   }
+  },
+  {
+   "id": "mariage_force",
+   "titre": "Mariage forcé ou précoce",
+   "danger_possible": true,
+   "phrases_exemples": [
+    "ma famille veut me marier de force",
+    "on m’oblige à épouser un homme",
+    "je ne veux pas de ce mariage mais mes parents insistent",
+    "mon père a promis ma main sans me demander",
+    "une fille de quatorze ans va être donnée en mariage",
+    "mariage coutumier prévu contre ma volonté",
+    "ils ont pris la dot sans mon accord",
+    "on veut me donner à mon cousin en mariage religieux",
+    "ma nièce mineure doit se marier au village",
+    "si je refuse le mariage ils vont me chasser",
+    "le mariage est prévu la semaine prochaine et je ne veux pas",
+    "on force ma sœur à devenir la deuxième femme d’un vieux"
+   ],
+   "articles_principaux": [
+    "ci_cp_art439",
+    "ci_loi2021_894_art10",
+    "ci_mariage_art4",
+    "ci_mariage_art2"
+   ],
+   "articles_secondaires": [
+    "ci_loi2021_894_art5",
+    "ci_loi2021_894_art7"
+   ],
+   "questions": [
+    {
+     "id": "mineure",
+     "texte": "La personne menacée a-t-elle moins de 18 ans ?",
+     "choix": [
+      "oui",
+      "non"
+     ],
+     "effets": {
+      "oui": {
+       "ajouter": [
+        "ci_cadbe_art21"
+       ],
+       "note": "Pour une personne mineure, appelez aussi le 116."
+      }
+     }
+    },
+    {
+     "id": "date",
+     "texte": "Le mariage est-il prévu bientôt ?",
+     "choix": [
+      "oui",
+      "non",
+      "je ne sais pas"
+     ],
+     "effets": {
+      "oui": {
+       "note": "Agissez vite : demandez une ordonnance de protection en urgence."
+      }
+     }
+    }
+   ],
+   "reponse": "Personne ne doit être forcé à se marier, que l’union soit civile, coutumière ou religieuse. Contraindre quelqu’un à cette union pourrait être puni, de même que le fait, pour une personne qui a autorité sur un mineur, d’autoriser son union. La peine maximale s’applique quand la personne forcée est mineure, et l’autorité qui célèbre l’union en sachant cela risque la même peine. Le mariage civil n’est pas possible avant dix-huit ans et chaque époux doit consentir personnellement. Une personne menacée d’un mariage forcé peut demander une ordonnance de protection en urgence.",
+   "demarches": [
+    "Se mettre en sécurité et en parler à une personne de confiance.",
+    "Appeler le 1308 (et le 116 pour une personne mineure).",
+    "Demander une ordonnance de protection au président du tribunal.",
+    "Signaler les faits à la police, à la gendarmerie ou au procureur."
+   ],
+   "pieces": [
+    "Acte de naissance ou pièce d’identité",
+    "Preuves des préparatifs ou des pressions",
+    "Témoignages"
+   ],
+   "services": [
+    "1308",
+    "116",
+    "juge_protection",
+    "commissariat"
+   ],
+   "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+   }
+  },
+  {
+   "id": "excision",
+   "titre": "Excision et mutilations génitales",
+   "danger_possible": true,
+   "phrases_exemples": [
+    "ils veulent exciser ma fille",
+    "ma famille prépare l’excision de la petite",
+    "une grand-mère veut couper le sexe de l’enfant",
+    "j’ai été excisée quand j’étais petite",
+    "on va faire l’excision au village pendant les vacances",
+    "une exciseuse est arrivée dans le quartier",
+    "ma belle-famille veut que ma fille soit coupée",
+    "la tradition veut qu’on excise les filles",
+    "un infirmier propose de faire l’excision",
+    "comment empêcher une excision",
+    "ma petite sœur risque la mutilation génitale",
+    "on a coupé le clitoris de ma nièce au couteau"
+   ],
+   "articles_principaux": [
+    "ci_cp_art394",
+    "ci_cp_art397",
+    "ci_cp_art395"
+   ],
+   "articles_secondaires": [
+    "ci_maputo_art5",
+    "ci_cadbe_art21"
+   ],
+   "questions": [
+    {
+     "id": "moment",
+     "texte": "Où en est la situation ?",
+     "choix": [
+      "prévue bientôt",
+      "déjà faite",
+      "je ne sais pas"
+     ],
+     "effets": {
+      "prévue bientôt": {
+       "note": "Agissez maintenant : le 116, la police, la gendarmerie ou le procureur peuvent intervenir avant les faits."
+      },
+      "déjà faite": {
+       "note": "La personne peut avoir besoin de soins : orientez-la vers un centre de santé."
+      }
+     }
+    }
+   ],
+   "reponse": "L’excision et toute autre atteinte à l’organe génital de la femme sont des infractions. La tentative est punie, et la peine est plus lourde quand l’auteur appartient au corps médical ou paramédical ou si la victime en meurt. Les parents et les proches de la victime qui savent qu’une mutilation va avoir lieu et ne préviennent pas les autorités pourraient aussi être punis. Le juge peut interdire à un professionnel de santé auteur des faits d’exercer son métier.",
+   "demarches": [
+    "Prévenir vite les autorités (police, gendarmerie, procureur) ou une personne qui peut empêcher les faits.",
+    "Appeler le 116 pour une enfant, ou le 1308.",
+    "Faire examiner et soigner la personne si les faits ont eu lieu."
+   ],
+   "pieces": [
+    "Récit des faits ou du projet",
+    "Témoignages",
+    "Certificat médical si les faits ont eu lieu"
+   ],
+   "services": [
+    "116",
+    "1308",
+    "commissariat",
+    "hopital",
+    "plateforme_vbg"
+   ],
+   "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+   }
+  },
+  {
+   "id": "chassee_logement",
+   "titre": "Chassé·e du logement familial",
+   "danger_possible": false,
+   "phrases_exemples": [
+    "il m’a mise à la porte",
+    "mon mari veut que je quitte la maison",
+    "il a changé les serrures et je ne peux plus rentrer",
+    "il a jeté mes affaires dehors",
+    "mon mari menace de me chasser du domicile",
+    "il veut louer notre maison sans mon accord",
+    "il a vendu les meubles de la famille sans me demander",
+    "je suis à la rue avec les enfants parce qu’il m’a renvoyée",
+    "mon concubin me met dehors",
+    "ai-je le droit de rester dans la maison",
+    "il me dit de prendre mes bagages et de partir",
+    "mon époux a ramené une autre femme et veut que je parte"
+   ],
+   "articles_principaux": [
+    "ci_mariage_art53",
+    "ci_loi2021_894_art7",
+    "ci_loi2021_894_art1"
+   ],
+   "articles_secondaires": [
+    "ci_loi2021_894_art4",
+    "ci_loi2021_894_art5"
+   ],
+   "questions": [
+    {
+     "id": "maries",
+     "texte": "Le couple est-il marié civilement ?",
+     "choix": [
+      "oui",
+      "non",
+      "je ne sais pas"
+     ],
+     "effets": {
+      "oui": {
+       "ajouter": [
+        "ci_mariage_art46"
+       ],
+       "note": "Entre époux, une résidence séparée peut aussi être demandée au président du tribunal quand la vie commune présente un danger."
+      },
+      "non": {
+       "note": "Pour un couple non marié, la protection du logement passe surtout par l’ordonnance de protection en cas de violences ; le reste est à vérifier avec un professionnel."
+      }
+     }
+    },
+    {
+     "id": "violences",
+     "texte": "Y a-t-il aussi des violences ou des menaces ?",
+     "choix": [
+      "oui",
+      "non"
+     ],
+     "effets": {
+      "non": {
+       "note": "Sans violences, les mesures de protection citées ne s’appliquent pas forcément : faites vérifier votre situation."
+      }
+     }
+    }
+   ],
+   "reponse": "Entre époux, aucun ne peut, sans l’accord de l’autre, disposer des droits qui assurent le logement de la famille ni des meubles qui le garnissent. Quand des violences sont en cause, le président du tribunal pourrait, par une ordonnance de protection, ordonner la résidence séparée ; la jouissance du logement revient alors en principe à la personne qui n’est pas l’auteur des violences, y compris pour des concubins qui partagent un logement. Les dépenses de la résidence séparée peuvent être mises à la charge de l’auteur.",
+   "demarches": [
+    "Mettre en lieu sûr les papiers importants si cela est sans danger.",
+    "Appeler le 1308.",
+    "Demander une ordonnance de protection en cas de violences.",
+    "Consulter un centre social, un avocat ou le bureau d’aide juridictionnelle."
+   ],
+   "pieces": [
+    "Acte de mariage s’il existe",
+    "Bail ou papiers du logement",
+    "Actes de naissance des enfants",
+    "Témoignages"
+   ],
+   "services": [
+    "1308",
+    "juge_protection",
+    "juge_famille",
+    "plateforme_vbg",
+    "aide_juridictionnelle"
+   ],
+   "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+   }
+  },
+  {
+   "id": "pension_abandon",
+   "titre": "Pension non payée ou abandon de famille",
+   "danger_possible": false,
+   "phrases_exemples": [
+    "mon ex ne paie pas la pension de notre fils",
+    "le père ne participe plus aux dépenses des enfants",
+    "il a abandonné la famille depuis des mois",
+    "mon mari ne donne plus l’argent pour la nourriture",
+    "le juge a fixé une pension mais il ne verse rien",
+    "il est parti quand il a su que j’étais enceinte",
+    "comment obtenir une pension alimentaire",
+    "il refuse de payer l’école des enfants",
+    "mon mari a quitté la maison et nous laisse sans rien",
+    "je m’occupe seule des enfants, leur papa ne donne rien",
+    "puis-je saisir son salaire pour les enfants",
+    "ma femme a abandonné les enfants et ne s’en occupe plus"
+   ],
+   "articles_principaux": [
+    "ci_cp_art453",
+    "ci_cp_art452",
+    "ci_mariage_art52"
+   ],
+   "articles_secondaires": [],
+   "questions": [
+    {
+     "id": "jugement",
+     "texte": "Un juge a-t-il déjà fixé une pension ?",
+     "choix": [
+      "oui",
+      "non",
+      "je ne sais pas"
+     ],
+     "effets": {
+      "oui": {
+       "note": "Gardez la copie du jugement et la liste des mois impayés."
+      },
+      "non": {
+       "note": "Sans décision, l’article sur la pension impayée ne s’applique pas encore : on peut demander au juge de fixer une contribution."
+      }
+     }
+    },
+    {
+     "id": "maries",
+     "texte": "Le couple est-il marié civilement ?",
+     "choix": [
+      "oui",
+      "non"
+     ],
+     "effets": {
+      "oui": {
+       "ajouter": [
+        "ci_mariage_art54"
+       ],
+       "note": "Entre époux, le tribunal peut aussi ordonner des mesures urgentes si le manquement met la famille en péril."
+      },
+      "non": {
+       "note": "Les règles entre époux (saisie des revenus) ne s’appliquent pas à un couple non marié : faites vérifier votre situation."
+      }
+     }
+    }
+   ],
+   "reponse": "Quand une pension alimentaire a été fixée par un juge et reste volontairement impayée pendant plus de deux mois, cela pourrait être puni. Le Code pénal punit aussi certains abandons de famille, par exemple quitter la maison longtemps en négligeant ses obligations envers les enfants, ou, pour un mari, abandonner sans motif légitime sa femme qu’il sait enceinte ; des conditions de poursuite s’appliquent. Entre époux, si l’un ne contribue pas aux charges du ménage, l’autre peut obtenir du président du tribunal l’autorisation de saisir une partie de ses revenus.",
+   "demarches": [
+    "Rassembler les preuves des dépenses et des mois impayés.",
+    "Consulter un centre social ou le bureau d’aide juridictionnelle.",
+    "Saisir le juge pour fixer ou faire respecter la pension.",
+    "En cas de pension fixée et impayée, porter plainte."
+   ],
+   "pieces": [
+    "Jugement fixant la pension s’il existe",
+    "Actes de naissance des enfants",
+    "Acte de mariage s’il existe",
+    "Preuves des dépenses et des impayés"
+   ],
+   "services": [
+    "juge_famille",
+    "aide_juridictionnelle",
+    "plateforme_vbg",
+    "1308"
+   ],
+   "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+   }
+  }
+ ]
+}

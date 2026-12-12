@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Réponse commune de Mon juriste (application et Django)",
+  "type": "object",
+  "required": ["statut", "confirmee", "situation_id", "situations_proposees", "articles", "explication", "questions", "demarches", "pieces", "services", "a_verifier", "source", "ia_utilisee", "cerveau_version"],
+  "properties": {
+    "statut": { "enum": ["reconnue", "a_confirmer", "hors_champ"] },
+    "confirmee": { "type": "boolean", "description": "Vrai seulement après « Oui » : avant, on propose sans conclure." },
+    "situation_id": { "type": ["string", "null"] },
+    "situations_proposees": { "type": "array", "items": { "type": "object", "required": ["id", "titre"] } },
+    "articles": { "type": "array", "items": { "type": "object", "required": ["id", "pourquoi"] } },
+    "explication": { "type": "string" },
+    "pour_votre_cas": { "type": "string", "description": "En ligne, après confirmation : ce que l'IA relie au récit. La réponse relue reste dans explication." },
+    "questions": { "type": "array", "items": { "type": "object", "required": ["id", "texte", "choix"] } },
+    "demarches": { "type": "array", "items": { "type": "string" } },
+    "pieces": { "type": "array", "items": { "type": "string" } },
+    "services": { "type": "array", "items": { "type": "string" } },
+    "a_verifier": { "type": "array", "items": { "type": "string" }, "description": "Identifiants d'articles proches, sans conclusion." },
+    "a_valider": { "type": "boolean", "description": "Fiche pas encore relue par un juriste." },
+    "danger_possible": { "type": "boolean" },
+    "source": { "enum": ["hors_ligne", "en_ligne"] },
+    "ia_utilisee": { "type": "boolean" },
+    "cerveau_version": { "type": "string" }
+  }
+}

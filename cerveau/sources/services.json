@@ -1,0 +1,12 @@
+{
+  "services": {
+    "1308": { "nom": "1308 · écoute et orientation (violences basées sur le genre)", "numero": "1308", "recours": "accompagnement" },
+    "116": { "nom": "116 · protection de l'enfant", "numero": "116", "recours": "protection" },
+    "commissariat": { "nom": "Police ou gendarmerie", "numero": "170", "recours": "plainte" },
+    "plateforme_vbg": { "nom": "Plateforme VBG ou centre social", "numero": null, "recours": "accompagnement" },
+    "aide_juridictionnelle": { "nom": "Bureau d'assistance judiciaire", "numero": null, "recours": "aide_juridictionnelle" },
+    "juge_famille": { "nom": "Juge des affaires familiales ou des tutelles", "numero": null, "recours": "famille" },
+    "juge_protection": { "nom": "Président du tribunal (ordonnance de protection)", "numero": null, "recours": "protection" },
+    "hopital": { "nom": "Centre de santé ou hôpital (SAMU 185)", "numero": "185", "recours": "soins" }
+  }
+}

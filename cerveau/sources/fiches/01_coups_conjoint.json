@@ -1,0 +1,100 @@
+{
+  "id": "coups_conjoint",
+  "titre": "Coups du conjoint ou du concubin",
+  "cadre": {
+    "quand": "Violences physiques (coups, gifles, étranglement, blessures) commises par le conjoint, le concubin, le partenaire ou un ex, sur une personne adulte.",
+    "pas_quand": "La victime est un enfant (maltraitance). Seulement des menaces, sans coups (menaces). Seulement des insultes ou du contrôle (violences psychologiques). Rapport sexuel imposé (viol)."
+  },
+  "danger_possible": true,
+  "phrases_exemples": [
+    "mon mari me bat",
+    "mon copain me cogne",
+    "il me donne des gifles et des coups de pied",
+    "mon concubin m’a frappée au visage",
+    "quand il rentre saoul il me tape dessus",
+    "mon ex m’a donné des coups",
+    "le père de mes enfants lève la main sur moi",
+    "il m’a étranglée pendant une dispute",
+    "mon homme me frape tout le temps",
+    "j’ai des bleus partout à cause de mon mari",
+    "il me chicote comme une enfant",
+    "ma femme me frappe et me blesse",
+    "ma sœur est battue par son mari",
+    "mon compagnon m’a cassé la dent",
+    "mon type me bastonne"
+  ],
+  "articles_principaux": [
+    "ci_cp_art383",
+    "ci_cp_art381",
+    "ci_loi2021_894_art1"
+  ],
+  "articles_secondaires": [
+    "ci_loi2021_894_art4",
+    "ci_loi2021_894_art5",
+    "ci_loi2021_894_art7",
+    "ci_loi2021_894_art12",
+    "ci_loi2021_894_art13"
+  ],
+  "questions": [
+    {
+      "id": "maries",
+      "texte": "Le couple est-il marié civilement ?",
+      "choix": [
+        "oui",
+        "non",
+        "je ne sais pas"
+      ],
+      "effets": {
+        "oui": {
+          "ajouter": [
+            "ci_mariage_art46"
+          ],
+          "note": "Entre époux, une résidence séparée peut aussi être demandée au président du tribunal quand la vie commune présente un danger."
+        }
+      }
+    },
+    {
+      "id": "enfants",
+      "texte": "Des enfants sont-ils aussi victimes de violences à la maison ?",
+      "choix": [
+        "oui",
+        "non"
+      ],
+      "effets": {
+        "oui": {
+          "ajouter": [
+            "ci_loi2021_894_art10",
+            "ci_cp_art421"
+          ],
+          "note": "Quand un enfant mineur est victime de violences là où il habite, une ordonnance de protection peut aussi être demandée en urgence. Pour un enfant, appelez le 116."
+        }
+      }
+    }
+  ],
+  "reponse": "Les coups et les violences sont punis par le Code pénal. La peine pourrait être plus lourde quand ils visent le conjoint ou le concubin ; elle dépend notamment des blessures et de la durée de l’incapacité de travail. La loi sur les violences domestiques vise aussi les anciens conjoints et concubins. Une ordonnance de protection pourrait être demandée au président du tribunal : elle doit être délivrée dans les vingt-quatre heures quand les violences et le danger paraissent vraisemblables, et elle ne demande ni plainte préalable ni certificat médical. Le juge peut notamment interdire à l’auteur de s’approcher et décider qui reste au logement.",
+  "demarches": [
+    "Se mettre en sécurité ; en cas de danger immédiat, appeler la police ou la gendarmerie.",
+    "Appeler le 1308 pour être écouté et orienté.",
+    "Se faire soigner et faire constater les blessures si possible (ce n’est pas obligatoire pour que des poursuites soient lancées).",
+    "Porter plainte au commissariat, à la gendarmerie ou au parquet.",
+    "Demander une ordonnance de protection au président du tribunal.",
+    "Demander l’assistance judiciaire : la loi l’accorde à la victime qui la demande."
+  ],
+  "pieces": [
+    "Certificat médical si possible",
+    "Photos des blessures",
+    "Témoignages",
+    "Messages de menaces"
+  ],
+  "services": [
+    "1308",
+    "commissariat",
+    "juge_protection",
+    "hopital"
+  ],
+  "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+  }
+}

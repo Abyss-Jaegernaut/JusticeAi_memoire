@@ -1,0 +1,102 @@
+{
+  "id": "violences_sexuelles_enfant",
+  "titre": "Violences sexuelles sur un enfant",
+  "cadre": {
+    "quand": "Tout acte ou geste sexuel sur un enfant ou un mineur : attouchements, viol, inceste, exhibition, propositions sexuelles.",
+    "pas_quand": "La victime est adulte. L'excision (excision). Des coups sans geste sexuel (maltraitance)."
+  },
+  "danger_possible": true,
+  "phrases_exemples": [
+    "un adulte a touché le sexe de mon enfant",
+    "mon fils dit qu’un monsieur lui fait des attouchements",
+    "ma fille de dix ans a été violée",
+    "le maître d’école caresse une élève",
+    "mon beau-père vient dans la chambre de la petite la nuit",
+    "un grand a fait des choses sexuelles à mon petit frère",
+    "on a abusé sexuellement d’un enfant",
+    "le voisin montre des images sexuelles aux enfants",
+    "mon enfant a mal à ses parties et dit qu’on l’a touché",
+    "le père couche avec sa propre fille",
+    "un jeune a embrassé de force une fillette",
+    "on a déshabillé mon enfant pour le toucher",
+    "inceste dans la famille avec une mineure",
+    "un oncle met la main dans la culotte d’une petite fille",
+    "un membre de la famille fait des attouchements à une enfant"
+  ],
+  "articles_principaux": [
+    "ci_cp_art403",
+    "ci_cp_art404",
+    "ci_cp_art407",
+    "ci_cp_art414",
+    "ci_cp_art406"
+  ],
+  "articles_secondaires": [
+    "ci_cpp_art786",
+    "ci_cpp_art784",
+    "ci_cpp_art785"
+  ],
+  "questions": [
+    {
+      "id": "proche",
+      "texte": "L’auteur est-il un parent ou un adulte qui a autorité sur l’enfant (père, oncle, enseignant, tuteur) ?",
+      "choix": [
+        "oui",
+        "non",
+        "je ne sais pas"
+      ],
+      "effets": {
+        "oui": {
+          "ajouter": [
+            "ci_cp_art408",
+            "ci_cp_art410",
+            "ci_cp_art412"
+          ],
+          "note": "Le lien avec un parent ou une personne ayant autorité peut aggraver les faits. Si les auteurs sont les parents, des règles particulières protègent l’audition de l’enfant."
+        }
+      }
+    },
+    {
+      "id": "domicile",
+      "texte": "Les faits se passent-ils là où l’enfant habite ?",
+      "choix": [
+        "oui",
+        "non",
+        "je ne sais pas"
+      ],
+      "effets": {
+        "oui": {
+          "ajouter": [
+            "ci_loi2021_894_art10"
+          ],
+          "note": "Une ordonnance de protection peut être demandée en urgence."
+        }
+      }
+    }
+  ],
+  "reponse": "Les faits sexuels sur un enfant sont très graves. Une pénétration à but sexuel sur un mineur de quinze ans est un viol, même s’il a consenti, et le viol d’un mineur est puni de l’emprisonnement à vie. Des attouchements sans pénétration pourraient relever de l’attentat à la pudeur, puni plus lourdement avec violences ; des gestes à but sexuel sur un mineur de quinze ans pourraient aussi être qualifiés de pédophilie. Un mineur de moins de seize ans est entendu par la police ou la justice en présence de son représentant légal ou d’un éducateur spécialisé. Une victime mineure peut encore agir pendant deux ans après sa majorité.",
+  "demarches": [
+    "Mettre l’enfant à l’abri de la personne mise en cause.",
+    "Appeler le 116, ou le 1308.",
+    "Emmener l’enfant dans un centre de santé sans attendre.",
+    "L’écouter sans le forcer et éviter de lui faire répéter son récit.",
+    "Signaler les faits à la police, à la gendarmerie ou au procureur."
+  ],
+  "pieces": [
+    "Certificat médical",
+    "Acte de naissance si possible",
+    "Récit daté, avec les mots de l’enfant",
+    "Témoignages"
+  ],
+  "services": [
+    "116",
+    "hopital",
+    "commissariat",
+    "1308",
+    "plateforme_vbg"
+  ],
+  "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+  }
+}

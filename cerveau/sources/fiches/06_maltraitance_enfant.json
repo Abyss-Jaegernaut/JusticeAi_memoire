@@ -1,0 +1,91 @@
+{
+  "id": "maltraitance_enfant",
+  "titre": "Maltraitance ou privation de soins d’un enfant",
+  "cadre": {
+    "quand": "Un enfant ou un mineur (y compris une petite domestique) battu, brûlé, enfermé, affamé, privé de soins ou négligé.",
+    "pas_quand": "Geste sexuel (violences sexuelles sur un enfant). Excision. Mariage forcé. Seulement la pension impayée (pension)."
+  },
+  "danger_possible": true,
+  "phrases_exemples": [
+    "les parents frappent leur enfant très fort",
+    "ma voisine maltraite son fils",
+    "un enfant est battu tous les jours chez sa tante",
+    "on ne donne pas à manger à la petite",
+    "mon ex bat notre fils quand il est chez lui",
+    "le tuteur brûle l’enfant pour le punir",
+    "la belle-mère fait souffrir les enfants de son mari",
+    "un enfant dort dehors et n’est pas soigné",
+    "une fillette confiée à la famille est maltraitée",
+    "les parents sont toujours ivres et abandonnent les enfants à eux-mêmes",
+    "on tape mon enfant jusqu’au sang",
+    "un enfant porte des traces de coups",
+    "la petite bonne est frappée par sa patronne",
+    "une petite fille placée comme domestique reçoit des coups"
+  ],
+  "articles_principaux": [
+    "ci_cp_art421",
+    "ci_minorite_art27",
+    "ci_minorite_art22"
+  ],
+  "articles_secondaires": [
+    "ci_cde_art19",
+    "ci_minorite_art29",
+    "ci_cpp_art785"
+  ],
+  "questions": [
+    {
+      "id": "auteur",
+      "texte": "Qui fait cela à l’enfant ?",
+      "choix": [
+        "un parent ou tuteur",
+        "une autre personne"
+      ],
+      "effets": {
+        "un parent ou tuteur": {
+          "note": "La peine pourrait être plus lourde quand l’auteur est un parent, un tuteur ou une personne chargée de l’enfant."
+        }
+      }
+    },
+    {
+      "id": "domicile",
+      "texte": "Les violences ont-elles lieu là où l’enfant habite ?",
+      "choix": [
+        "oui",
+        "non"
+      ],
+      "effets": {
+        "oui": {
+          "ajouter": [
+            "ci_loi2021_894_art10"
+          ],
+          "note": "Une ordonnance de protection peut être demandée en urgence par le parent de l’enfant."
+        }
+      }
+    }
+  ],
+  "reponse": "Les violences contre un mineur, ou le fait de le priver de nourriture ou de soins au point de mettre sa santé en danger, pourraient être punis. Le juge des tutelles peut prendre des mesures pour protéger un mineur dont la santé, la moralité ou l’éducation sont compromises ; il peut, si nécessaire, le confier à une autre personne ou à un service de protection. Quand les personnes qui exercent l’autorité parentale mettent l’enfant en danger, elles pourraient en être privées, même sans condamnation pénale.",
+  "demarches": [
+    "En cas de danger immédiat, appeler la police ou la gendarmerie.",
+    "Appeler le 116.",
+    "Faire soigner l’enfant.",
+    "Signaler la situation à un service social, à la police ou au procureur : ils peuvent saisir le juge."
+  ],
+  "pieces": [
+    "Certificat médical",
+    "Photos des traces",
+    "Témoignages des voisins ou de l’école",
+    "Rapport social"
+  ],
+  "services": [
+    "116",
+    "plateforme_vbg",
+    "commissariat",
+    "juge_famille",
+    "hopital"
+  ],
+  "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+  }
+}

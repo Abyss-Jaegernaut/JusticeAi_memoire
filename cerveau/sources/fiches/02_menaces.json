@@ -1,0 +1,99 @@
+{
+  "id": "menaces",
+  "titre": "Menaces de mort ou de violences",
+  "cadre": {
+    "quand": "Menaces de mort ou de violences, dites, écrites ou envoyées, par quelqu'un (conjoint, ex, proche ou autre), sans coups racontés.",
+    "pas_quand": "Des coups ont été donnés par le conjoint (coups). La menace est seulement de mettre dehors (chassée du logement). Menace de diffuser des photos (non couvert)."
+  },
+  "danger_possible": true,
+  "phrases_exemples": [
+    "il me menace de mort",
+    "il m’a dit qu’il allait me tuer",
+    "mon ex me menace par message",
+    "il dit qu’il va me blesser si je le quitte",
+    "je reçois des menaces au téléphone",
+    "il m’envoie des vocaux pour me faire peur",
+    "mon oncle a promis de me faire du mal",
+    "il m’a montré un couteau et m’a menacée",
+    "si je parle il va me faire du mal",
+    "quelqu’un m’écrit qu’il va brûler ma maison",
+    "il menace mes enfants",
+    "mon voisin me menace tous les jours",
+    "j’ai peur parce qu’il a juré de me finir"
+  ],
+  "articles_principaux": [
+    "ci_cp_art444",
+    "ci_cyber_art66"
+  ],
+  "articles_secondaires": [
+    "ci_loi2021_894_art1",
+    "ci_loi2021_894_art3",
+    "ci_loi2021_894_art4",
+    "ci_loi2021_894_art5",
+    "ci_loi2021_894_art12"
+  ],
+  "questions": [
+    {
+      "id": "auteur",
+      "texte": "Qui fait ces menaces ?",
+      "choix": [
+        "conjoint ou ex",
+        "membre de la famille",
+        "autre personne"
+      ],
+      "effets": {
+        "conjoint ou ex": {
+          "ajouter": [
+            "ci_loi2021_894_art7"
+          ],
+          "note": "Quand la menace vient du conjoint ou du concubin, l’article 444 prévoit une peine particulière : son application à une menace seulement orale est à faire vérifier."
+        },
+        "membre de la famille": {
+          "ajouter": [
+            "ci_loi2021_894_art7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "trace",
+      "texte": "Les menaces sont-elles écrites ou enregistrées (messages, vocaux, vidéos) ?",
+      "choix": [
+        "oui",
+        "non"
+      ],
+      "effets": {
+        "oui": {
+          "note": "Gardez les messages et les captures d’écran. Ne supprimez pas la conversation."
+        },
+        "non": {
+          "note": "Notez les dates, les paroles exactes et les personnes qui ont entendu."
+        }
+      }
+    }
+  ],
+  "reponse": "Les menaces de mort ou de violences graves pourraient être punies, notamment quand elles sont faites par écrit, image ou symbole. Une menace dite à l’oral est visée quand elle est accompagnée d’un ordre ou d’une condition. Des menaces envoyées par téléphone ou sur les réseaux, sous forme d’écrit, d’image, de son ou de vidéo, pourraient aussi relever de la loi sur la cybercriminalité. Si la personne qui menace vit avec vous, fait partie de la famille ou a été en couple avec vous, une ordonnance de protection pourrait être demandée quand les violences et le danger paraissent vraisemblables.",
+  "demarches": [
+    "En cas de danger immédiat, se mettre à l’abri et appeler la police ou la gendarmerie.",
+    "Garder les preuves sans répondre aux provocations.",
+    "Appeler le 1308.",
+    "Porter plainte au commissariat, à la gendarmerie ou au parquet.",
+    "Demander une ordonnance de protection si les conditions sont réunies."
+  ],
+  "pieces": [
+    "Captures des messages",
+    "Messages vocaux",
+    "Témoignages",
+    "Dates et paroles exactes"
+  ],
+  "services": [
+    "1308",
+    "commissariat",
+    "juge_protection"
+  ],
+  "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+  }
+}

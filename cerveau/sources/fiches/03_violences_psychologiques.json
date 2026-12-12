@@ -1,0 +1,84 @@
+{
+  "id": "violences_psychologiques",
+  "titre": "Violences morales et harcèlement du conjoint",
+  "cadre": {
+    "quand": "Violences morales répétées par le conjoint ou un ex : insultes, humiliations, rabaissement, isolement, surveillance, interdiction de sortir ou de voir sa famille, harcèlement.",
+    "pas_quand": "Des coups (coups du conjoint). Harcèlement au travail ou à l'école, ou par un inconnu en ligne (non couvert). Un enfant maltraité."
+  },
+  "danger_possible": false,
+  "phrases_exemples": [
+    "mon mari m’insulte tout le temps",
+    "il me dit que je ne vaux rien",
+    "il me rabaisse devant les enfants",
+    "mon conjoint me surveille et me contrôle sans arrêt",
+    "il m’humilie chaque jour",
+    "il crie sur moi et me traite de tous les noms",
+    "je n’ai plus de force à cause de ses paroles",
+    "mon ex ne me laisse pas tranquille, il me harcèle",
+    "il m’interdit de voir ma famille et me traite de folle",
+    "ma femme m’insulte et me dévalorise tous les jours",
+    "il me fait du mal avec ses mots",
+    "à force de ses insultes je fais des crises d’angoisse"
+  ],
+  "articles_principaux": [
+    "ci_cp_art419_2",
+    "ci_cp_art390_1"
+  ],
+  "articles_secondaires": [
+    "ci_loi2021_894_art1",
+    "ci_loi2021_894_art4",
+    "ci_loi2021_894_art5",
+    "ci_loi2021_894_art12"
+  ],
+  "questions": [
+    {
+      "id": "mineur",
+      "texte": "Un enfant assiste-t-il à ces scènes ?",
+      "choix": [
+        "oui",
+        "non"
+      ],
+      "effets": {
+        "oui": {
+          "note": "La présence d’un mineur qui assiste aux faits est prise en compte par la loi. Elle est importante à signaler."
+        }
+      }
+    },
+    {
+      "id": "sante",
+      "texte": "Cela a-t-il abîmé votre santé (sommeil, angoisse, arrêt de travail) ?",
+      "choix": [
+        "oui",
+        "non"
+      ],
+      "effets": {
+        "oui": {
+          "note": "Un certificat médical ou psychologique peut montrer l’effet sur la santé."
+        }
+      }
+    }
+  ],
+  "reponse": "Des propos ou des comportements répétés d’un conjoint, d’un ancien conjoint ou d’un concubin qui dégradent les conditions de vie et abîment la santé physique ou mentale pourraient être punis comme harcèlement moral. La peine dépend notamment de l’effet sur la santé et de la présence d’un mineur. Le Code pénal précise aussi que les violences sont réprimées quelle que soit leur nature, y compris les violences morales.",
+  "demarches": [
+    "Noter les faits avec leurs dates.",
+    "Parler à une personne de confiance ou appeler le 1308.",
+    "Consulter un professionnel de santé si la santé est atteinte.",
+    "Porter plainte si vous le souhaitez ; un professionnel peut vous aider à préparer le récit."
+  ],
+  "pieces": [
+    "Messages écrits ou vocaux",
+    "Témoignages",
+    "Certificat médical ou psychologique"
+  ],
+  "services": [
+    "1308",
+    "plateforme_vbg",
+    "commissariat",
+    "juge_protection"
+  ],
+  "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+  }
+}

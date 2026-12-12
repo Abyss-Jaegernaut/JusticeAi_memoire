@@ -1,0 +1,91 @@
+{
+  "id": "pension_abandon",
+  "titre": "Pension non payée ou abandon de famille",
+  "cadre": {
+    "quand": "Un conjoint ou un parent qui a quitté la famille ou ne participe plus aux dépenses : pension alimentaire non payée, enfants ou épouse laissés sans argent.",
+    "pas_quand": "Un salaire non payé par un employeur (non couvert). Une dette entre amis (non couvert). Des violences (autres fiches)."
+  },
+  "danger_possible": false,
+  "phrases_exemples": [
+    "mon ex ne paie pas la pension de notre fils",
+    "le père ne participe plus aux dépenses des enfants",
+    "il a abandonné la famille depuis des mois",
+    "mon mari ne donne plus l’argent pour la nourriture",
+    "le juge a fixé une pension mais il ne verse rien",
+    "il est parti quand il a su que j’étais enceinte",
+    "comment obtenir une pension alimentaire",
+    "il refuse de payer l’école des enfants",
+    "mon mari a quitté la maison et nous laisse sans rien",
+    "je m’occupe seule des enfants, leur papa ne donne rien",
+    "puis-je saisir son salaire pour les enfants",
+    "ma femme a abandonné les enfants et ne s’en occupe plus"
+  ],
+  "articles_principaux": [
+    "ci_cp_art453",
+    "ci_cp_art452",
+    "ci_mariage_art52"
+  ],
+  "articles_secondaires": [],
+  "questions": [
+    {
+      "id": "jugement",
+      "texte": "Un juge a-t-il déjà fixé une pension ?",
+      "choix": [
+        "oui",
+        "non",
+        "je ne sais pas"
+      ],
+      "effets": {
+        "oui": {
+          "note": "Gardez la copie du jugement et la liste des mois impayés."
+        },
+        "non": {
+          "note": "Sans décision, l’article sur la pension impayée ne s’applique pas encore : on peut demander au juge de fixer une contribution."
+        }
+      }
+    },
+    {
+      "id": "maries",
+      "texte": "Le couple est-il marié civilement ?",
+      "choix": [
+        "oui",
+        "non"
+      ],
+      "effets": {
+        "oui": {
+          "ajouter": [
+            "ci_mariage_art54"
+          ],
+          "note": "Entre époux, le tribunal peut aussi ordonner des mesures urgentes si le manquement met la famille en péril."
+        },
+        "non": {
+          "note": "Les règles entre époux (saisie des revenus) ne s’appliquent pas à un couple non marié : faites vérifier votre situation."
+        }
+      }
+    }
+  ],
+  "reponse": "Quand une pension alimentaire a été fixée par un juge et reste volontairement impayée pendant plus de deux mois, cela pourrait être puni. Le Code pénal punit aussi certains abandons de famille, par exemple quitter la maison longtemps en négligeant ses obligations envers les enfants, ou, pour un mari, abandonner sans motif légitime sa femme qu’il sait enceinte ; des conditions de poursuite s’appliquent. Entre époux, si l’un ne contribue pas aux charges du ménage, l’autre peut obtenir du président du tribunal l’autorisation de saisir une partie de ses revenus.",
+  "demarches": [
+    "Rassembler les preuves des dépenses et des mois impayés.",
+    "Consulter un centre social ou le bureau d’aide juridictionnelle.",
+    "Saisir le juge pour fixer ou faire respecter la pension.",
+    "En cas de pension fixée et impayée, porter plainte."
+  ],
+  "pieces": [
+    "Jugement fixant la pension s’il existe",
+    "Actes de naissance des enfants",
+    "Acte de mariage s’il existe",
+    "Preuves des dépenses et des impayés"
+  ],
+  "services": [
+    "juge_famille",
+    "aide_juridictionnelle",
+    "plateforme_vbg",
+    "1308"
+  ],
+  "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "chassee_logement",
+  "titre": "Chassé·e du logement familial",
+  "cadre": {
+    "quand": "Une personne mise ou menacée d'être mise hors du logement du couple ou de la famille par le conjoint, la belle-famille ou des parents : serrure changée, affaires jetées, après une dispute, une séparation ou un décès.",
+    "pas_quand": "Un litige de loyer avec un propriétaire qui n'est pas de la famille (non couvert). Un partage d'héritage sans que personne soit mis dehors (non couvert)."
+  },
+  "danger_possible": false,
+  "phrases_exemples": [
+    "il m’a mise à la porte",
+    "mon mari veut que je quitte la maison",
+    "il a changé les serrures et je ne peux plus rentrer",
+    "il a jeté mes affaires dehors",
+    "mon mari menace de me chasser du domicile",
+    "il veut louer notre maison sans mon accord",
+    "il a vendu les meubles de la famille sans me demander",
+    "je suis à la rue avec les enfants parce qu’il m’a renvoyée",
+    "mon concubin me met dehors",
+    "ai-je le droit de rester dans la maison",
+    "il me dit de prendre mes bagages et de partir",
+    "mon époux a ramené une autre femme et veut que je parte"
+  ],
+  "articles_principaux": [
+    "ci_mariage_art53",
+    "ci_loi2021_894_art7",
+    "ci_loi2021_894_art1"
+  ],
+  "articles_secondaires": [
+    "ci_loi2021_894_art4",
+    "ci_loi2021_894_art5"
+  ],
+  "questions": [
+    {
+      "id": "maries",
+      "texte": "Le couple est-il marié civilement ?",
+      "choix": [
+        "oui",
+        "non",
+        "je ne sais pas"
+      ],
+      "effets": {
+        "oui": {
+          "ajouter": [
+            "ci_mariage_art46"
+          ],
+          "note": "Entre époux, une résidence séparée peut aussi être demandée au président du tribunal quand la vie commune présente un danger."
+        },
+        "non": {
+          "note": "Pour un couple non marié, la protection du logement passe surtout par l’ordonnance de protection en cas de violences ; le reste est à vérifier avec un professionnel."
+        }
+      }
+    },
+    {
+      "id": "violences",
+      "texte": "Y a-t-il aussi des violences ou des menaces ?",
+      "choix": [
+        "oui",
+        "non"
+      ],
+      "effets": {
+        "non": {
+          "note": "Sans violences, les mesures de protection citées ne s’appliquent pas forcément : faites vérifier votre situation."
+        }
+      }
+    }
+  ],
+  "reponse": "Entre époux, aucun ne peut, sans l’accord de l’autre, disposer des droits qui assurent le logement de la famille ni des meubles qui le garnissent. Quand des violences sont en cause, le président du tribunal pourrait, par une ordonnance de protection, ordonner la résidence séparée ; la jouissance du logement revient alors en principe à la personne qui n’est pas l’auteur des violences, y compris pour des concubins qui partagent un logement. Les dépenses de la résidence séparée peuvent être mises à la charge de l’auteur.",
+  "demarches": [
+    "Mettre en lieu sûr les papiers importants si cela est sans danger.",
+    "Appeler le 1308.",
+    "Demander une ordonnance de protection en cas de violences.",
+    "Consulter un centre social, un avocat ou le bureau d’aide juridictionnelle."
+  ],
+  "pieces": [
+    "Acte de mariage s’il existe",
+    "Bail ou papiers du logement",
+    "Actes de naissance des enfants",
+    "Témoignages"
+  ],
+  "services": [
+    "1308",
+    "juge_protection",
+    "juge_famille",
+    "plateforme_vbg",
+    "aide_juridictionnelle"
+  ],
+  "relecture": {
+    "par": "À COMPLÉTER",
+    "date": null,
+    "statut": "a_relire"
+  }
+}
