@@ -7,6 +7,7 @@ from apps.rag import composeur
 
 from .consignes import CONSIGNES, SCHEMA, rediger_demande
 from .domaine import enrichir_domaine
+from .explicatif import repondre
 from .fournisseur import ErreurIA
 from .validation import valider_reponse_ia
 
@@ -14,9 +15,14 @@ journal = logging.getLogger('monjuriste')
 
 
 def enrichir(service, texte, pour, contexte, base):
-    # Travail, foncier, affaires : pas de fiche, l'IA explique les textes proches.
-    if base.get('domaine') and base.get('a_verifier') and not contexte.situation_id:
-        return enrichir_domaine(service, texte, pour, base)
+    # Sans fiche relue : l'IA explique ce que disent les textes, chaque point renvoyant a son article.
+    if base['statut'] == 'hors_champ' and not contexte.situation_id:
+        r = repondre(service, texte, pour, base)
+        if r is not None:
+            return r
+        if base.get('domaine') and base.get('a_verifier'):
+            return enrichir_domaine(service, texte, pour, base)
+        return base
     cerveau = service.cerveau
     candidats_articles, candidats_fiches = service.moteur.candidats(texte)
     fiche = cerveau.fiche.get(contexte.situation_id) if base['confirmee'] else None
