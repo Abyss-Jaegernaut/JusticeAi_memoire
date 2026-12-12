@@ -12,6 +12,10 @@ CANDIDATS_FICHES = 3
 # Domaines hors violences (travail, foncier, affaires) : le texte le plus proche
 # doit ressembler assez à la question, sinon on s'abstient.
 SEUIL_DOMAINE = 0.50
+PROFONDEUR_VBG = 40
+SCORE_SUR = 0.55  # au-dessus : la fiche est reconnue sans condition
+LEXICAL_SUR = 0.40
+LEXICAL_MINIMUM = 0.20  # en dessous, aucun mot de la personne ne rappelle la fiche
 ARTICLES_DOMAINE = 5
 PROFONDEUR_DOMAINE = 15
 BRUIT_DOMAINE = re.compile(r"c[ôo]te\s+d['’]?\s*ivoire|ivoirien(?:ne)?s?", re.I)
@@ -36,7 +40,9 @@ class Moteur:
             vecteurs = [self.encodeur.vecteur(s) for s in segments(texte)]
         articles = chercher_articles(self.cerveau, texte, None if vecteurs is None else vecteurs[0], self.encodeur)
         # Les fiches ne se jugent que sur les articles des violences.
-        articles_vbg = [x for x in articles if self._domaine_de(x[1]) == 'vbg']
+        # ... et seulement ceux qui figurent dans les premiers du classement général : un article de violences
+        # classé 200e ne dit rien de la question (la poésie, la cuisine).
+        articles_vbg = [x for x in articles[:PROFONDEUR_VBG] if self._domaine_de(x[1]) == 'vbg']
         notes = noter_fiches(self.cerveau, self.index_phrases, texte, articles_vbg, self.encodeur, vecteurs)
         return articles, notes
 
@@ -92,4 +98,12 @@ class Moteur:
             vbg = [i for _, i in articles if self._domaine_de(i) == 'vbg']
             a_verifier = [self.cerveau.articles[i]['id'] for i in vbg[:ARTICLES_A_VERIFIER]] if proche else []
             return composeur.hors_champ(self.cerveau, a_verifier)
+        if notes and notes[0][0] < SCORE_SUR and notes[0][2]['lexical'] < LEXICAL_SUR:
+            # Une fiche à peine reconnue ne passe pas devant un autre domaine clairement identifié
+            # (« enceinte… employeur… renvoyer » est du travail), ni devant un texte sans rapport (un poème).
+            autre = self.domaine(texte, articles)
+            if autre:
+                return composeur.textes_proches(self.cerveau, *autre)
+            if notes[0][2]['lexical'] < LEXICAL_MINIMUM:
+                return composeur.hors_champ(self.cerveau, [])
         return composeur.proposer(self.cerveau, statut, ids)
