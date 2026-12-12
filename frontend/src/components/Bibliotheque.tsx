@@ -1,47 +1,154 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { DOMAINES } from "@/config/domaines";
 import { IcLoupe } from "./Icones";
+import {
+  chercher, favoris, lienArticle, lienTexte, listerTextes,
+  type ArticleResume, type Favori, type Liste,
+} from "@/lib/biblio";
 
-export interface Texte { id: string; titre: string; groupe: string; annee: string; fiabilite: string; disponible: boolean }
+type Vue = "textes" | "favoris" | "chiffres";
+export const libelle = (d: string) => DOMAINES[d] ?? d;
 
-// Bibliotheque : les textes de loi que Justice AI connait, par domaine, avec recherche.
-export default function Bibliotheque({ textes }: { textes: Texte[] }) {
-  const groupes = useMemo(() => {
-    const n = new Map<string, number>();
-    textes.forEach((t) => n.set(t.groupe, (n.get(t.groupe) ?? 0) + 1));
-    return [...n.entries()].sort((a, b) => b[1] - a[1]);
-  }, [textes]);
-  const [groupe, setGroupe] = useState<string | null>(null);
+// Bibliotheque : les textes de loi que Justice AI connait, a lire en entier, avec recherche, favoris et chiffres.
+export default function Bibliotheque() {
+  const [liste, setListe] = useState<Liste | null>(null);
+  const [erreur, setErreur] = useState("");
+  const [vue, setVue] = useState<Vue>("textes");
   const [q, setQ] = useState("");
+  const [domaine, setDomaine] = useState("");
+  const [filtres, setFiltres] = useState(false);
+  const [resultats, setResultats] = useState<{ liste: ArticleResume[]; total: number; q: string } | null>(null);
+  const [cherche, setCherche] = useState(false);
+  const [favs, setFavs] = useState<Favori[]>([]);
 
-  const visibles = textes.filter((t) => (!groupe || t.groupe === groupe) && t.titre.toLowerCase().includes(q.trim().toLowerCase()));
-  const disponibles = textes.filter((t) => t.disponible).length;
+  useEffect(() => { listerTextes().then(setListe).catch((e: Error) => setErreur(e.message)); }, []);
+  useEffect(() => { if (vue === "favoris") setFavs(favoris()); }, [vue]);
+
+  const domaines = useMemo(() => {
+    const n = new Map<string, number>();
+    liste?.textes.forEach((t) => n.set(t.domaine, (n.get(t.domaine) ?? 0) + t.nb));
+    return [...n.entries()].sort((a, b) => b[1] - a[1]);
+  }, [liste]);
+
+  async function lancer(ev?: React.FormEvent) {
+    ev?.preventDefault();
+    const terme = q.trim();
+    if (terme.length < 2) { setResultats(null); return; }
+    setCherche(true);
+    try {
+      const r = await chercher(terme, domaine);
+      setResultats({ liste: r.resultats, total: r.total, q: terme });
+    } catch (e) { setErreur((e as Error).message); } finally { setCherche(false); }
+  }
+
+  const textes = (liste?.textes ?? []).filter((t) => !domaine || t.domaine === domaine);
+  const groupes = [...new Set(textes.map((t) => t.domaine))];
 
   return (
     <div className="page">
-      <div className="page-verre">
+      <div className="page-verre page-large">
         <h1>Bibliothèque juridique</h1>
-        <p>{disponibles} textes de loi sont intégrés à Justice AI (droit ivoirien et OHADA). {textes.length - disponibles} autres sont en cours de collecte.</p>
-        <label className="recherche-page">
-          <IcLoupe />
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher un texte (code, loi, décret…)" aria-label="Rechercher un texte" />
-        </label>
-        <div className="filtres" role="group" aria-label="Filtrer par domaine">
-          <button type="button" className="filtre" aria-pressed={groupe === null} onClick={() => setGroupe(null)}>Tout ({textes.length})</button>
-          {groupes.map(([g, n]) => (
-            <button key={g} type="button" className="filtre" aria-pressed={groupe === g} onClick={() => setGroupe(groupe === g ? null : g)}>{g} ({n})</button>
-          ))}
-        </div>
-        <p className="compte">{visibles.length} résultat{visibles.length > 1 ? "s" : ""}</p>
-        <ul className="livres">
-          {visibles.map((t) => (
-            <li key={t.id} className="livre">
-              <b>{t.titre}</b>
-              <span>{t.groupe}{t.annee ? ` · ${t.annee}` : ""}{t.fiabilite ? ` · ${t.fiabilite}` : ""}{t.disponible ? "" : " · bientôt disponible"}</span>
-            </li>
-          ))}
-        </ul>
+        <p>
+          {liste ? `${liste.textes.length} textes et ${liste.total_articles.toLocaleString("fr-FR")} articles du droit ivoirien et OHADA, à lire en entier.` : "Chargement des textes…"}
+        </p>
+
+        <form className="recherche-ligne" onSubmit={lancer} role="search">
+          <label className="recherche-page">
+            <IcLoupe />
+            <input type="search" value={q} onChange={(e) => { setQ(e.target.value); if (!e.target.value) setResultats(null); }}
+              placeholder="Rechercher un article, une loi, un mot : « préavis », « article 15 »…" aria-label="Rechercher dans la bibliothèque" />
+          </label>
+          <button type="submit" className="bouton-plein" disabled={cherche}>{cherche ? "…" : "Rechercher"}</button>
+          <button type="button" className="filtre" aria-pressed={filtres} onClick={() => setFiltres(!filtres)}>Filtres</button>
+        </form>
+        {filtres && (
+          <div className="filtres" role="group" aria-label="Filtrer par domaine">
+            <button type="button" className="filtre" aria-pressed={domaine === ""} onClick={() => setDomaine("")}>Tous les domaines</button>
+            {domaines.map(([d]) => (
+              <button key={d} type="button" className="filtre" aria-pressed={domaine === d} onClick={() => setDomaine(domaine === d ? "" : d)}>{libelle(d)}</button>
+            ))}
+          </div>
+        )}
+        {erreur && <p className="erreur-bib" role="alert">{erreur}</p>}
+
+        {resultats ? (
+          <section aria-live="polite">
+            <div className="titre-ligne">
+              <h2>Résultats pour « {resultats.q} »</h2>
+              <button type="button" className="filtre" onClick={() => { setResultats(null); setQ(""); }}>Effacer</button>
+            </div>
+            <p className="compte">{resultats.total} article{resultats.total > 1 ? "s" : ""}{resultats.total > resultats.liste.length ? ` (les ${resultats.liste.length} premiers)` : ""}</p>
+            <ul className="livres">
+              {resultats.liste.map((a) => (
+                <li key={a.id}>
+                  <Link className="livre" href={lienArticle(a.id)}>
+                    <b>{a.reference}{a.loi ? ` · ${a.loi}` : ""}</b>
+                    <span>{a.apercu}…</span>
+                  </Link>
+                </li>
+              ))}
+              {resultats.liste.length === 0 && <li className="vide">Aucun article ne correspond. Essayez un mot plus simple.</li>}
+            </ul>
+          </section>
+        ) : (
+          <>
+            <div className="onglets" role="tablist">
+              {([["textes", "Textes de loi"], ["favoris", "Mes favoris"], ["chiffres", "En chiffres"]] as [Vue, string][]).map(([v, n]) => (
+                <button key={v} type="button" role="tab" aria-selected={vue === v} className="onglet" onClick={() => setVue(v)}>{n}</button>
+              ))}
+            </div>
+
+            {vue === "textes" && groupes.map((g) => (
+              <section key={g}>
+                <h2>{libelle(g)}</h2>
+                <ul className="grille-livres">
+                  {textes.filter((t) => t.domaine === g).map((t) => (
+                    <li key={t.id}>
+                      <Link className="livre" href={lienTexte(t.id)}>
+                        <b>{t.titre}</b>
+                        <span>{t.nb} article{t.nb > 1 ? "s" : ""}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+
+            {vue === "favoris" && (
+              <section>
+                <p className="compte">Gardés dans ce navigateur uniquement : rien n'est envoyé au serveur.</p>
+                <ul className="livres">
+                  {favs.map((f) => (
+                    <li key={f.id}><Link className="livre" href={lienArticle(f.id)}><b>{f.reference}</b><span>{f.loi}</span></Link></li>
+                  ))}
+                  {favs.length === 0 && <li className="vide">Aucun favori. Ouvrez un article et choisissez « Favori ».</li>}
+                </ul>
+              </section>
+            )}
+
+            {vue === "chiffres" && liste && (
+              <section>
+                <div className="chiffres">
+                  <div><b>{liste.textes.length}</b><span>textes de loi</span></div>
+                  <div><b>{liste.total_articles.toLocaleString("fr-FR")}</b><span>articles</span></div>
+                  <div><b>{domaines.length}</b><span>domaines</span></div>
+                </div>
+                <ul className="barres">
+                  {domaines.map(([d, n]) => (
+                    <li key={d}>
+                      <span>{libelle(d)}</span>
+                      <i style={{ width: `${Math.max(4, (n / domaines[0][1]) * 100)}%` }} />
+                      <em>{n.toLocaleString("fr-FR")}</em>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </>
+        )}
       </div>
     </div>
   );

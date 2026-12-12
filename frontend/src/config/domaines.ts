@@ -7,6 +7,7 @@ export const DOMAINES: Record<string, string> = {
   famille: "Famille",
   civil: "Droit civil",
   penal: "Droit pénal",
+  vbg: "Violences basées sur le genre",
   education: "Éducation",
   numerique: "Numérique",
   sante: "Santé",

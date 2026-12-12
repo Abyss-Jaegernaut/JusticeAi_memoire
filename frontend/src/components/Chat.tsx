@@ -14,7 +14,7 @@ const HAUTEUR_MAX = 176;
 // Chat JusticeAi : une zone de messages, une barre de saisie en verre, un bouton Live qui ouvre une fenetre.
 export default function Chat() {
   const { actif, actifId, brouillon, setBrouillon, ajouter, maj } = useSession();
-  const [pour, setPour] = useState<Pour>("moi");
+  const pour: Pour = "moi"; // la question est toujours posée pour soi : les conseils sont les mêmes
   const [live, setLive] = useState(false);
   const champ = useRef<HTMLTextAreaElement>(null);
   const zone = useRef<HTMLDivElement>(null);
@@ -109,9 +109,6 @@ export default function Chat() {
             placeholder="Posez votre question, avec vos mots"
             onChange={(ev) => { setBrouillon(ev.target.value); ajuster(ev.target); }}
             onKeyDown={(ev) => { if (ev.key === "Enter" && !ev.shiftKey && !ev.nativeEvent.isComposing) { ev.preventDefault(); if (!occupe) envoyer(); } }} />
-          <button type="button" className="pour-bouton" aria-pressed={pour === "proche"} onClick={() => setPour(pour === "moi" ? "proche" : "moi")} title="Pour qui est la question ?">
-            {pour === "moi" ? "Pour moi" : "Pour un proche"}
-          </button>
           <button type="button" className="live-bouton" onClick={() => setLive(true)} aria-label="Ouvrir le mode Live (voix)" title="Parler à Justice AI à voix haute">
             <IcOndes /><span>Live</span>
           </button>
