@@ -13,7 +13,7 @@ class Contexte(Schema):
 
 class Requete(Schema):
     cerveau_version: str
-    texte: str  # déjà masqué par l'application
+    texte: str
     pour: Literal['moi', 'proche'] = 'moi'
     contexte: Contexte = Contexte()
 

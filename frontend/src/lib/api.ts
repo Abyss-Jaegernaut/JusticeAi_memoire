@@ -1,4 +1,3 @@
-import { masquer } from "./masquage";
 import type { Contexte, Details, Reponse } from "./types";
 
 export class ErreurApi extends Error {
@@ -16,7 +15,7 @@ export async function versionCerveau(): Promise<string> {
 }
 
 export async function analyser(texte: string, pour: "moi" | "proche", contexte: Contexte): Promise<Reponse> {
-  const corps = { cerveau_version: await versionCerveau(), texte: masquer(texte), pour, contexte };
+  const corps = { cerveau_version: await versionCerveau(), texte, pour, contexte };
   const r = await fetch("/api/v1/analyser", {
     method: "POST",
     headers: { "content-type": "application/json" },

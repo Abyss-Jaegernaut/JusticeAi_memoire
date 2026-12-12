@@ -8,7 +8,7 @@ from ninja import Router
 from apps.llm.analyse import enrichir
 
 from .bibliotheque import router as routes_bibliotheque
-from .protections import appel_autorise, masquage_secours
+from .protections import appel_autorise
 from .schemas import DemandeDetails, Requete
 from .services import service
 
@@ -42,7 +42,6 @@ def analyser(request, requete: Requete):
     if requete.cerveau_version != s.cerveau.version:
         return erreur(409, 'version du cerveau différente')
 
-    texte = masquage_secours(texte)
     contexte = requete.contexte
     base = s.moteur.analyser(texte, pour=requete.pour, situation_id=contexte.situation_id,
                              reponses=contexte.reponses, refus=contexte.refus)

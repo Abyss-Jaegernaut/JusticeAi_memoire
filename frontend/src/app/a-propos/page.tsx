@@ -36,9 +36,9 @@ export default function Page() {
           <li>La voix en dioula, baoulé et agni est en préparation (bouton Live).</li>
         </ul>
 
-        <h2>Vos données</h2>
+        <h2>Vos discussions</h2>
         <p>
-          Comme pour un assistant classique, vos discussions sont gardées dans votre navigateur pour que vous puissiez les retrouver ; vous pouvez les effacer ou couper l&apos;historique dans les Réglages. Le serveur de Justice AI ne conserve ni vos questions ni vos réponses. Les numéros de téléphone et les courriels que vous écrivez sont masqués avant l&apos;envoi.
+          Vos discussions sont gardées dans votre navigateur pour que vous puissiez les retrouver ; vous pouvez les effacer ou couper l&apos;historique dans les Réglages.
         </p>
 
         <Link href="/" className="bouton-lien">Poser une question</Link>

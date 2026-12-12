@@ -7,7 +7,6 @@ from unittest import mock
 from django.core.cache import cache
 from django.test import SimpleTestCase, override_settings
 
-from apps.api.protections import masquage_secours
 from apps.api.services import service
 from apps.llm.fournisseur import (ErreurIA, FournisseurChaine, FournisseurFactice, FournisseurGemini,
                             creer_chaine)
@@ -98,19 +97,6 @@ class AvecIATests(Base):
         self.assertIn('Code pénal', r['explication'])
         self.assertIn('professionnel', r['pour_votre_cas'])
 
-    def test_masquage_avant_envoi_a_l_ia(self):
-        vu = []
-
-        def espion(consignes, demande, schema):
-            vu.append(demande)
-            raise ErreurIA('test')
-
-        with mock.patch.object(FournisseurFactice, 'analyser', side_effect=espion):
-            r = self.poster('Appelez-moi au 07 08 09 10 11 ou a.b@exemple.com, il me frappe').json()
-        self.assertNotIn('07 08 09 10 11', vu[0])
-        self.assertNotIn('a.b@exemple.com', vu[0])
-        self.assertFalse(r['ia_utilisee'])  # panne : réponse du moteur, sans erreur
-
     def test_invention_de_l_ia_refusee(self):
         mauvaise = {'statut': 'reconnue', 'situations': [], 'articles': [{'id': 'ci_cp_art383', 'pourquoi': ''}],
                     'explication': 'La peine serait de 99 ans de prison.'}
@@ -149,12 +135,6 @@ class ControleTests(SimpleTestCase):
     def test_format_invalide(self):
         self.assertFalse(valider_reponse_ia({'statut': 'autre'}, {}, set(), '')[0])
         self.assertFalse(valider_reponse_ia('texte', {}, set(), '')[0])
-
-    def test_masquage_secours(self):
-        t = masquage_secours('Mon numéro +225 07 08 09 10 11, 0708091011, x@y.ci. Il a 12 ans, en 2024.')
-        self.assertEqual(t.count('[NUMÉRO MASQUÉ]'), 2)
-        self.assertIn('[EMAIL MASQUÉ]', t)
-        self.assertIn('12 ans, en 2024', t)
 
     def test_gemini_demande_de_ne_rien_garder(self):
         corps = FournisseurGemini('gemini-3.5-flash-lite', 'cle-fictive', 8).corps('c', 'd', {})

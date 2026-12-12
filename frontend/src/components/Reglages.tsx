@@ -58,7 +58,7 @@ export default function Reglages() {
           <h2>Historique</h2>
           <Choix nom="Historique" valeur={p.historique ? "oui" : "non"} onChange={(v) => maj({ historique: v === "oui" })}
             options={[["oui", "Garder mes discussions"], ["non", "Ne rien garder"]]} />
-          <p className="compte">{discussions.length} discussion{discussions.length > 1 ? "s" : ""} gardée{discussions.length > 1 ? "s" : ""} sur cet appareil. Le serveur ne conserve ni vos questions ni vos réponses.</p>
+          <p className="compte">{discussions.length} discussion{discussions.length > 1 ? "s" : ""} gardée{discussions.length > 1 ? "s" : ""} sur cet appareil.</p>
           <div className="actions-article">
             <button type="button" className="filtre" disabled={discussions.length === 0} onClick={() => { effacerTout(); dire("Historique effacé."); }}>Effacer l&apos;historique</button>
             <span className="note" role="status">{note}</span>
@@ -89,10 +89,6 @@ export default function Reglages() {
           </div>
         </section>
 
-        <section className="bloc-reglage">
-          <h2>Confidentialité</h2>
-          <p>Vos questions sont envoyées au serveur de Justice AI et au modèle d&apos;IA pour préparer la réponse ; les numéros de téléphone et les courriels sont masqués avant l&apos;envoi. Comme pour tout assistant, évitez d&apos;y écrire des informations dont vous n&apos;avez pas besoin.</p>
-        </section>
       </div>
     </div>
   );

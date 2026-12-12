@@ -91,15 +91,3 @@ class DomainesAvecIATests(SimpleTestCase):
         self.assertFalse(r['ia_utilisee'])
         self.assertEqual(r['domaine'], 'travail')
         self.assertTrue(r['a_verifier'])
-
-    def test_masquage_avant_envoi(self):
-        vu = []
-
-        def espion(consignes, demande, schema):
-            vu.append(demande)
-            raise ErreurIA('test')
-
-        with mock.patch.object(FournisseurFactice, 'analyser', side_effect=espion):
-            self.poser(QUESTION + ' Mon numéro : 07 08 09 10 11')
-        self.assertTrue(vu)
-        self.assertNotIn('07 08 09 10 11', vu[0])

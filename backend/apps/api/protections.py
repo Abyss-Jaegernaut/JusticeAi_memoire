@@ -1,4 +1,4 @@
-"""Limite d'appels, second masquage et journal sans contenu."""
+"""Limite d'appels et journal sans contenu."""
 import logging
 import re
 import time
@@ -8,16 +8,6 @@ from django.core.cache import cache
 from django.http import HttpResponse
 
 journal = logging.getLogger('monjuriste')
-
-TELEPHONE = re.compile(r'(?<![\w])(?:\+|00)?(?:225[\s.-]?)?\d{2}(?:[\s.-]?\d{2}){3,4}(?!\d)')
-COURRIEL = re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)+')
-
-
-def masquage_secours(texte):
-    """L'application masque déjà ; ceci retire les numéros et courriels qui
-    auraient échappé, avant tout envoi à l'IA."""
-    return TELEPHONE.sub('[NUMÉRO MASQUÉ]', COURRIEL.sub('[EMAIL MASQUÉ]', texte))
-
 
 def adresse(request):
     directe = request.META.get('REMOTE_ADDR', '?')
