@@ -37,3 +37,14 @@ models/
 .vscode/
 .DS_Store
 Thumbs.db
+# Environnements Python locaux
+.venv-*/
+
+# Corpus : les PDF restent en local (poids, licences), les articles extraits sont versionnes
+corpus/pdf/
+corpus/texte/
+corpus/brut/
+
+# Sorties de mesure volumineuses
+evaluation/**/resultats/
+evaluation/**/*.log
