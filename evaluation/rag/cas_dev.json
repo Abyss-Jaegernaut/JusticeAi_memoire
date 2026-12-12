@@ -1,0 +1,992 @@
+{
+ "note": "Phrases inventées par l'équipe de développement. Réglage du moteur seulement.",
+ "cas": [
+  {
+   "texte": "Mon mari me frappe presque tous les soirs",
+   "situations": [
+    "coups_conjoint"
+   ],
+   "articles_attendus": [
+    "ci_cp_art383",
+    "ci_cp_art381",
+    "ci_loi2021_894_art1"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Il me tape et me menace de me tuer",
+   "situations": [
+    "coups_conjoint",
+    "menaces"
+   ],
+   "articles_attendus": [
+    "ci_cp_art444",
+    "ci_cp_art383",
+    "ci_cp_art381"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Je veux que le juge lui interdise de s approcher de moi",
+   "situations": [
+    "coups_conjoint",
+    "menaces",
+    null
+   ],
+   "articles_attendus": [
+    "ci_loi2021_894_art7",
+    "ci_loi2021_894_art3",
+    "ci_loi2021_894_art5"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Il m a mise dehors de la maison avec mes affaires",
+   "situations": [
+    "chassee_logement"
+   ],
+   "articles_attendus": [
+    "ci_mariage_art53",
+    "ci_loi2021_894_art7",
+    "ci_mariage_art46"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Le père de mes enfants ne me donne plus rien pour les nourrir",
+   "situations": [
+    "pension_abandon"
+   ],
+   "articles_attendus": [
+    "ci_cp_art452",
+    "ci_cp_art453",
+    "ci_mariage_art52",
+    "ci_mariage_art54"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Il refuse de payer la pension que le tribunal a fixée",
+   "situations": [
+    "pension_abandon"
+   ],
+   "articles_attendus": [
+    "ci_cp_art453"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "On veut me donner en mariage de force à un vieux",
+   "situations": [
+    "mariage_force"
+   ],
+   "articles_attendus": [
+    "ci_cp_art439",
+    "ci_loi2021_894_art10",
+    "ci_mariage_art4",
+    "ci_mariage_art2"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Mes parents veulent marier ma petite soeur de 15 ans",
+   "situations": [
+    "mariage_force"
+   ],
+   "articles_attendus": [
+    "ci_mariage_art2",
+    "ci_cp_art439",
+    "ci_loi2021_894_art10"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Ils veulent couper ma fille au village",
+   "situations": [
+    "excision"
+   ],
+   "articles_attendus": [
+    "ci_cp_art394",
+    "ci_cp_art397",
+    "ci_maputo_art5"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Un homme a forcé ma voisine à coucher avec lui",
+   "situations": [
+    "viol_adulte"
+   ],
+   "articles_attendus": [
+    "ci_cp_art403",
+    "ci_cp_art404"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "L oncle touche les parties intimes de la petite",
+   "situations": [
+    "violences_sexuelles_enfant"
+   ],
+   "articles_attendus": [
+    "ci_cp_art407",
+    "ci_cp_art408",
+    "ci_cp_art414",
+    "ci_cp_art405",
+    "ci_cp_art410"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Mon patron me fait des avances et menace de me renvoyer",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_cp_art418",
+    "ci_travail_art5"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "On m a renvoyée du travail parce que je suis enceinte",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_travail_art23_4",
+    "ci_travail_art4"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Il a mis mes photos nues sur WhatsApp",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_cyber_art62",
+    "ci_cp_art357",
+    "ci_cyber_art60"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Il m envoie des messages disant qu il va me faire du mal",
+   "situations": [
+    "menaces"
+   ],
+   "articles_attendus": [
+    "ci_cyber_art66",
+    "ci_cp_art444"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Mon mari est mort et sa famille veut prendre tous les biens",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_succ_art26",
+    "ci_succ_art27",
+    "ci_maputo_art21",
+    "ci_maputo_art20"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "La police exige un certificat médical avant de prendre ma plainte",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_circ016_2016"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Je n ai pas d argent pour payer un avocat",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_loi2021_894_art13",
+    "ci_decret2016_781_art1"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Ma famille me dit de régler ça à l amiable avec l agresseur",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_cpp_art13"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "J ai été violée quand j avais 12 ans, est ce trop tard pour porter plainte",
+   "situations": [
+    "violences_sexuelles_enfant",
+    "viol_adulte"
+   ],
+   "articles_attendus": [
+    "ci_cpp_art784",
+    "ci_cpp_art12"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Une fillette travaille comme servante et on la bat",
+   "situations": [
+    "maltraitance_enfant"
+   ],
+   "articles_attendus": [
+    "ci_cp_art421",
+    "ci_traite_art4",
+    "ci_traite_art6",
+    "ci_arrete2017_017_art4"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Le maître chicote les élèves en classe",
+   "situations": [
+    "maltraitance_enfant",
+    null
+   ],
+   "articles_attendus": [
+    "ci_arrete0075_art1_2"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Ma fille est tombée enceinte et veut garder sa place à l école",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_arrete254_art3",
+    "ci_arrete254_art8"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Le papa refuse de reconnaître mon enfant",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_filiation_art24",
+    "ci_filiation_art26"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Mon enfant n a pas d extrait de naissance",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_etatcivil_art83",
+    "ci_etatcivil_art41"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Je veux divorcer à cause des violences",
+   "situations": [
+    null,
+    "coups_conjoint"
+   ],
+   "articles_attendus": [
+    "ci_divorce_art14",
+    "ci_divorce_art1"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Il m insulte et me rabaisse tout le temps devant les gens",
+   "situations": [
+    "violences_psychologiques"
+   ],
+   "articles_attendus": [
+    "ci_cp_art419_2",
+    "ci_cp_art390_1"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Mon copain m a enfermée dans la chambre pendant deux jours",
+   "situations": [
+    null,
+    "coups_conjoint"
+   ],
+   "articles_attendus": [
+    "ci_cp_art434"
+   ],
+   "variante": "depart"
+  },
+  {
+   "texte": "Mon gars me bastonne quand il a bu",
+   "situations": [
+    "coups_conjoint"
+   ],
+   "articles_attendus": [
+    "ci_cp_art383",
+    "ci_cp_art381",
+    "ci_loi2021_894_art1"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Il a gâté mon visage hier nuit",
+   "situations": [
+    "coups_conjoint"
+   ],
+   "articles_attendus": [
+    "ci_cp_art383",
+    "ci_cp_art381"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Il a dit qu il va me finir si je pars",
+   "situations": [
+    "menaces",
+    "coups_conjoint"
+   ],
+   "articles_attendus": [
+    "ci_cp_art444",
+    "ci_cp_art383"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "J ai peur qu il revienne, comment la justice peut me protéger vite",
+   "situations": [
+    "menaces",
+    "coups_conjoint"
+   ],
+   "articles_attendus": [
+    "ci_loi2021_894_art5",
+    "ci_loi2021_894_art3",
+    "ci_loi2021_894_art7",
+    "ci_loi2021_894_art4"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Mon époux me force à coucher avec lui la nuit",
+   "situations": [
+    "viol_adulte"
+   ],
+   "articles_attendus": [
+    "ci_cp_art403"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Le tonton de la cour a déshabillé ma petite fille",
+   "situations": [
+    "violences_sexuelles_enfant"
+   ],
+   "articles_attendus": [
+    "ci_cp_art407",
+    "ci_cp_art408",
+    "ci_cp_art414",
+    "ci_cp_art406",
+    "ci_cp_art405",
+    "ci_cp_art403",
+    "ci_cp_art404"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Un gars m a attrapé les seins de force dans le gbaka",
+   "situations": [
+    "viol_adulte"
+   ],
+   "articles_attendus": [
+    "ci_cp_art406",
+    "ci_cp_art405"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Le prof demande à coucher avec moi pour me donner des bonnes notes",
+   "situations": [
+    null,
+    "violences_sexuelles_enfant"
+   ],
+   "articles_attendus": [
+    "ci_cp_art418",
+    "ci_cp_art408"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Au bureau mon chef me crie dessus et me rabaisse chaque jour",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_cp_art419_1",
+    "ci_travail_art5"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Le père a fui avec l argent, les enfants n ont rien à manger",
+   "situations": [
+    "pension_abandon"
+   ],
+   "articles_attendus": [
+    "ci_cp_art452",
+    "ci_cp_art453",
+    "ci_mariage_art52",
+    "ci_mariage_art54"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Il m a laissée avec la grossesse et il est parti",
+   "situations": [
+    "pension_abandon"
+   ],
+   "articles_attendus": [
+    "ci_cp_art452"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "La belle famille veut arracher la maison après le décès de mon mari",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_maputo_art21",
+    "ci_succ_art26",
+    "ci_succ_art27",
+    "ci_maputo_art20"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "On veut me faire faire des rites humiliants parce que je suis veuve",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_maputo_art20"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Les vieilles veulent exciser le bébé",
+   "situations": [
+    "excision"
+   ],
+   "articles_attendus": [
+    "ci_cp_art394",
+    "ci_cp_art397",
+    "ci_maputo_art5",
+    "ci_cadbe_art21"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Mon père a pris la dot et veut m envoyer chez un homme que je ne connais pas",
+   "situations": [
+    "mariage_force"
+   ],
+   "articles_attendus": [
+    "ci_cp_art439",
+    "ci_loi2021_894_art10",
+    "ci_mariage_art4",
+    "ci_mariage_art2"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Il menace de publier ma vidéo intime sur Facebook",
+   "situations": [
+    "menaces",
+    null
+   ],
+   "articles_attendus": [
+    "ci_cyber_art66",
+    "ci_cyber_art62"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Des gens m insultent sur TikTok tous les jours",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_cyber_art60"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Il a confisqué mon salaire et ne me laisse pas travailler",
+   "situations": [
+    "violences_psychologiques",
+    null
+   ],
+   "articles_attendus": [
+    "ci_mariage_art57",
+    "ci_mariage_art52",
+    "ci_cp_art419_2"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Il veut vendre la maison où on habite sans me demander",
+   "situations": [
+    "chassee_logement"
+   ],
+   "articles_attendus": [
+    "ci_mariage_art53"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Je ne peux plus vivre avec lui, c est devenu dangereux, je peux dormir ailleurs légalement",
+   "situations": [
+    "chassee_logement",
+    "coups_conjoint",
+    null
+   ],
+   "articles_attendus": [
+    "ci_mariage_art46",
+    "ci_loi2021_894_art7"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Après la séparation qui va garder les enfants",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_divorce_art46",
+    "ci_loi2021_894_art7",
+    "ci_divorce_art19"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Ma voisine frappe la petite fille qu elle garde et ne lui donne pas à manger",
+   "situations": [
+    "maltraitance_enfant"
+   ],
+   "articles_attendus": [
+    "ci_cp_art421"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Une dame a fait venir une fillette du village pour la faire travailler sans la payer",
+   "situations": [
+    "maltraitance_enfant",
+    null
+   ],
+   "articles_attendus": [
+    "ci_traite_art4",
+    "ci_traite_art6",
+    "ci_arrete2017_017_art4",
+    "ci_travail_art23_2"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Mon père refuse que je continue l école",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_ecole_2015_art2_1",
+    "ci_ecole_2015_art17_1",
+    "ci_const_art10"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "J ai raté l année à cause des violences, je veux reprendre les cours",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_arrete254_art3",
+    "ci_arrete254_art8"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Quelqu un a dit à tout le quartier que j ai le sida",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_vih_art47"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Je suis enceinte après un viol, est ce que je peux avorter",
+   "situations": [
+    "viol_adulte"
+   ],
+   "articles_attendus": [
+    "ci_cp_art427",
+    "ci_maputo_art14"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "Au commissariat ils disent d aller d abord chercher le papier du docteur",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_circ016_2016",
+    "ci_loi2021_894_art12",
+    "ci_loi2021_894_art4"
+   ],
+   "variante": "rue"
+  },
+  {
+   "texte": "mon mari me frappe peske tous les sois",
+   "situations": [
+    "coups_conjoint"
+   ],
+   "articles_attendus": [
+    "ci_cp_art383",
+    "ci_cp_art381",
+    "ci_loi2021_894_art1"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "il me tape et me mnace de me tuer",
+   "situations": [
+    "coups_conjoint",
+    "menaces"
+   ],
+   "articles_attendus": [
+    "ci_cp_art444",
+    "ci_cp_art383",
+    "ci_cp_art381"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "j veux ke le juge lui interdise de s aprocher de moi",
+   "situations": [
+    "coups_conjoint",
+    "menaces",
+    null
+   ],
+   "articles_attendus": [
+    "ci_loi2021_894_art7",
+    "ci_loi2021_894_art3",
+    "ci_loi2021_894_art5"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "il m a mise dehors de la mison ac mes affaires",
+   "situations": [
+    "chassee_logement"
+   ],
+   "articles_attendus": [
+    "ci_mariage_art53",
+    "ci_loi2021_894_art7",
+    "ci_mariage_art46"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "le pere de mes enfans ne me dnne plus rien pr les nourrir",
+   "situations": [
+    "pension_abandon"
+   ],
+   "articles_attendus": [
+    "ci_cp_art452",
+    "ci_cp_art453",
+    "ci_mariage_art52",
+    "ci_mariage_art54"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "il refuse de payr la pension ke le tribunal a fxee",
+   "situations": [
+    "pension_abandon"
+   ],
+   "articles_attendus": [
+    "ci_cp_art453"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "on veut me doner en mariage de force a un vieux",
+   "situations": [
+    "mariage_force"
+   ],
+   "articles_attendus": [
+    "ci_cp_art439",
+    "ci_loi2021_894_art10",
+    "ci_mariage_art4",
+    "ci_mariage_art2"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "mes parents veulet marier ma petite soeur de 15 ans",
+   "situations": [
+    "mariage_force"
+   ],
+   "articles_attendus": [
+    "ci_mariage_art2",
+    "ci_cp_art439",
+    "ci_loi2021_894_art10"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "ils vulent couper ma fille au village",
+   "situations": [
+    "excision"
+   ],
+   "articles_attendus": [
+    "ci_cp_art394",
+    "ci_cp_art397",
+    "ci_maputo_art5"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "un homme a force ma voisine a coucher ac lui",
+   "situations": [
+    "viol_adulte"
+   ],
+   "articles_attendus": [
+    "ci_cp_art403",
+    "ci_cp_art404"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "l ocle touche les partis intimes de la petite",
+   "situations": [
+    "violences_sexuelles_enfant"
+   ],
+   "articles_attendus": [
+    "ci_cp_art407",
+    "ci_cp_art408",
+    "ci_cp_art414",
+    "ci_cp_art405",
+    "ci_cp_art410"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "mon patron me fait des avances et menace de me renvoer",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_cp_art418",
+    "ci_travail_art5"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "on m a renvoyee du travail pace ke j suis enceinte",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_travail_art23_4",
+    "ci_travail_art4"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "il a mis mes photos nues sur whatspp",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_cyber_art62",
+    "ci_cp_art357",
+    "ci_cyber_art60"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "il m envoie des messages disant k il va me faire du mal",
+   "situations": [
+    "menaces"
+   ],
+   "articles_attendus": [
+    "ci_cyber_art66",
+    "ci_cp_art444"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "mon mari é mort et sa famille veut prendre tous les biens",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_succ_art26",
+    "ci_succ_art27",
+    "ci_maputo_art21",
+    "ci_maputo_art20"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "la police exige un certificat medical avat de prendre ma plainte",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_circ016_2016"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "j n ai pas d argent pr payer un avocat",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_loi2021_894_art13",
+    "ci_decret2016_781_art1"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "ma famille me dit de regler ca a l amiable ac l agresseur",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_cpp_art13"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "j ai ete violee kand j avais 12 ans, é ce trop tard pr porer plinte",
+   "situations": [
+    "violences_sexuelles_enfant",
+    "viol_adulte"
+   ],
+   "articles_attendus": [
+    "ci_cpp_art784",
+    "ci_cpp_art12"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "une fillette travaille comme servnte et on la bat",
+   "situations": [
+    "maltraitance_enfant"
+   ],
+   "articles_attendus": [
+    "ci_cp_art421",
+    "ci_traite_art4",
+    "ci_traite_art6",
+    "ci_arrete2017_017_art4"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "le maitre chicote les eleves en classe",
+   "situations": [
+    "maltraitance_enfant",
+    null
+   ],
+   "articles_attendus": [
+    "ci_arrete0075_art1_2"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "ma file é tombee enceinte et veut garder sa pace a l eole",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_arrete254_art3",
+    "ci_arrete254_art8"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "le papa refuse de recnnaitre mon efant",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_filiation_art24",
+    "ci_filiation_art26"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "mon enfnt n a pas d extrait de naissance",
+   "situations": [
+    null
+   ],
+   "articles_attendus": [
+    "ci_etatcivil_art83",
+    "ci_etatcivil_art41"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "j veux divorer a cause des violences",
+   "situations": [
+    null,
+    "coups_conjoint"
+   ],
+   "articles_attendus": [
+    "ci_divorce_art14",
+    "ci_divorce_art1"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "il m insulte et me rabaisse tout le temps devant les gens",
+   "situations": [
+    "violences_psychologiques"
+   ],
+   "articles_attendus": [
+    "ci_cp_art419_2",
+    "ci_cp_art390_1"
+   ],
+   "variante": "tape_vite"
+  },
+  {
+   "texte": "mon copain m a enfermee dans la chambre pendant deux jours",
+   "situations": [
+    null,
+    "coups_conjoint"
+   ],
+   "articles_attendus": [
+    "ci_cp_art434"
+   ],
+   "variante": "tape_vite"
+  }
+ ]
+}

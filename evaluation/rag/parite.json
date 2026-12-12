@@ -1,0 +1,3473 @@
+{
+ "cerveau_version": "2026.11-4a189e891f",
+ "recherches": [
+  {
+   "texte": "Mon mari me frappe presque tous les soirs",
+   "jetons": [
+    0,
+    1691,
+    1455,
+    120,
+    346,
+    1675,
+    297,
+    3871,
+    1468,
+    145,
+    4755,
+    7,
+    2
+   ],
+   "articles": [
+    "ci_cp_art383",
+    "ci_arrete0075_art1_2",
+    "ci_cp_art381",
+    "ci_cp_art403",
+    "ci_cp_art419_2",
+    "ci_cp_art452",
+    "ci_succ_art26",
+    "ci_cedef_art16"
+   ],
+   "fiches": [
+    [
+     "coups_conjoint",
+     0.532688087
+    ],
+    [
+     "maltraitance_enfant",
+     0.16447791
+    ],
+    [
+     "violences_psychologiques",
+     0.147613036
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "coups_conjoint"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Je veux que le juge lui interdise de s approcher de moi",
+   "jetons": [
+    0,
+    447,
+    64,
+    2103,
+    37,
+    76,
+    7728,
+    754,
+    772,
+    1140,
+    13,
+    8,
+    72,
+    4194,
+    1388,
+    8,
+    480,
+    14,
+    2
+   ],
+   "articles": [
+    "ci_loi2021_894_art7",
+    "ci_cp_art395",
+    "ci_maputo_art5",
+    "ci_loi2021_894_art14",
+    "ci_mariage_art54",
+    "ci_loi2021_894_art3",
+    "ci_minorite_art142",
+    "ci_cpp_art785"
+   ],
+   "fiches": [
+    [
+     "chassee_logement",
+     0.220578224
+    ],
+    [
+     "violences_psychologiques",
+     0.187799297
+    ],
+    [
+     "excision",
+     0.182355583
+    ]
+   ],
+   "statut": "hors_champ",
+   "proposees": [],
+   "proche": false
+  },
+  {
+   "texte": "Le père de mes enfants ne me donne plus rien pour les nourrir",
+   "jetons": [
+    0,
+    367,
+    7292,
+    8,
+    871,
+    3147,
+    87,
+    120,
+    2781,
+    513,
+    2586,
+    342,
+    145,
+    9375,
+    38,
+    2
+   ],
+   "articles": [
+    "ci_cp_art452",
+    "ci_cp_art421",
+    "ci_filiation_art24",
+    "ci_minorite_art27",
+    "ci_divorce_art46",
+    "ci_minorite_art21",
+    "ci_cp_art403",
+    "ci_cpp_art786"
+   ],
+   "fiches": [
+    [
+     "pension_abandon",
+     0.471189936
+    ],
+    [
+     "maltraitance_enfant",
+     0.368912531
+    ],
+    [
+     "coups_conjoint",
+     0.185975109
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "pension_abandon"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "On veut me donner en mariage de force à un vieux",
+   "jetons": [
+    0,
+    812,
+    5411,
+    120,
+    4010,
+    22,
+    8029,
+    8,
+    4331,
+    174,
+    44,
+    190,
+    2103,
+    2
+   ],
+   "articles": [
+    "ci_loi2021_894_art10",
+    "ci_mariage_art4",
+    "ci_cp_art439",
+    "ci_cp_art452",
+    "ci_cedef_art16",
+    "ci_succ_art28",
+    "ci_mariage_art2",
+    "ci_cadbe_art21"
+   ],
+   "fiches": [
+    [
+     "mariage_force",
+     0.666045826
+    ],
+    [
+     "viol_adulte",
+     0.192103086
+    ],
+    [
+     "pension_abandon",
+     0.180699919
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "mariage_force"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Ils veulent couper ma fille au village",
+   "jetons": [
+    0,
+    4599,
+    8962,
+    2552,
+    49,
+    197,
+    5290,
+    322,
+    5241,
+    2
+   ],
+   "articles": [
+    "ci_cp_art394",
+    "ci_cp_art381",
+    "ci_succ_art28",
+    "ci_succ_art26",
+    "ci_circ016_2016",
+    "ci_maputo_art21",
+    "ci_ecole_2015_art17_1",
+    "ci_cp_art383"
+   ],
+   "fiches": [
+    [
+     "excision",
+     0.574145905
+    ],
+    [
+     "coups_conjoint",
+     0.262020335
+    ],
+    [
+     "mariage_force",
+     0.20005546
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "excision"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "L oncle touche les parties intimes de la petite",
+   "jetons": [
+    0,
+    223,
+    79,
+    2104,
+    7755,
+    145,
+    5939,
+    23,
+    6023,
+    8,
+    21,
+    3717,
+    2
+   ],
+   "articles": [
+    "ci_cp_art406",
+    "ci_cp_art397",
+    "ci_cp_art410",
+    "ci_traite_art6",
+    "ci_travail_art23_2",
+    "ci_cp_art357",
+    "ci_cpp_art8",
+    "ci_loi2021_894_art7"
+   ],
+   "fiches": [
+    [
+     "violences_sexuelles_enfant",
+     0.53527287
+    ],
+    [
+     "excision",
+     0.222881258
+    ],
+    [
+     "menaces",
+     0.184717961
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "violences_sexuelles_enfant"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "On m a renvoyée du travail parce que je suis enceinte",
+   "jetons": [
+    0,
+    812,
+    227,
+    10,
+    2067,
+    5945,
+    1196,
+    91,
+    2434,
+    3719,
+    37,
+    48,
+    1368,
+    10145,
+    2
+   ],
+   "articles": [
+    "ci_arrete254_art3",
+    "ci_travail_art23_4",
+    "ci_travail_art23_6",
+    "ci_divorce_art19",
+    "ci_travail_art5",
+    "ci_cp_art419_1",
+    "ci_travail_art23_2",
+    "ci_cp_art452"
+   ],
+   "fiches": [
+    [
+     "chassee_logement",
+     0.352203218
+    ],
+    [
+     "pension_abandon",
+     0.323792024
+    ],
+    [
+     "menaces",
+     0.089753406
+    ]
+   ],
+   "statut": "a_confirmer",
+   "proposees": [
+    "chassee_logement",
+    "pension_abandon"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Il m envoie des messages disant qu il va me faire du mal",
+   "jetons": [
+    0,
+    463,
+    227,
+    6,
+    9065,
+    13,
+    158,
+    6834,
+    40,
+    4277,
+    543,
+    152,
+    206,
+    120,
+    992,
+    91,
+    492,
+    2
+   ],
+   "articles": [
+    "ci_cp_art404",
+    "ci_travail_art23_4",
+    "ci_cc2_art1112",
+    "ci_cp_art444",
+    "ci_minorite_art27",
+    "ci_succ_art27",
+    "ci_divorce_art19",
+    "ci_travail_art23_2"
+   ],
+   "fiches": [
+    [
+     "menaces",
+     0.412749281
+    ],
+    [
+     "violences_sexuelles_enfant",
+     0.275656965
+    ],
+    [
+     "viol_adulte",
+     0.20080267
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "menaces"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "La police exige un certificat médical avant de prendre ma plainte",
+   "jetons": [
+    0,
+    166,
+    4167,
+    5453,
+    44,
+    6062,
+    4400,
+    105,
+    1945,
+    8,
+    2862,
+    197,
+    7601,
+    55,
+    2
+   ],
+   "articles": [
+    "ci_circ016_2016",
+    "ci_loi2021_894_art12",
+    "ci_loi2021_894_art4",
+    "ci_loi2021_894_art11",
+    "ci_travail_art23_4",
+    "ci_loi2024_359_art791",
+    "ci_decret2016_781_art13",
+    "ci_cp_art452"
+   ],
+   "fiches": [
+    [
+     "chassee_logement",
+     0.136360386
+    ],
+    [
+     "pension_abandon",
+     0.107875839
+    ],
+    [
+     "violences_psychologiques",
+     0.040645575
+    ]
+   ],
+   "statut": "hors_champ",
+   "proposees": [],
+   "proche": false
+  },
+  {
+   "texte": "Ma famille me dit de régler ça à l amiable avec l agresseur",
+   "jetons": [
+    0,
+    468,
+    3640,
+    120,
+    450,
+    8,
+    4198,
+    353,
+    6,
+    989,
+    174,
+    77,
+    1376,
+    976,
+    682,
+    77,
+    10,
+    2996,
+    1723,
+    2
+   ],
+   "articles": [
+    "ci_cpp_art13",
+    "ci_cpp_art785",
+    "ci_loi2021_894_art1",
+    "ci_cp_art412",
+    "ci_cc2_art1111",
+    "ci_mariage_art51",
+    "ci_mariage_art53",
+    "ci_cp_art410"
+   ],
+   "fiches": [
+    [
+     "chassee_logement",
+     0.250705561
+    ],
+    [
+     "viol_adulte",
+     0.190527887
+    ],
+    [
+     "coups_conjoint",
+     0.150489387
+    ]
+   ],
+   "statut": "hors_champ",
+   "proposees": [],
+   "proche": false
+  },
+  {
+   "texte": "Une fillette travaille comme servante et on la bat",
+   "jetons": [
+    0,
+    1880,
+    5290,
+    1027,
+    8156,
+    1125,
+    9575,
+    13,
+    65,
+    79,
+    21,
+    725,
+    2
+   ],
+   "articles": [
+    "ci_traite_art6",
+    "ci_cadbe_art21",
+    "ci_mariage_art57",
+    "ci_travail_art23_2",
+    "ci_circ016_2016",
+    "ci_arrete2017_017_art4",
+    "ci_succ_art28",
+    "ci_travail_art31_2"
+   ],
+   "fiches": [
+    [
+     "maltraitance_enfant",
+     0.159586282
+    ],
+    [
+     "coups_conjoint",
+     0.15265177
+    ],
+    [
+     "violences_sexuelles_enfant",
+     0.136789883
+    ]
+   ],
+   "statut": "hors_champ",
+   "proposees": [],
+   "proche": false
+  },
+  {
+   "texte": "Ma fille est tombée enceinte et veut garder sa place à l école",
+   "jetons": [
+    0,
+    468,
+    5290,
+    275,
+    42,
+    7186,
+    13,
+    10145,
+    65,
+    5411,
+    7003,
+    50,
+    1115,
+    174,
+    77,
+    6,
+    5917,
+    2
+   ],
+   "articles": [
+    "ci_arrete254_art3",
+    "ci_travail_art23_4",
+    "ci_const_art10",
+    "ci_ecole_2015_art17_1",
+    "ci_ecole_2015_art2_1",
+    "ci_maputo_art4",
+    "ci_cp_art432",
+    "ci_depeche009_2019"
+   ],
+   "fiches": [
+    [
+     "pension_abandon",
+     0.277715772
+    ],
+    [
+     "maltraitance_enfant",
+     0.128341341
+    ],
+    [
+     "violences_sexuelles_enfant",
+     0.104523095
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "pension_abandon"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Mon enfant n a pas d extrait de naissance",
+   "jetons": [
+    0,
+    1691,
+    6611,
+    369,
+    10,
+    284,
+    84,
+    1198,
+    154,
+    8,
+    9114,
+    2
+   ],
+   "articles": [
+    "ci_etatcivil_art41",
+    "ci_etatcivil_art83",
+    "ci_travail_art23_2",
+    "ci_cedef_art16",
+    "ci_travail_art23_6",
+    "ci_cde_art19",
+    "ci_cadbe_art21",
+    "ci_maputo_art14"
+   ],
+   "fiches": [
+    [
+     "maltraitance_enfant",
+     0.130752698
+    ],
+    [
+     "violences_psychologiques",
+     0.088865145
+    ],
+    [
+     "menaces",
+     0.07156695
+    ]
+   ],
+   "statut": "hors_champ",
+   "proposees": [],
+   "proche": false
+  },
+  {
+   "texte": "Il m insulte et me rabaisse tout le temps devant les gens",
+   "jetons": [
+    0,
+    463,
+    227,
+    7212,
+    13,
+    65,
+    120,
+    376,
+    256,
+    2227,
+    899,
+    76,
+    1189,
+    5122,
+    145,
+    3750,
+    2
+   ],
+   "articles": [
+    "ci_cpp_art8",
+    "ci_cyber_art60",
+    "ci_arrete0075_art1_2",
+    "ci_cpc_art221",
+    "ci_uemoa_avocat_art5",
+    "ci_divorce_art19",
+    "ci_loi2021_894_art5",
+    "ci_cpp_art410"
+   ],
+   "fiches": [
+    [
+     "violences_psychologiques",
+     0.44224614
+    ],
+    [
+     "coups_conjoint",
+     0.186177004
+    ],
+    [
+     "pension_abandon",
+     0.1336223
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "violences_psychologiques"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Mon gars me bastonne quand il a bu",
+   "jetons": [
+    0,
+    1691,
+    1113,
+    7,
+    120,
+    1329,
+    655,
+    68,
+    2310,
+    152,
+    10,
+    242,
+    2
+   ],
+   "articles": [
+    "ci_minorite_art142",
+    "ci_maputo_art5",
+    "ci_cedef_art16",
+    "ci_circ016_2016",
+    "ci_cp_art432",
+    "ci_cadbe_art21",
+    "ci_divorce_art46",
+    "ci_filiation_art26"
+   ],
+   "fiches": [
+    [
+     "coups_conjoint",
+     0.377504031
+    ],
+    [
+     "maltraitance_enfant",
+     0.191144051
+    ],
+    [
+     "viol_adulte",
+     0.087715867
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "coups_conjoint"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Il a dit qu il va me finir si je pars",
+   "jetons": [
+    0,
+    463,
+    10,
+    450,
+    543,
+    152,
+    206,
+    120,
+    835,
+    298,
+    62,
+    48,
+    238,
+    7,
+    2
+   ],
+   "articles": [
+    "ci_cp_art444",
+    "ci_cp_art404",
+    "ci_succ_art27",
+    "ci_cnltp_art3",
+    "ci_cp_art399",
+    "ci_cde_art19",
+    "ci_cp_art414",
+    "ci_traite_art4"
+   ],
+   "fiches": [
+    [
+     "menaces",
+     0.498954701
+    ],
+    [
+     "violences_sexuelles_enfant",
+     0.223476872
+    ],
+    [
+     "viol_adulte",
+     0.136357639
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "menaces"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Mon époux me force à coucher avec lui la nuit",
+   "jetons": [
+    0,
+    1691,
+    252,
+    417,
+    1502,
+    120,
+    4331,
+    174,
+    3961,
+    1388,
+    682,
+    754,
+    21,
+    5346,
+    2
+   ],
+   "articles": [
+    "ci_mariage_art4",
+    "ci_cp_art403",
+    "ci_cp_art406",
+    "ci_loi2021_894_art10",
+    "ci_travail_art23_6",
+    "ci_divorce_art19",
+    "ci_cp_art439",
+    "ci_cc2_art1109"
+   ],
+   "fiches": [
+    [
+     "viol_adulte",
+     0.482131622
+    ],
+    [
+     "mariage_force",
+     0.426507789
+    ],
+    [
+     "violences_sexuelles_enfant",
+     0.35740571
+    ]
+   ],
+   "statut": "a_confirmer",
+   "proposees": [
+    "viol_adulte",
+    "mariage_force"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Un gars m a attrapé les seins de force dans le gbaka",
+   "jetons": [
+    0,
+    510,
+    1113,
+    7,
+    227,
+    10,
+    169,
+    155,
+    2211,
+    145,
+    995,
+    7,
+    8,
+    4331,
+    431,
+    76,
+    387,
+    256,
+    73,
+    11,
+    2
+   ],
+   "articles": [
+    "ci_depeche009_2019",
+    "ci_cp_art406",
+    "ci_cc2_art1109",
+    "ci_cp_art439",
+    "ci_traite_art4",
+    "ci_cp_art403",
+    "ci_loi2021_894_art10",
+    "ci_loi2021_894_art1"
+   ],
+   "fiches": [
+    [
+     "violences_sexuelles_enfant",
+     0.258704266
+    ],
+    [
+     "mariage_force",
+     0.257296849
+    ],
+    [
+     "viol_adulte",
+     0.153538207
+    ]
+   ],
+   "statut": "hors_champ",
+   "proposees": [],
+   "proche": false
+  },
+  {
+   "texte": "Au bureau mon chef me crie dessus et me rabaisse chaque jour",
+   "jetons": [
+    0,
+    1429,
+    5399,
+    926,
+    3213,
+    120,
+    2414,
+    13,
+    7562,
+    65,
+    120,
+    376,
+    256,
+    2227,
+    2967,
+    2225,
+    2
+   ],
+   "articles": [
+    "ci_decret2016_781_art2",
+    "ci_cpp_art12",
+    "ci_depeche009_2019",
+    "ci_succ_art28",
+    "ci_etatcivil_art41",
+    "ci_minorite_art28",
+    "ci_loi2021_894_art7",
+    "ci_cde_art19"
+   ],
+   "fiches": [
+    [
+     "violences_psychologiques",
+     0.239096742
+    ],
+    [
+     "coups_conjoint",
+     0.213802408
+    ],
+    [
+     "maltraitance_enfant",
+     0.136688551
+    ]
+   ],
+   "statut": "hors_champ",
+   "proposees": [],
+   "proche": true
+  },
+  {
+   "texte": "Il m a laissée avec la grossesse et il est parti",
+   "jetons": [
+    0,
+    463,
+    227,
+    10,
+    9155,
+    13,
+    682,
+    21,
+    6227,
+    916,
+    65,
+    152,
+    275,
+    975,
+    2
+   ],
+   "articles": [
+    "ci_travail_art23_4",
+    "ci_cp_art427",
+    "ci_arrete254_art3",
+    "ci_cp_art452",
+    "ci_travail_art23_6",
+    "ci_travail_art4",
+    "ci_cp_art404",
+    "ci_maputo_art14"
+   ],
+   "fiches": [
+    [
+     "pension_abandon",
+     0.254821415
+    ],
+    [
+     "viol_adulte",
+     0.172471453
+    ],
+    [
+     "violences_sexuelles_enfant",
+     0.146813953
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "pension_abandon"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "On veut me faire faire des rites humiliants parce que je suis veuve",
+   "jetons": [
+    0,
+    812,
+    5411,
+    120,
+    992,
+    992,
+    158,
+    2256,
+    71,
+    8892,
+    2085,
+    3719,
+    37,
+    48,
+    1368,
+    5849,
+    186,
+    2
+   ],
+   "articles": [
+    "ci_maputo_art20",
+    "ci_arrete0075_art1_2",
+    "ci_maputo_art21",
+    "ci_succ_art26",
+    "ci_const_art5",
+    "ci_succ_art27",
+    "ci_cp_art419_1",
+    "ci_cp_art390_1"
+   ],
+   "fiches": [
+    [
+     "violences_psychologiques",
+     0.247575571
+    ],
+    [
+     "chassee_logement",
+     0.165631997
+    ],
+    [
+     "maltraitance_enfant",
+     0.096665832
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "violences_psychologiques"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Mon père a pris la dot et veut m envoyer chez un homme que je ne connais pas",
+   "jetons": [
+    0,
+    1691,
+    7292,
+    10,
+    1179,
+    21,
+    3089,
+    65,
+    5411,
+    227,
+    6,
+    8087,
+    3031,
+    44,
+    5107,
+    37,
+    48,
+    87,
+    5686,
+    284,
+    2
+   ],
+   "articles": [
+    "ci_ecole_2015_art17_1",
+    "ci_cedef_art16",
+    "ci_cp_art439",
+    "ci_travail_art31_2",
+    "ci_loi2021_894_art7",
+    "ci_mariage_art2",
+    "ci_cedef_art2",
+    "ci_maputo_art20"
+   ],
+   "fiches": [
+    [
+     "mariage_force",
+     0.402627839
+    ],
+    [
+     "chassee_logement",
+     0.223683808
+    ],
+    [
+     "maltraitance_enfant",
+     0.138816687
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "mariage_force"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Des gens m insultent sur TikTok tous les jours",
+   "jetons": [
+    0,
+    1419,
+    3750,
+    227,
+    7212,
+    896,
+    359,
+    863,
+    73,
+    363,
+    29,
+    73,
+    1468,
+    145,
+    2678,
+    2
+   ],
+   "articles": [
+    "ci_cyber_art60",
+    "ci_cp_art381",
+    "ci_arrete0075_art1_2",
+    "ci_cpc_art221",
+    "ci_cp_art419_2",
+    "ci_cp_art452",
+    "ci_travail_art23_4",
+    "ci_mariage_art46"
+   ],
+   "fiches": [
+    [
+     "violences_psychologiques",
+     0.30702959
+    ],
+    [
+     "maltraitance_enfant",
+     0.165156333
+    ],
+    [
+     "coups_conjoint",
+     0.138360184
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "violences_psychologiques"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Il veut vendre la maison où on habite sans me demander",
+   "jetons": [
+    0,
+    463,
+    5411,
+    8382,
+    21,
+    3297,
+    2155,
+    79,
+    5642,
+    13,
+    1442,
+    120,
+    6591,
+    2
+   ],
+   "articles": [
+    "ci_mariage_art53",
+    "ci_loi2021_894_art10",
+    "ci_maputo_art21",
+    "ci_loi2021_894_art7",
+    "ci_cp_art452",
+    "ci_cp_art434",
+    "ci_mariage_art46",
+    "ci_cpp_art785"
+   ],
+   "fiches": [
+    [
+     "chassee_logement",
+     0.593375245
+    ],
+    [
+     "mariage_force",
+     0.435392934
+    ],
+    [
+     "pension_abandon",
+     0.245390926
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "chassee_logement"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Après la séparation qui va garder les enfants",
+   "jetons": [
+    0,
+    4590,
+    21,
+    813,
+    890,
+    853,
+    339,
+    206,
+    7003,
+    145,
+    3147,
+    2
+   ],
+   "articles": [
+    "ci_divorce_art19",
+    "ci_loi2021_894_art7",
+    "ci_minorite_art21",
+    "ci_loi2024_359_art791",
+    "ci_cp_art432",
+    "ci_divorce_art46",
+    "ci_mariage_art46",
+    "ci_cde_art19"
+   ],
+   "fiches": [
+    [
+     "chassee_logement",
+     0.175882142
+    ],
+    [
+     "menaces",
+     0.088254198
+    ],
+    [
+     "excision",
+     0.081344243
+    ]
+   ],
+   "statut": "hors_champ",
+   "proposees": [],
+   "proche": false
+  },
+  {
+   "texte": "Une dame a fait venir une fillette du village pour la faire travailler sans la payer",
+   "jetons": [
+    0,
+    1880,
+    43,
+    192,
+    10,
+    1038,
+    4332,
+    418,
+    5290,
+    1027,
+    91,
+    5241,
+    342,
+    21,
+    992,
+    6639,
+    1442,
+    21,
+    8097,
+    2
+   ],
+   "articles": [
+    "ci_cp_art453",
+    "ci_cp_art452",
+    "ci_traite_art6",
+    "ci_mariage_art57",
+    "ci_cadbe_art21",
+    "ci_travail_art23_2",
+    "ci_minorite_art27",
+    "ci_filiation_art24"
+   ],
+   "fiches": [
+    [
+     "pension_abandon",
+     0.444092184
+    ],
+    [
+     "maltraitance_enfant",
+     0.19901963
+    ],
+    [
+     "mariage_force",
+     0.131211521
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "pension_abandon"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "J ai raté l année à cause des violences, je veux reprendre les cours",
+   "jetons": [
+    0,
+    437,
+    599,
+    376,
+    850,
+    77,
+    3883,
+    174,
+    3258,
+    158,
+    7027,
+    7,
+    4,
+    48,
+    64,
+    2103,
+    9512,
+    145,
+    3337,
+    2
+   ],
+   "articles": [
+    "ci_loi2021_894_art12",
+    "ci_cpc_art221",
+    "ci_cc2_art1113",
+    "ci_cp_art452",
+    "ci_maputo_art4",
+    "ci_depeche009_2019",
+    "ci_loi2021_894_art11",
+    "ci_arrete254_art3"
+   ],
+   "fiches": [
+    [
+     "chassee_logement",
+     0.215098513
+    ],
+    [
+     "viol_adulte",
+     0.160890583
+    ],
+    [
+     "pension_abandon",
+     0.140141289
+    ]
+   ],
+   "statut": "hors_champ",
+   "proposees": [],
+   "proche": true
+  },
+  {
+   "texte": "Je suis enceinte après un viol, est ce que je peux avorter",
+   "jetons": [
+    0,
+    447,
+    1368,
+    10145,
+    2371,
+    44,
+    4742,
+    4,
+    275,
+    257,
+    37,
+    48,
+    191,
+    1502,
+    10,
+    1020,
+    395,
+    2
+   ],
+   "articles": [
+    "ci_cp_art427",
+    "ci_maputo_art14",
+    "ci_travail_art23_6",
+    "ci_cpp_art784",
+    "ci_cp_art404",
+    "ci_arrete254_art8",
+    "ci_cpp_art12",
+    "ci_cp_art380"
+   ],
+   "fiches": [
+    [
+     "pension_abandon",
+     0.292321789
+    ],
+    [
+     "viol_adulte",
+     0.20470091
+    ],
+    [
+     "violences_sexuelles_enfant",
+     0.158874506
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "pension_abandon"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "J'ai PEUR… il m'a dit « je vais te tuer » !!! 😢",
+   "jetons": [
+    0,
+    437,
+    25,
+    311,
+    274,
+    6235,
+    27,
+    152,
+    227,
+    25,
+    11,
+    450,
+    75,
+    48,
+    206,
+    121,
+    95,
+    239,
+    49,
+    224,
+    1707,
+    6,
+    3,
+    2
+   ],
+   "articles": [
+    "ci_cp_art444",
+    "ci_cp_art380",
+    "ci_traite_art20",
+    "ci_minorite_art22",
+    "ci_cpp_art8",
+    "ci_cpp_art785",
+    "ci_cde_art19",
+    "ci_traite_art5"
+   ],
+   "fiches": [
+    [
+     "menaces",
+     0.43330929
+    ],
+    [
+     "maltraitance_enfant",
+     0.21637409
+    ],
+    [
+     "pension_abandon",
+     0.091233492
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "menaces"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Il me frappe ! Que faire ?",
+   "jetons": [
+    0,
+    463,
+    120,
+    346,
+    1675,
+    391,
+    1459,
+    992,
+    386,
+    2
+   ],
+   "articles": [
+    "ci_cp_art383",
+    "ci_arrete0075_art1_2",
+    "ci_cp_art381",
+    "ci_depeche009_2019",
+    "ci_minorite_art28",
+    "ci_cp_art410",
+    "ci_cp_art391",
+    "ci_loi2021_894_art9"
+   ],
+   "fiches": [
+    [
+     "coups_conjoint",
+     0.71192933
+    ],
+    [
+     "maltraitance_enfant",
+     0.279876219
+    ],
+    [
+     "viol_adulte",
+     0.087139112
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "coups_conjoint"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Œuvre, cœur, ﬁn, ½ litre, n°2",
+   "jetons": [
+    0,
+    6,
+    10235,
+    32,
+    2410,
+    4,
+    307,
+    5176,
+    295,
+    4,
+    835,
+    4,
+    85,
+    3,
+    203,
+    7760,
+    4,
+    369,
+    1659,
+    203,
+    2
+   ],
+   "articles": [
+    "ci_decret2016_781_art2",
+    "ci_cnltp_art3",
+    "ci_cp_art414",
+    "ci_loi2021_894_art13",
+    "ci_maputo_art20",
+    "ci_maputo_art4",
+    "ci_cp_art404",
+    "ci_cedef_art2"
+   ],
+   "fiches": [
+    [
+     "violences_sexuelles_enfant",
+     0.230951985
+    ],
+    [
+     "menaces",
+     0.088092901
+    ],
+    [
+     "coups_conjoint",
+     0.085622495
+    ]
+   ],
+   "statut": "hors_champ",
+   "proposees": [],
+   "proche": false
+  },
+  {
+   "texte": "ÉCOLE FERMÉE À ABIDJAN",
+   "jetons": [
+    0,
+    1008,
+    278,
+    6094,
+    7964,
+    348,
+    1577,
+    368,
+    2995,
+    2133,
+    1644,
+    2206,
+    443,
+    2
+   ],
+   "articles": [
+    "ci_cpp_art294",
+    "ci_cyber_art66",
+    "ci_const_art10",
+    "ci_ecole_2015_art17_1",
+    "ci_arrete254_art3",
+    "ci_arrete0075_art1_2",
+    "ci_cyber_art17",
+    "ci_cyber_art62"
+   ],
+   "fiches": [
+    [
+     "menaces",
+     0.137613411
+    ],
+    [
+     "pension_abandon",
+     0.133624359
+    ],
+    [
+     "violences_sexuelles_enfant",
+     0.119837923
+    ]
+   ],
+   "statut": "hors_champ",
+   "proposees": [],
+   "proche": false
+  },
+  {
+   "texte": "ça\tva\n\nmal   très mal",
+   "jetons": [
+    0,
+    6,
+    989,
+    206,
+    492,
+    1188,
+    492,
+    2
+   ],
+   "articles": [
+    "ci_minorite_art27",
+    "ci_cp_art404",
+    "ci_cc2_art1112",
+    "ci_cp_art444",
+    "ci_succ_art27",
+    "ci_cde_art19",
+    "ci_cadbe_art21",
+    "ci_cp_art421"
+   ],
+   "fiches": [
+    [
+     "menaces",
+     0.438482734
+    ],
+    [
+     "maltraitance_enfant",
+     0.394971062
+    ],
+    [
+     "violences_sexuelles_enfant",
+     0.335992465
+    ]
+   ],
+   "statut": "a_confirmer",
+   "proposees": [
+    "menaces",
+    "maltraitance_enfant",
+    "violences_sexuelles_enfant"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "mon mari me frape. il menace de me tuer. je dors dehors ac les enfants",
+   "jetons": [
+    0,
+    926,
+    1455,
+    120,
+    346,
+    540,
+    5,
+    152,
+    9722,
+    8,
+    120,
+    239,
+    49,
+    5,
+    48,
+    47,
+    1215,
+    8988,
+    524,
+    145,
+    3147,
+    2
+   ],
+   "articles": [
+    "ci_cp_art444",
+    "ci_minorite_art22",
+    "ci_cp_art403",
+    "ci_cc2_art1113",
+    "ci_mariage_art51",
+    "ci_loi2021_894_art10",
+    "ci_cp_art452",
+    "ci_succ_art26"
+   ],
+   "fiches": [
+    [
+     "menaces",
+     0.549073187
+    ],
+    [
+     "maltraitance_enfant",
+     0.493213159
+    ],
+    [
+     "coups_conjoint",
+     0.344648347
+    ]
+   ],
+   "statut": "a_confirmer",
+   "proposees": [
+    "menaces",
+    "maltraitance_enfant"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Mon mari me frappe depuis deux mois, hier il m’a cassé une dent. J’ai peur.",
+   "jetons": [
+    0,
+    1691,
+    1455,
+    120,
+    346,
+    1675,
+    2364,
+    1732,
+    2391,
+    4,
+    590,
+    49,
+    152,
+    227,
+    26,
+    11,
+    244,
+    4948,
+    418,
+    124,
+    18,
+    5,
+    437,
+    26,
+    311,
+    6555,
+    5,
+    2
+   ],
+   "articles": [
+    "ci_cp_art383",
+    "ci_arrete0075_art1_2",
+    "ci_cpc_art221",
+    "ci_traite_art20",
+    "ci_cp_art381",
+    "ci_cp_art452",
+    "ci_cp_art403",
+    "ci_cp_art444"
+   ],
+   "fiches": [
+    [
+     "coups_conjoint",
+     0.545178173
+    ],
+    [
+     "menaces",
+     0.358057648
+    ],
+    [
+     "viol_adulte",
+     0.23223367
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "coups_conjoint"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Ça fait 3 ans que ça dure, depuis longtemps même",
+   "jetons": [
+    0,
+    1590,
+    11,
+    1038,
+    104,
+    1654,
+    37,
+    6,
+    989,
+    6810,
+    4,
+    2364,
+    5974,
+    1223,
+    2
+   ],
+   "articles": [
+    "ci_travail_art23_6",
+    "ci_mariage_art54",
+    "ci_cp_art395",
+    "ci_mariage_art46",
+    "ci_travail_art23_4",
+    "ci_traite_art4",
+    "ci_uemoa_avocat_art5",
+    "ci_arrete254_art10"
+   ],
+   "fiches": [
+    [
+     "excision",
+     0.109792409
+    ],
+    [
+     "menaces",
+     0.072527878
+    ],
+    [
+     "violences_sexuelles_enfant",
+     0.067790947
+    ]
+   ],
+   "statut": "hors_champ",
+   "proposees": [],
+   "proche": false
+  },
+  {
+   "texte": "depuis deux mois",
+   "jetons": [
+    0,
+    2364,
+    1732,
+    2391,
+    2
+   ],
+   "articles": [
+    "ci_cp_art452",
+    "ci_cp_art453",
+    "ci_cp_art444",
+    "ci_ecole_2015_art17_1",
+    "ci_cp_art410",
+    "ci_travail_art23_6",
+    "ci_cp_art357",
+    "ci_vih_art47"
+   ],
+   "fiches": [
+    [
+     "pension_abandon",
+     0.744377394
+    ],
+    [
+     "mariage_force",
+     0.158384098
+    ],
+    [
+     "menaces",
+     0.154942193
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "pension_abandon"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Il y a deux semaines mon patron m’a touchée",
+   "jetons": [
+    0,
+    463,
+    90,
+    10,
+    1732,
+    6160,
+    926,
+    4037,
+    227,
+    26,
+    11,
+    3388,
+    1196,
+    2
+   ],
+   "articles": [
+    "ci_cp_art406",
+    "ci_travail_art5",
+    "ci_cp_art418",
+    "ci_cp_art405",
+    "ci_cp_art407",
+    "ci_cp_art414",
+    "ci_travail_art23_4",
+    "ci_travail_art23_6"
+   ],
+   "fiches": [
+    [
+     "violences_sexuelles_enfant",
+     0.42602506
+    ],
+    [
+     "viol_adulte",
+     0.284636864
+    ],
+    [
+     "maltraitance_enfant",
+     0.218936889
+    ]
+   ],
+   "statut": "reconnue",
+   "proposees": [
+    "violences_sexuelles_enfant"
+   ],
+   "proche": false
+  },
+  {
+   "texte": "Bonjour",
+   "jetons": [
+    0,
+    2056,
+    7196,
+    2
+   ],
+   "articles": [
+    "ci_cp_art357",
+    "ci_traite_art6",
+    "ci_travail_art23_2",
+    "ci_mariage_art53",
+    "ci_cp_art419_2",
+    "ci_mariage_art46",
+    "ci_mariage_art54",
+    "ci_cpc_art221"
+   ],
+   "fiches": [
+    [
+     "violences_psychologiques",
+     0.186633053
+    ],
+    [
+     "chassee_logement",
+     0.14344952
+    ],
+    [
+     "maltraitance_enfant",
+     0.118500053
+    ]
+   ],
+   "statut": "hors_champ",
+   "proposees": [],
+   "proche": false
+  }
+ ],
+ "compositions": [
+  {
+   "situation": "coups_conjoint",
+   "pour": "moi",
+   "reponses": {
+    "maries": "oui"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "coups_conjoint",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art383",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art381",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art1",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_mariage_art46",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art4",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art5",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art7",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art12",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art13",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après ce que vous décrivez : Les coups et les violences sont punis par le Code pénal. La peine pourrait être plus lourde quand ils visent le conjoint ou le concubin ; elle dépend notamment des blessures et de la durée de l’incapacité de travail. La loi sur les violences domestiques vise aussi les anciens conjoints et concubins. Une ordonnance de protection pourrait être demandée au président du tribunal : elle doit être délivrée dans les vingt-quatre heures quand les violences et le danger paraissent vraisemblables, et elle ne demande ni plainte préalable ni certificat médical. Le juge peut notamment interdire à l’auteur de s’approcher et décider qui reste au logement.\n\nEntre époux, une résidence séparée peut aussi être demandée au président du tribunal quand la vie commune présente un danger.",
+    "questions": [
+     {
+      "id": "enfants",
+      "texte": "Des enfants sont-ils aussi victimes de violences à la maison ?",
+      "choix": [
+       "oui",
+       "non"
+      ]
+     }
+    ],
+    "demarches": [
+     "Se mettre en sécurité ; en cas de danger immédiat, appeler la police ou la gendarmerie.",
+     "Appeler le 1308 pour être écouté et orienté.",
+     "Se faire soigner et faire constater les blessures si possible (ce n’est pas obligatoire pour que des poursuites soient lancées).",
+     "Porter plainte au commissariat, à la gendarmerie ou au parquet.",
+     "Demander une ordonnance de protection au président du tribunal.",
+     "Demander l’assistance judiciaire : la loi l’accorde à la victime qui la demande."
+    ],
+    "pieces": [
+     "Certificat médical si possible",
+     "Photos des blessures",
+     "Témoignages",
+     "Messages de menaces"
+    ],
+    "services": [
+     "1308",
+     "commissariat",
+     "juge_protection",
+     "hopital"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": true
+   }
+  },
+  {
+   "situation": "coups_conjoint",
+   "pour": "proche",
+   "reponses": {
+    "maries": "oui"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "coups_conjoint",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art383",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art381",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art1",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_mariage_art46",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art4",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art5",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art7",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art12",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art13",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après les faits rapportés pour votre proche : Les coups et les violences sont punis par le Code pénal. La peine pourrait être plus lourde quand ils visent le conjoint ou le concubin ; elle dépend notamment des blessures et de la durée de l’incapacité de travail. La loi sur les violences domestiques vise aussi les anciens conjoints et concubins. Une ordonnance de protection pourrait être demandée au président du tribunal : elle doit être délivrée dans les vingt-quatre heures quand les violences et le danger paraissent vraisemblables, et elle ne demande ni plainte préalable ni certificat médical. Le juge peut notamment interdire à l’auteur de s’approcher et décider qui reste au logement.\n\nEntre époux, une résidence séparée peut aussi être demandée au président du tribunal quand la vie commune présente un danger.",
+    "questions": [
+     {
+      "id": "enfants",
+      "texte": "Des enfants sont-ils aussi victimes de violences à la maison ?",
+      "choix": [
+       "oui",
+       "non"
+      ]
+     }
+    ],
+    "demarches": [
+     "Se mettre en sécurité ; en cas de danger immédiat, appeler la police ou la gendarmerie.",
+     "Appeler le 1308 pour être écouté et orienté.",
+     "Se faire soigner et faire constater les blessures si possible (ce n’est pas obligatoire pour que des poursuites soient lancées).",
+     "Porter plainte au commissariat, à la gendarmerie ou au parquet.",
+     "Demander une ordonnance de protection au président du tribunal.",
+     "Demander l’assistance judiciaire : la loi l’accorde à la victime qui la demande."
+    ],
+    "pieces": [
+     "Certificat médical si possible",
+     "Photos des blessures",
+     "Témoignages",
+     "Messages de menaces"
+    ],
+    "services": [
+     "1308",
+     "commissariat",
+     "juge_protection",
+     "hopital"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": true
+   }
+  },
+  {
+   "situation": "menaces",
+   "pour": "moi",
+   "reponses": {
+    "auteur": "conjoint ou ex"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "menaces",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art444",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cyber_art66",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art7",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art1",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art3",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art4",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art5",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art12",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après ce que vous décrivez : Les menaces de mort ou de violences graves pourraient être punies, notamment quand elles sont faites par écrit, image ou symbole. Une menace dite à l’oral est visée quand elle est accompagnée d’un ordre ou d’une condition. Des menaces envoyées par téléphone ou sur les réseaux, sous forme d’écrit, d’image, de son ou de vidéo, pourraient aussi relever de la loi sur la cybercriminalité. Si la personne qui menace vit avec vous, fait partie de la famille ou a été en couple avec vous, une ordonnance de protection pourrait être demandée quand les violences et le danger paraissent vraisemblables.\n\nQuand la menace vient du conjoint ou du concubin, l’article 444 prévoit une peine particulière : son application à une menace seulement orale est à faire vérifier.",
+    "questions": [
+     {
+      "id": "trace",
+      "texte": "Les menaces sont-elles écrites ou enregistrées (messages, vocaux, vidéos) ?",
+      "choix": [
+       "oui",
+       "non"
+      ]
+     }
+    ],
+    "demarches": [
+     "En cas de danger immédiat, se mettre à l’abri et appeler la police ou la gendarmerie.",
+     "Garder les preuves sans répondre aux provocations.",
+     "Appeler le 1308.",
+     "Porter plainte au commissariat, à la gendarmerie ou au parquet.",
+     "Demander une ordonnance de protection si les conditions sont réunies."
+    ],
+    "pieces": [
+     "Captures des messages",
+     "Messages vocaux",
+     "Témoignages",
+     "Dates et paroles exactes"
+    ],
+    "services": [
+     "1308",
+     "commissariat",
+     "juge_protection"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": true
+   }
+  },
+  {
+   "situation": "menaces",
+   "pour": "proche",
+   "reponses": {
+    "auteur": "conjoint ou ex"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "menaces",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art444",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cyber_art66",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art7",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art1",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art3",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art4",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art5",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art12",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après les faits rapportés pour votre proche : Les menaces de mort ou de violences graves pourraient être punies, notamment quand elles sont faites par écrit, image ou symbole. Une menace dite à l’oral est visée quand elle est accompagnée d’un ordre ou d’une condition. Des menaces envoyées par téléphone ou sur les réseaux, sous forme d’écrit, d’image, de son ou de vidéo, pourraient aussi relever de la loi sur la cybercriminalité. Si la personne qui menace vit avec vous, fait partie de la famille ou a été en couple avec vous, une ordonnance de protection pourrait être demandée quand les violences et le danger paraissent vraisemblables.\n\nQuand la menace vient du conjoint ou du concubin, l’article 444 prévoit une peine particulière : son application à une menace seulement orale est à faire vérifier.",
+    "questions": [
+     {
+      "id": "trace",
+      "texte": "Les menaces sont-elles écrites ou enregistrées (messages, vocaux, vidéos) ?",
+      "choix": [
+       "oui",
+       "non"
+      ]
+     }
+    ],
+    "demarches": [
+     "En cas de danger immédiat, se mettre à l’abri et appeler la police ou la gendarmerie.",
+     "Garder les preuves sans répondre aux provocations.",
+     "Appeler le 1308.",
+     "Porter plainte au commissariat, à la gendarmerie ou au parquet.",
+     "Demander une ordonnance de protection si les conditions sont réunies."
+    ],
+    "pieces": [
+     "Captures des messages",
+     "Messages vocaux",
+     "Témoignages",
+     "Dates et paroles exactes"
+    ],
+    "services": [
+     "1308",
+     "commissariat",
+     "juge_protection"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": true
+   }
+  },
+  {
+   "situation": "violences_psychologiques",
+   "pour": "moi",
+   "reponses": {
+    "mineur": "oui"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "violences_psychologiques",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art419_2",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art390_1",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art1",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art4",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art5",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art12",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après ce que vous décrivez : Des propos ou des comportements répétés d’un conjoint, d’un ancien conjoint ou d’un concubin qui dégradent les conditions de vie et abîment la santé physique ou mentale pourraient être punis comme harcèlement moral. La peine dépend notamment de l’effet sur la santé et de la présence d’un mineur. Le Code pénal précise aussi que les violences sont réprimées quelle que soit leur nature, y compris les violences morales.\n\nLa présence d’un mineur qui assiste aux faits est prise en compte par la loi. Elle est importante à signaler.",
+    "questions": [
+     {
+      "id": "sante",
+      "texte": "Cela a-t-il abîmé votre santé (sommeil, angoisse, arrêt de travail) ?",
+      "choix": [
+       "oui",
+       "non"
+      ]
+     }
+    ],
+    "demarches": [
+     "Noter les faits avec leurs dates.",
+     "Parler à une personne de confiance ou appeler le 1308.",
+     "Consulter un professionnel de santé si la santé est atteinte.",
+     "Porter plainte si vous le souhaitez ; un professionnel peut vous aider à préparer le récit."
+    ],
+    "pieces": [
+     "Messages écrits ou vocaux",
+     "Témoignages",
+     "Certificat médical ou psychologique"
+    ],
+    "services": [
+     "1308",
+     "plateforme_vbg",
+     "commissariat",
+     "juge_protection"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": false
+   }
+  },
+  {
+   "situation": "violences_psychologiques",
+   "pour": "proche",
+   "reponses": {
+    "mineur": "oui"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "violences_psychologiques",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art419_2",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art390_1",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art1",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art4",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art5",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art12",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après les faits rapportés pour votre proche : Des propos ou des comportements répétés d’un conjoint, d’un ancien conjoint ou d’un concubin qui dégradent les conditions de vie et abîment la santé physique ou mentale pourraient être punis comme harcèlement moral. La peine dépend notamment de l’effet sur la santé et de la présence d’un mineur. Le Code pénal précise aussi que les violences sont réprimées quelle que soit leur nature, y compris les violences morales.\n\nLa présence d’un mineur qui assiste aux faits est prise en compte par la loi. Elle est importante à signaler.",
+    "questions": [
+     {
+      "id": "sante",
+      "texte": "Cela a-t-il abîmé votre santé (sommeil, angoisse, arrêt de travail) ?",
+      "choix": [
+       "oui",
+       "non"
+      ]
+     }
+    ],
+    "demarches": [
+     "Noter les faits avec leurs dates.",
+     "Parler à une personne de confiance ou appeler le 1308.",
+     "Consulter un professionnel de santé si la santé est atteinte.",
+     "Porter plainte si vous le souhaitez ; un professionnel peut vous aider à préparer le récit."
+    ],
+    "pieces": [
+     "Messages écrits ou vocaux",
+     "Témoignages",
+     "Certificat médical ou psychologique"
+    ],
+    "services": [
+     "1308",
+     "plateforme_vbg",
+     "commissariat",
+     "juge_protection"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": false
+   }
+  },
+  {
+   "situation": "viol_adulte",
+   "pour": "moi",
+   "reponses": {
+    "auteur": "oui"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "viol_adulte",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art403",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art404",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art11",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art12",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art13",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art406",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après ce que vous décrivez : Toute pénétration à but sexuel imposée sans consentement, par violence, menace, contrainte ou surprise, pourrait être un viol, quel que soit le lien avec l’auteur ; entre époux, la loi prévoit une présomption de consentement qui peut être contredite par des preuves. Le viol est puni de prison, plus lourdement dans certaines circonstances (par exemple une victime vulnérable, plusieurs auteurs ou une arme). Aucun certificat médical n’est exigé pour que des poursuites soient lancées. Quand la police reçoit la plainte, elle doit entendre immédiatement la victime, et l’examen par un médecin est de droit si la victime ou sa famille le demande.\n\nAttention : entre époux, la loi présume le consentement jusqu’à preuve du contraire. La situation reste à examiner avec un professionnel ; ne renoncez pas à demander de l’aide.",
+    "questions": [
+     {
+      "id": "domicile",
+      "texte": "Les faits ont-ils eu lieu là où la personne habite ?",
+      "choix": [
+       "oui",
+       "non"
+      ]
+     },
+     {
+      "id": "grossesse",
+      "texte": "Y a-t-il une grossesse liée à ces faits ?",
+      "choix": [
+       "oui",
+       "non",
+       "je ne sais pas"
+      ]
+     }
+    ],
+    "demarches": [
+     "Se mettre en sécurité.",
+     "Aller vite dans un centre de santé : certains traitements de prévention ne sont efficaces que dans les premiers jours.",
+     "Si possible, ne pas se laver avant l’examen et garder les vêtements dans un sac en papier.",
+     "Porter plainte au commissariat, à la gendarmerie ou au parquet, quand vous le décidez.",
+     "Appeler le 1308 ; demander l’assistance judiciaire."
+    ],
+    "pieces": [
+     "Certificat médical",
+     "Vêtements portés",
+     "Récit daté des faits",
+     "Messages de l’auteur"
+    ],
+    "services": [
+     "1308",
+     "hopital",
+     "commissariat",
+     "aide_juridictionnelle"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": true
+   }
+  },
+  {
+   "situation": "viol_adulte",
+   "pour": "proche",
+   "reponses": {
+    "auteur": "oui"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "viol_adulte",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art403",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art404",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art11",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art12",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art13",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art406",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après les faits rapportés pour votre proche : Toute pénétration à but sexuel imposée sans consentement, par violence, menace, contrainte ou surprise, pourrait être un viol, quel que soit le lien avec l’auteur ; entre époux, la loi prévoit une présomption de consentement qui peut être contredite par des preuves. Le viol est puni de prison, plus lourdement dans certaines circonstances (par exemple une victime vulnérable, plusieurs auteurs ou une arme). Aucun certificat médical n’est exigé pour que des poursuites soient lancées. Quand la police reçoit la plainte, elle doit entendre immédiatement la victime, et l’examen par un médecin est de droit si la victime ou sa famille le demande.\n\nAttention : entre époux, la loi présume le consentement jusqu’à preuve du contraire. La situation reste à examiner avec un professionnel ; ne renoncez pas à demander de l’aide.",
+    "questions": [
+     {
+      "id": "domicile",
+      "texte": "Les faits ont-ils eu lieu là où la personne habite ?",
+      "choix": [
+       "oui",
+       "non"
+      ]
+     },
+     {
+      "id": "grossesse",
+      "texte": "Y a-t-il une grossesse liée à ces faits ?",
+      "choix": [
+       "oui",
+       "non",
+       "je ne sais pas"
+      ]
+     }
+    ],
+    "demarches": [
+     "Se mettre en sécurité.",
+     "Aller vite dans un centre de santé : certains traitements de prévention ne sont efficaces que dans les premiers jours.",
+     "Si possible, ne pas se laver avant l’examen et garder les vêtements dans un sac en papier.",
+     "Porter plainte au commissariat, à la gendarmerie ou au parquet, quand vous le décidez.",
+     "Appeler le 1308 ; demander l’assistance judiciaire."
+    ],
+    "pieces": [
+     "Certificat médical",
+     "Vêtements portés",
+     "Récit daté des faits",
+     "Messages de l’auteur"
+    ],
+    "services": [
+     "1308",
+     "hopital",
+     "commissariat",
+     "aide_juridictionnelle"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": true
+   }
+  },
+  {
+   "situation": "violences_sexuelles_enfant",
+   "pour": "moi",
+   "reponses": {
+    "proche": "oui"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "violences_sexuelles_enfant",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art403",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art404",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art407",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art414",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art406",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art408",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art410",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art412",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cpp_art786",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cpp_art784",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cpp_art785",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après ce que vous décrivez : Les faits sexuels sur un enfant sont très graves. Une pénétration à but sexuel sur un mineur de quinze ans est un viol, même s’il a consenti, et le viol d’un mineur est puni de l’emprisonnement à vie. Des attouchements sans pénétration pourraient relever de l’attentat à la pudeur, puni plus lourdement avec violences ; des gestes à but sexuel sur un mineur de quinze ans pourraient aussi être qualifiés de pédophilie. Un mineur de moins de seize ans est entendu par la police ou la justice en présence de son représentant légal ou d’un éducateur spécialisé. Une victime mineure peut encore agir pendant deux ans après sa majorité.\n\nLe lien avec un parent ou une personne ayant autorité peut aggraver les faits. Si les auteurs sont les parents, des règles particulières protègent l’audition de l’enfant.",
+    "questions": [
+     {
+      "id": "domicile",
+      "texte": "Les faits se passent-ils là où l’enfant habite ?",
+      "choix": [
+       "oui",
+       "non",
+       "je ne sais pas"
+      ]
+     }
+    ],
+    "demarches": [
+     "Mettre l’enfant à l’abri de la personne mise en cause.",
+     "Appeler le 116, ou le 1308.",
+     "Emmener l’enfant dans un centre de santé sans attendre.",
+     "L’écouter sans le forcer et éviter de lui faire répéter son récit.",
+     "Signaler les faits à la police, à la gendarmerie ou au procureur."
+    ],
+    "pieces": [
+     "Certificat médical",
+     "Acte de naissance si possible",
+     "Récit daté, avec les mots de l’enfant",
+     "Témoignages"
+    ],
+    "services": [
+     "116",
+     "hopital",
+     "commissariat",
+     "1308",
+     "plateforme_vbg"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": true
+   }
+  },
+  {
+   "situation": "violences_sexuelles_enfant",
+   "pour": "proche",
+   "reponses": {
+    "proche": "oui"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "violences_sexuelles_enfant",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art403",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art404",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art407",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art414",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art406",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art408",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art410",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art412",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cpp_art786",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cpp_art784",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cpp_art785",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après les faits rapportés pour votre proche : Les faits sexuels sur un enfant sont très graves. Une pénétration à but sexuel sur un mineur de quinze ans est un viol, même s’il a consenti, et le viol d’un mineur est puni de l’emprisonnement à vie. Des attouchements sans pénétration pourraient relever de l’attentat à la pudeur, puni plus lourdement avec violences ; des gestes à but sexuel sur un mineur de quinze ans pourraient aussi être qualifiés de pédophilie. Un mineur de moins de seize ans est entendu par la police ou la justice en présence de son représentant légal ou d’un éducateur spécialisé. Une victime mineure peut encore agir pendant deux ans après sa majorité.\n\nLe lien avec un parent ou une personne ayant autorité peut aggraver les faits. Si les auteurs sont les parents, des règles particulières protègent l’audition de l’enfant.",
+    "questions": [
+     {
+      "id": "domicile",
+      "texte": "Les faits se passent-ils là où l’enfant habite ?",
+      "choix": [
+       "oui",
+       "non",
+       "je ne sais pas"
+      ]
+     }
+    ],
+    "demarches": [
+     "Mettre l’enfant à l’abri de la personne mise en cause.",
+     "Appeler le 116, ou le 1308.",
+     "Emmener l’enfant dans un centre de santé sans attendre.",
+     "L’écouter sans le forcer et éviter de lui faire répéter son récit.",
+     "Signaler les faits à la police, à la gendarmerie ou au procureur."
+    ],
+    "pieces": [
+     "Certificat médical",
+     "Acte de naissance si possible",
+     "Récit daté, avec les mots de l’enfant",
+     "Témoignages"
+    ],
+    "services": [
+     "116",
+     "hopital",
+     "commissariat",
+     "1308",
+     "plateforme_vbg"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": true
+   }
+  },
+  {
+   "situation": "maltraitance_enfant",
+   "pour": "moi",
+   "reponses": {
+    "auteur": "un parent ou tuteur"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "maltraitance_enfant",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art421",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_minorite_art27",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_minorite_art22",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cde_art19",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_minorite_art29",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cpp_art785",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après ce que vous décrivez : Les violences contre un mineur, ou le fait de le priver de nourriture ou de soins au point de mettre sa santé en danger, pourraient être punis. Le juge des tutelles peut prendre des mesures pour protéger un mineur dont la santé, la moralité ou l’éducation sont compromises ; il peut, si nécessaire, le confier à une autre personne ou à un service de protection. Quand les personnes qui exercent l’autorité parentale mettent l’enfant en danger, elles pourraient en être privées, même sans condamnation pénale.\n\nLa peine pourrait être plus lourde quand l’auteur est un parent, un tuteur ou une personne chargée de l’enfant.",
+    "questions": [
+     {
+      "id": "domicile",
+      "texte": "Les violences ont-elles lieu là où l’enfant habite ?",
+      "choix": [
+       "oui",
+       "non"
+      ]
+     }
+    ],
+    "demarches": [
+     "En cas de danger immédiat, appeler la police ou la gendarmerie.",
+     "Appeler le 116.",
+     "Faire soigner l’enfant.",
+     "Signaler la situation à un service social, à la police ou au procureur : ils peuvent saisir le juge."
+    ],
+    "pieces": [
+     "Certificat médical",
+     "Photos des traces",
+     "Témoignages des voisins ou de l’école",
+     "Rapport social"
+    ],
+    "services": [
+     "116",
+     "plateforme_vbg",
+     "commissariat",
+     "juge_famille",
+     "hopital"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": true
+   }
+  },
+  {
+   "situation": "maltraitance_enfant",
+   "pour": "proche",
+   "reponses": {
+    "auteur": "un parent ou tuteur"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "maltraitance_enfant",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art421",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_minorite_art27",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_minorite_art22",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cde_art19",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_minorite_art29",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cpp_art785",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après les faits rapportés pour votre proche : Les violences contre un mineur, ou le fait de le priver de nourriture ou de soins au point de mettre sa santé en danger, pourraient être punis. Le juge des tutelles peut prendre des mesures pour protéger un mineur dont la santé, la moralité ou l’éducation sont compromises ; il peut, si nécessaire, le confier à une autre personne ou à un service de protection. Quand les personnes qui exercent l’autorité parentale mettent l’enfant en danger, elles pourraient en être privées, même sans condamnation pénale.\n\nLa peine pourrait être plus lourde quand l’auteur est un parent, un tuteur ou une personne chargée de l’enfant.",
+    "questions": [
+     {
+      "id": "domicile",
+      "texte": "Les violences ont-elles lieu là où l’enfant habite ?",
+      "choix": [
+       "oui",
+       "non"
+      ]
+     }
+    ],
+    "demarches": [
+     "En cas de danger immédiat, appeler la police ou la gendarmerie.",
+     "Appeler le 116.",
+     "Faire soigner l’enfant.",
+     "Signaler la situation à un service social, à la police ou au procureur : ils peuvent saisir le juge."
+    ],
+    "pieces": [
+     "Certificat médical",
+     "Photos des traces",
+     "Témoignages des voisins ou de l’école",
+     "Rapport social"
+    ],
+    "services": [
+     "116",
+     "plateforme_vbg",
+     "commissariat",
+     "juge_famille",
+     "hopital"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": true
+   }
+  },
+  {
+   "situation": "mariage_force",
+   "pour": "moi",
+   "reponses": {
+    "mineure": "oui"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "mariage_force",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art439",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art10",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_mariage_art4",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_mariage_art2",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cadbe_art21",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art5",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art7",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après ce que vous décrivez : Personne ne doit être forcé à se marier, que l’union soit civile, coutumière ou religieuse. Contraindre quelqu’un à cette union pourrait être puni, de même que le fait, pour une personne qui a autorité sur un mineur, d’autoriser son union. La peine maximale s’applique quand la personne forcée est mineure, et l’autorité qui célèbre l’union en sachant cela risque la même peine. Le mariage civil n’est pas possible avant dix-huit ans et chaque époux doit consentir personnellement. Une personne menacée d’un mariage forcé peut demander une ordonnance de protection en urgence.\n\nPour une personne mineure, appelez aussi le 116.",
+    "questions": [
+     {
+      "id": "date",
+      "texte": "Le mariage est-il prévu bientôt ?",
+      "choix": [
+       "oui",
+       "non",
+       "je ne sais pas"
+      ]
+     }
+    ],
+    "demarches": [
+     "Se mettre en sécurité et en parler à une personne de confiance.",
+     "Appeler le 1308 (et le 116 pour une personne mineure).",
+     "Demander une ordonnance de protection au président du tribunal.",
+     "Signaler les faits à la police, à la gendarmerie ou au procureur."
+    ],
+    "pieces": [
+     "Acte de naissance ou pièce d’identité",
+     "Preuves des préparatifs ou des pressions",
+     "Témoignages"
+    ],
+    "services": [
+     "1308",
+     "116",
+     "juge_protection",
+     "commissariat"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": true
+   }
+  },
+  {
+   "situation": "mariage_force",
+   "pour": "proche",
+   "reponses": {
+    "mineure": "oui"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "mariage_force",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art439",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art10",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_mariage_art4",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_mariage_art2",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cadbe_art21",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art5",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art7",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après les faits rapportés pour votre proche : Personne ne doit être forcé à se marier, que l’union soit civile, coutumière ou religieuse. Contraindre quelqu’un à cette union pourrait être puni, de même que le fait, pour une personne qui a autorité sur un mineur, d’autoriser son union. La peine maximale s’applique quand la personne forcée est mineure, et l’autorité qui célèbre l’union en sachant cela risque la même peine. Le mariage civil n’est pas possible avant dix-huit ans et chaque époux doit consentir personnellement. Une personne menacée d’un mariage forcé peut demander une ordonnance de protection en urgence.\n\nPour une personne mineure, appelez aussi le 116.",
+    "questions": [
+     {
+      "id": "date",
+      "texte": "Le mariage est-il prévu bientôt ?",
+      "choix": [
+       "oui",
+       "non",
+       "je ne sais pas"
+      ]
+     }
+    ],
+    "demarches": [
+     "Se mettre en sécurité et en parler à une personne de confiance.",
+     "Appeler le 1308 (et le 116 pour une personne mineure).",
+     "Demander une ordonnance de protection au président du tribunal.",
+     "Signaler les faits à la police, à la gendarmerie ou au procureur."
+    ],
+    "pieces": [
+     "Acte de naissance ou pièce d’identité",
+     "Preuves des préparatifs ou des pressions",
+     "Témoignages"
+    ],
+    "services": [
+     "1308",
+     "116",
+     "juge_protection",
+     "commissariat"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": true
+   }
+  },
+  {
+   "situation": "excision",
+   "pour": "moi",
+   "reponses": {
+    "moment": "prévue bientôt"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "excision",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art394",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art397",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art395",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_maputo_art5",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cadbe_art21",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après ce que vous décrivez : L’excision et toute autre atteinte à l’organe génital de la femme sont des infractions. La tentative est punie, et la peine est plus lourde quand l’auteur appartient au corps médical ou paramédical ou si la victime en meurt. Les parents et les proches de la victime qui savent qu’une mutilation va avoir lieu et ne préviennent pas les autorités pourraient aussi être punis. Le juge peut interdire à un professionnel de santé auteur des faits d’exercer son métier.\n\nAgissez maintenant : le 116, la police, la gendarmerie ou le procureur peuvent intervenir avant les faits.",
+    "questions": [],
+    "demarches": [
+     "Prévenir vite les autorités (police, gendarmerie, procureur) ou une personne qui peut empêcher les faits.",
+     "Appeler le 116 pour une enfant, ou le 1308.",
+     "Faire examiner et soigner la personne si les faits ont eu lieu."
+    ],
+    "pieces": [
+     "Récit des faits ou du projet",
+     "Témoignages",
+     "Certificat médical si les faits ont eu lieu"
+    ],
+    "services": [
+     "116",
+     "1308",
+     "commissariat",
+     "hopital",
+     "plateforme_vbg"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": true
+   }
+  },
+  {
+   "situation": "excision",
+   "pour": "proche",
+   "reponses": {
+    "moment": "prévue bientôt"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "excision",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art394",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art397",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art395",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_maputo_art5",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cadbe_art21",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après les faits rapportés pour votre proche : L’excision et toute autre atteinte à l’organe génital de la femme sont des infractions. La tentative est punie, et la peine est plus lourde quand l’auteur appartient au corps médical ou paramédical ou si la victime en meurt. Les parents et les proches de la victime qui savent qu’une mutilation va avoir lieu et ne préviennent pas les autorités pourraient aussi être punis. Le juge peut interdire à un professionnel de santé auteur des faits d’exercer son métier.\n\nAgissez maintenant : le 116, la police, la gendarmerie ou le procureur peuvent intervenir avant les faits.",
+    "questions": [],
+    "demarches": [
+     "Prévenir vite les autorités (police, gendarmerie, procureur) ou une personne qui peut empêcher les faits.",
+     "Appeler le 116 pour une enfant, ou le 1308.",
+     "Faire examiner et soigner la personne si les faits ont eu lieu."
+    ],
+    "pieces": [
+     "Récit des faits ou du projet",
+     "Témoignages",
+     "Certificat médical si les faits ont eu lieu"
+    ],
+    "services": [
+     "116",
+     "1308",
+     "commissariat",
+     "hopital",
+     "plateforme_vbg"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": true
+   }
+  },
+  {
+   "situation": "chassee_logement",
+   "pour": "moi",
+   "reponses": {
+    "maries": "oui"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "chassee_logement",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_mariage_art53",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art7",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art1",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_mariage_art46",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art4",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art5",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après ce que vous décrivez : Entre époux, aucun ne peut, sans l’accord de l’autre, disposer des droits qui assurent le logement de la famille ni des meubles qui le garnissent. Quand des violences sont en cause, le président du tribunal pourrait, par une ordonnance de protection, ordonner la résidence séparée ; la jouissance du logement revient alors en principe à la personne qui n’est pas l’auteur des violences, y compris pour des concubins qui partagent un logement. Les dépenses de la résidence séparée peuvent être mises à la charge de l’auteur.\n\nEntre époux, une résidence séparée peut aussi être demandée au président du tribunal quand la vie commune présente un danger.",
+    "questions": [
+     {
+      "id": "violences",
+      "texte": "Y a-t-il aussi des violences ou des menaces ?",
+      "choix": [
+       "oui",
+       "non"
+      ]
+     }
+    ],
+    "demarches": [
+     "Mettre en lieu sûr les papiers importants si cela est sans danger.",
+     "Appeler le 1308.",
+     "Demander une ordonnance de protection en cas de violences.",
+     "Consulter un centre social, un avocat ou le bureau d’aide juridictionnelle."
+    ],
+    "pieces": [
+     "Acte de mariage s’il existe",
+     "Bail ou papiers du logement",
+     "Actes de naissance des enfants",
+     "Témoignages"
+    ],
+    "services": [
+     "1308",
+     "juge_protection",
+     "juge_famille",
+     "plateforme_vbg",
+     "aide_juridictionnelle"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": false
+   }
+  },
+  {
+   "situation": "chassee_logement",
+   "pour": "proche",
+   "reponses": {
+    "maries": "oui"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "chassee_logement",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_mariage_art53",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art7",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art1",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_mariage_art46",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art4",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_loi2021_894_art5",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après les faits rapportés pour votre proche : Entre époux, aucun ne peut, sans l’accord de l’autre, disposer des droits qui assurent le logement de la famille ni des meubles qui le garnissent. Quand des violences sont en cause, le président du tribunal pourrait, par une ordonnance de protection, ordonner la résidence séparée ; la jouissance du logement revient alors en principe à la personne qui n’est pas l’auteur des violences, y compris pour des concubins qui partagent un logement. Les dépenses de la résidence séparée peuvent être mises à la charge de l’auteur.\n\nEntre époux, une résidence séparée peut aussi être demandée au président du tribunal quand la vie commune présente un danger.",
+    "questions": [
+     {
+      "id": "violences",
+      "texte": "Y a-t-il aussi des violences ou des menaces ?",
+      "choix": [
+       "oui",
+       "non"
+      ]
+     }
+    ],
+    "demarches": [
+     "Mettre en lieu sûr les papiers importants si cela est sans danger.",
+     "Appeler le 1308.",
+     "Demander une ordonnance de protection en cas de violences.",
+     "Consulter un centre social, un avocat ou le bureau d’aide juridictionnelle."
+    ],
+    "pieces": [
+     "Acte de mariage s’il existe",
+     "Bail ou papiers du logement",
+     "Actes de naissance des enfants",
+     "Témoignages"
+    ],
+    "services": [
+     "1308",
+     "juge_protection",
+     "juge_famille",
+     "plateforme_vbg",
+     "aide_juridictionnelle"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": false
+   }
+  },
+  {
+   "situation": "pension_abandon",
+   "pour": "moi",
+   "reponses": {
+    "jugement": "oui"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "pension_abandon",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art453",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art452",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_mariage_art52",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après ce que vous décrivez : Quand une pension alimentaire a été fixée par un juge et reste volontairement impayée pendant plus de deux mois, cela pourrait être puni. Le Code pénal punit aussi certains abandons de famille, par exemple quitter la maison longtemps en négligeant ses obligations envers les enfants, ou, pour un mari, abandonner sans motif légitime sa femme qu’il sait enceinte ; des conditions de poursuite s’appliquent. Entre époux, si l’un ne contribue pas aux charges du ménage, l’autre peut obtenir du président du tribunal l’autorisation de saisir une partie de ses revenus.\n\nGardez la copie du jugement et la liste des mois impayés.",
+    "questions": [
+     {
+      "id": "maries",
+      "texte": "Le couple est-il marié civilement ?",
+      "choix": [
+       "oui",
+       "non"
+      ]
+     }
+    ],
+    "demarches": [
+     "Rassembler les preuves des dépenses et des mois impayés.",
+     "Consulter un centre social ou le bureau d’aide juridictionnelle.",
+     "Saisir le juge pour fixer ou faire respecter la pension.",
+     "En cas de pension fixée et impayée, porter plainte."
+    ],
+    "pieces": [
+     "Jugement fixant la pension s’il existe",
+     "Actes de naissance des enfants",
+     "Acte de mariage s’il existe",
+     "Preuves des dépenses et des impayés"
+    ],
+    "services": [
+     "juge_famille",
+     "aide_juridictionnelle",
+     "plateforme_vbg",
+     "1308"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": false
+   }
+  },
+  {
+   "situation": "pension_abandon",
+   "pour": "proche",
+   "reponses": {
+    "jugement": "oui"
+   },
+   "attendu": {
+    "statut": "reconnue",
+    "confirmee": true,
+    "situation_id": "pension_abandon",
+    "situations_proposees": [],
+    "articles": [
+     {
+      "id": "ci_cp_art453",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_cp_art452",
+      "pourquoi": ""
+     },
+     {
+      "id": "ci_mariage_art52",
+      "pourquoi": ""
+     }
+    ],
+    "explication": "D'après les faits rapportés pour votre proche : Quand une pension alimentaire a été fixée par un juge et reste volontairement impayée pendant plus de deux mois, cela pourrait être puni. Le Code pénal punit aussi certains abandons de famille, par exemple quitter la maison longtemps en négligeant ses obligations envers les enfants, ou, pour un mari, abandonner sans motif légitime sa femme qu’il sait enceinte ; des conditions de poursuite s’appliquent. Entre époux, si l’un ne contribue pas aux charges du ménage, l’autre peut obtenir du président du tribunal l’autorisation de saisir une partie de ses revenus.\n\nGardez la copie du jugement et la liste des mois impayés.",
+    "questions": [
+     {
+      "id": "maries",
+      "texte": "Le couple est-il marié civilement ?",
+      "choix": [
+       "oui",
+       "non"
+      ]
+     }
+    ],
+    "demarches": [
+     "Rassembler les preuves des dépenses et des mois impayés.",
+     "Consulter un centre social ou le bureau d’aide juridictionnelle.",
+     "Saisir le juge pour fixer ou faire respecter la pension.",
+     "En cas de pension fixée et impayée, porter plainte."
+    ],
+    "pieces": [
+     "Jugement fixant la pension s’il existe",
+     "Actes de naissance des enfants",
+     "Acte de mariage s’il existe",
+     "Preuves des dépenses et des impayés"
+    ],
+    "services": [
+     "juge_famille",
+     "aide_juridictionnelle",
+     "plateforme_vbg",
+     "1308"
+    ],
+    "a_verifier": [],
+    "source": "hors_ligne",
+    "ia_utilisee": false,
+    "cerveau_version": "2026.11-4a189e891f",
+    "a_valider": true,
+    "danger_possible": false
+   }
+  }
+ ]
+}
