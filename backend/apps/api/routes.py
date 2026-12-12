@@ -25,7 +25,10 @@ def sante(request):
     s = service()
     return {'etat': 'ok', 'cerveau_version': s.cerveau.version, 'corpus_version': s.cerveau.corpus_version,
             'modele_de_sens': s.moteur.encodeur is not None, 'ia': bool(s.ia),
-            'live': bool(getattr(settings, 'LIVE_ACTIF', False))}
+            'live': bool(getattr(settings, 'LIVE_ACTIF', False)),
+            'modele': settings.IA_MODELE if s.ia and settings.IA_FOURNISSEUR in ('gemini', 'openai_compatible') else '',
+            'secours': settings.IA_SECOURS_MODELE if s.ia and settings.IA_SECOURS_FOURNISSEUR != 'aucun' else '',
+            'articles': len(s.cerveau.article)}
 
 
 @router.post('analyser')
