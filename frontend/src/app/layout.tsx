@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "../../design/vbg-tokens.css";
 import "./globals.css";
-import "../styles/accueil.css";
+import "../styles/chat.css";
 
 export const metadata: Metadata = {
   title: "JusticeAi",

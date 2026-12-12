@@ -39,3 +39,21 @@ export function useImageFixe(): boolean {
     () => false,
   );
 }
+export type Moment = "aube" | "jour" | "crepuscule" | "nuit";
+
+function souscrireHorloge(rappel: () => void) {
+  const minuteur = setInterval(rappel, 60_000);
+  return () => clearInterval(minuteur);
+}
+
+// Moment de la journee (heure locale) : choisit la video de fond.
+export function useMoment(): Moment {
+  return useSyncExternalStore(
+    souscrireHorloge,
+    () => {
+      const h = new Date().getHours();
+      return h >= 5 && h < 8 ? "aube" : h >= 8 && h < 17 ? "jour" : h >= 17 && h < 20 ? "crepuscule" : "nuit";
+    },
+    () => "nuit",
+  );
+}
