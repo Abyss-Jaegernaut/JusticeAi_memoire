@@ -1,0 +1,29 @@
+{
+ "_commentaire": "Textes retenus pour les domaines hors VBG. 'exclus' : prefixes d'identifiants du registre (copies en double, texte abroge). Une seule version du Code du travail est gardee : celle de 2025.",
+ "domaines": {
+  "travail": "travail",
+  "protection sociale": "travail",
+  "foncier": "foncier",
+  "affaires": "affaires"
+ },
+ "titres": {
+  "travail": "Travail et protection sociale",
+  "foncier": "Foncier",
+  "affaires": "OHADA et affaires"
+ },
+ "domaine_force": {
+  "pc-rci-decret-2021-28-administration-gestion-societes-etat": "affaires"
+ },
+ "exclus": [
+  "ci-loi-2015-532-travail",
+  "pc-le-code-du-travail-ivoirien-13-05-17",
+  "pc-loi-2015-532-rci-code-2015-travail",
+  "pc-rci-code-2015-travail1",
+  "pc-ordonnance-n-2021-902-du22",
+  "pc-rci-decret-2021-919-protection-femmes-enceintes-travail",
+  "pc-abroge-decret-2018-272",
+  "=ci-loi-2019-868-foncier-rural",
+  "pc-loi-sur-le-foncier-rural",
+  "pc-rci-loi-1998-750-domaine-foncier-rural"
+ ]
+}
