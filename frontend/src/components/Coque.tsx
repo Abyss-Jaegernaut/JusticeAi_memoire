@@ -2,15 +2,13 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
-import { choisirTheme, useTheme } from "@/lib/theme";
-import { appliquer, prefs } from "@/lib/reglages";
-import { useSession } from "@/lib/session";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { appliquer, majPrefs, prefs, usePrefs, type ThemePref } from "@/lib/reglages";
+import { useSession, type Discussion } from "@/lib/session";
 import FondVideo from "./FondVideo";
-import { IcFermer, IcInfo, IcLivre, IcLune, IcMenu, IcNouvelle, IcPanneau, IcSoleil, IcLoupe, IcReglages } from "./Icones";
+import { IcEpingle, IcFermer, IcInfo, IcLivre, IcLoupe, IcMenu, IcNouvelle, IcPanneau, IcReglages } from "./Icones";
 
 function Logo({ className = "logo-svg" }: { className?: string }) {
-  // eslint-disable-next-line @next/next/no-img-element
   return <span className={className} style={{ display: "inline-block" }}><LogoSvg /></span>;
 }
 
@@ -32,15 +30,19 @@ export function LogoSvg() {
 }
 export { Logo };
 
+const THEMES: [ThemePref, string][] = [["auto", "Auto"], ["light", "Clair"], ["dark", "Sombre"]];
+
 // Habillage de toutes les pages : fond video, barre laterale en verre (comme ChatGPT ou Claude), zone principale.
 export default function Coque({ children }: { children: ReactNode }) {
-  const theme = useTheme();
   const chemin = usePathname();
   const routeur = useRouter();
-  const { discussions, actifId, nouvelle, choisir, supprimer } = useSession();
+  const p = usePrefs();
+  const { discussions, actifId, nouvelle, choisir, supprimer, epingler } = useSession();
   const [reduit, setReduit] = useState(false);
   const [ouvert, setOuvert] = useState(false);
   const [recherche, setRecherche] = useState("");
+  const [menu, setMenu] = useState(false);
+  const pied = useRef<HTMLDivElement>(null);
 
   // Theme automatique : on le reevalue chaque minute (clair le jour, sombre la nuit).
   useEffect(() => {
@@ -49,8 +51,21 @@ export default function Coque({ children }: { children: ReactNode }) {
     return () => clearInterval(t);
   }, []);
 
-  const visibles = discussions.filter((d) => d.titre.toLowerCase().includes(recherche.trim().toLowerCase()));
-  const fermer = () => setOuvert(false);
+  // Le menu du compte se ferme au clic ailleurs et avec Echap.
+  useEffect(() => {
+    if (!menu) return;
+    const hors = (e: MouseEvent) => { if (pied.current && !pied.current.contains(e.target as Node)) setMenu(false); };
+    const touche = (e: KeyboardEvent) => { if (e.key === "Escape") setMenu(false); };
+    document.addEventListener("mousedown", hors);
+    document.addEventListener("keydown", touche);
+    return () => { document.removeEventListener("mousedown", hors); document.removeEventListener("keydown", touche); };
+  }, [menu]);
+
+  const filtre = recherche.trim().toLowerCase();
+  const visibles = discussions.filter((d) => d.titre.toLowerCase().includes(filtre));
+  const epingles = visibles.filter((d) => d.epingle);
+  const recentes = visibles.filter((d) => !d.epingle);
+  const fermer = () => { setOuvert(false); setMenu(false); };
 
   function onNouvelle() {
     nouvelle();
@@ -63,6 +78,18 @@ export default function Coque({ children }: { children: ReactNode }) {
     fermer();
   }
 
+  const ligne = (d: Discussion) => (
+    <div key={d.id} className="discussion-ligne">
+      <button type="button" className="discussion" aria-current={chemin === "/" && d.id === actifId ? "true" : undefined} onClick={() => onChoisir(d.id)} title={d.titre}>
+        {d.titre}
+      </button>
+      <span className="actions-discussion">
+        <button type="button" onClick={() => epingler(d.id)} aria-label={d.epingle ? `Désépingler ${d.titre}` : `Épingler ${d.titre}`} title={d.epingle ? "Désépingler" : "Épingler"}><IcEpingle width={14} height={14} /></button>
+        <button type="button" onClick={() => supprimer(d.id)} aria-label={`Supprimer la discussion ${d.titre}`} title="Supprimer"><IcFermer width={14} height={14} /></button>
+      </span>
+    </div>
+  );
+
   return (
     <div className="coque">
       <FondVideo />
@@ -72,7 +99,6 @@ export default function Coque({ children }: { children: ReactNode }) {
             <Logo />
             <span className="logo-nom">Justice AI</span>
           </button>
-          <button type="button" className="lateral-ouvrir" onClick={() => setReduit(false)} aria-label="Ouvrir la barre latérale"><IcPanneau width={20} height={20} /></button>
           <button type="button" className="lateral-fermer" onClick={() => (ouvert ? fermer() : setReduit(true))} aria-label="Fermer la barre latérale">
             {ouvert ? <IcFermer width={20} height={20} /> : <IcPanneau width={20} height={20} />}
           </button>
@@ -84,35 +110,41 @@ export default function Coque({ children }: { children: ReactNode }) {
         <Link href="/bibliotheque" className="menu-element" aria-current={chemin === "/bibliotheque" ? "page" : undefined} onClick={fermer} title="Bibliothèque juridique">
           <IcLivre /><span>Bibliothèque</span>
         </Link>
-        <label className="recherche">
-          <IcLoupe />
-          <input type="search" value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Rechercher une discussion" aria-label="Rechercher une discussion" />
-        </label>
+        {discussions.length > 0 && (
+          <label className="recherche">
+            <IcLoupe />
+            <input type="search" value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Rechercher" aria-label="Rechercher une discussion" />
+          </label>
+        )}
 
         <nav className="discussions" aria-label="Discussions">
-          <div className="discussions-titre">Récentes</div>
-          {discussions.length === 0 && <p className="vide-lateral">Vos discussions apparaîtront ici.</p>}
+          {epingles.length > 0 && <div className="discussions-titre">Épinglés</div>}
+          {epingles.map(ligne)}
+          {recentes.length > 0 && <div className="discussions-titre">Récents</div>}
+          {recentes.map(ligne)}
           {discussions.length > 0 && visibles.length === 0 && <p className="vide-lateral">Aucune discussion trouvée.</p>}
-          {visibles.map((d) => (
-            <div key={d.id} className="discussion-ligne">
-              <button type="button" className="discussion" aria-current={chemin === "/" && d.id === actifId ? "true" : undefined} onClick={() => onChoisir(d.id)} title={d.titre}>
-                {d.titre}
-              </button>
-              <button type="button" className="supprimer-discussion" onClick={() => supprimer(d.id)} aria-label={`Supprimer la discussion ${d.titre}`} title="Supprimer"><IcFermer width={14} height={14} /></button>
-            </div>
-          ))}
         </nav>
 
-        <div className="lateral-pied">
-          <Link href="/a-propos" className="menu-element" aria-current={chemin === "/a-propos" ? "page" : undefined} onClick={fermer} title="À propos">
-            <IcInfo /><span>À propos</span>
-          </Link>
-          <button type="button" className="menu-element" onClick={() => choisirTheme(theme === "dark" ? "light" : "dark")} title="Changer de thème">
-            {theme === "dark" ? <IcSoleil /> : <IcLune />}<span>{theme === "dark" ? "Thème clair" : "Thème sombre"}</span>
+        <div className="lateral-pied" ref={pied}>
+          {menu && (
+            <div className="menu-compte" role="menu" aria-label="Menu Justice AI">
+              <div className="menu-compte-tete">
+                <span className="avatar-compte"><Logo /></span>
+                <span><b>Justice AI</b><small>Droit ivoirien et OHADA</small></span>
+              </div>
+              <Link href="/reglages" role="menuitem" className="menu-element" onClick={fermer}><IcReglages /><span>Réglages</span></Link>
+              <Link href="/a-propos" role="menuitem" className="menu-element" onClick={fermer}><IcInfo /><span>À propos</span></Link>
+              <div className="menu-theme" role="group" aria-label="Apparence">
+                {THEMES.map(([v, t]) => (
+                  <button key={v} type="button" aria-pressed={p.theme === v} onClick={() => majPrefs({ theme: v })}>{t}</button>
+                ))}
+              </div>
+            </div>
+          )}
+          <button type="button" className="compte-bouton" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-haspopup="menu" title="Menu">
+            <span className="avatar-compte"><Logo /></span>
+            <span className="compte-texte"><b>Justice AI</b><small>Assistant juridique</small></span>
           </button>
-          <Link href="/reglages" className="menu-element" aria-current={chemin === "/reglages" ? "page" : undefined} onClick={fermer} title="Réglages">
-            <IcReglages /><span>Réglages</span>
-          </Link>
         </div>
       </aside>
       <div className={`rideau${ouvert ? " visible" : ""}`} onClick={fermer} aria-hidden="true" />

@@ -63,14 +63,6 @@ export default function Chat() {
             <div className="accueil">
               <Logo className="logo-grand" />
               <h1>Comment puis-je vous aider ?</h1>
-              <p>Posez votre question sur le droit ivoirien et OHADA avec vos mots, ou collez le texte d&apos;un contrat. Je vous explique ce que dit la loi et je vous montre l&apos;article.</p>
-              <div className="domaines">
-                {CARTES.map((c) => (
-                  <button key={c.titre} type="button" className="domaine-carte" onClick={() => { setBrouillon(c.phrase); champ.current?.focus(); }}>
-                    <b>{c.titre}</b><span>{c.detail}</span>
-                  </button>
-                ))}
-              </div>
             </div>
           ) : (
             <div className="fil" aria-live="polite" aria-label="Conversation">
@@ -105,11 +97,18 @@ export default function Chat() {
       </div>
 
       <div className="saisie-zone">
+        {fil.length === 0 && (
+          <div className="puces" role="group" aria-label="Exemples de questions">
+            {CARTES.map((c) => (
+              <button key={c.puce} type="button" className="puce" title={c.detail} onClick={() => { setBrouillon(c.phrase); champ.current?.focus(); }}>{c.puce}</button>
+            ))}
+          </div>
+        )}
         <form className="composeur" onSubmit={(ev) => { ev.preventDefault(); if (!occupe) envoyer(); }}>
           <button type="button" className="rond" disabled title="Joindre un document ou une photo : bientôt" aria-label="Joindre un document, bientôt disponible"><IcPlus /></button>
           <label htmlFor="recit" className="visuellement-cache">Votre question</label>
           <textarea id="recit" ref={champ} value={brouillon} rows={1} maxLength={2000} autoComplete="off" spellCheck
-            placeholder="Posez votre question, avec vos mots"
+            placeholder="Posez votre question"
             onChange={(ev) => { setBrouillon(ev.target.value); ajuster(ev.target); }}
             onKeyDown={(ev) => { if (ev.key === "Enter" && !ev.shiftKey && !ev.nativeEvent.isComposing) { ev.preventDefault(); if (!occupe) envoyer(); } }} />
           <button type="button" className="live-bouton" onClick={() => setLive(true)} aria-label="Ouvrir le mode Live (voix)" title="Parler à Justice AI à voix haute">
@@ -117,7 +116,7 @@ export default function Chat() {
           </button>
           <button type="submit" className="envoyer" disabled={occupe || !brouillon.trim()} aria-label="Envoyer"><IcEnvoyer /></button>
         </form>
-        <p className="mention">Justice AI informe, il ne remplace ni un avocat ni un juge. Vérifiez les articles cités.</p>
+        <p className="mention">Justice AI peut se tromper : vérifiez les articles cités.</p>
       </div>
       {live && <Live onCouper={() => setLive(false)} />}
     </div>

@@ -16,7 +16,7 @@ export interface Echange {
   erreur: string;
 }
 
-export interface Discussion { id: number; titre: string; fil: Echange[] }
+export interface Discussion { id: number; titre: string; fil: Echange[]; epingle?: boolean }
 
 interface Session {
   discussions: Discussion[];
@@ -27,6 +27,7 @@ interface Session {
   nouvelle: () => void;
   choisir: (id: number) => void;
   supprimer: (id: number) => void;
+  epingler: (id: number) => void;
   effacerTout: () => void;
   ajouter: (texte: string, pour: Pour) => { discussionId: number; echange: Echange };
   maj: (discussionId: number, echangeId: number, modif: Partial<Echange>) => void;
@@ -77,6 +78,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setDiscussions((d) => d.filter((x) => x.id !== id));
     setActifId((a) => (a === id ? null : a));
   }, []);
+  const epingler = useCallback((id: number) => {
+    setDiscussions((d) => d.map((x) => (x.id === id ? { ...x, epingle: !x.epingle } : x)));
+  }, []);
   const effacerTout = useCallback(() => {
     setDiscussions([]); setActifId(null);
     try { localStorage.removeItem(CLE); } catch { /* stockage indisponible */ }
@@ -105,8 +109,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const valeur = useMemo<Session>(() => ({
     discussions, actifId, actif: discussions.find((d) => d.id === actifId), brouillon, setBrouillon, nouvelle, choisir,
-    supprimer, effacerTout, ajouter, maj,
-  }), [discussions, actifId, brouillon, nouvelle, choisir, supprimer, effacerTout, ajouter, maj]);
+    supprimer, epingler, effacerTout, ajouter, maj,
+  }), [discussions, actifId, brouillon, nouvelle, choisir, supprimer, epingler, effacerTout, ajouter, maj]);
 
   return <Contexte.Provider value={valeur}>{children}</Contexte.Provider>;
 }
