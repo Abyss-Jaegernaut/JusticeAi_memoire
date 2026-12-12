@@ -1,0 +1,32 @@
+export type Statut = "reconnue" | "a_confirmer" | "hors_champ";
+
+export interface Question { id: string; texte: string; choix: string[] }
+export interface Situation { id: string; titre: string }
+export interface ArticleCite { id: string; pourquoi: string }
+
+// Reponse commune du backend (cerveau/schema_reponse.json).
+export interface Reponse {
+  statut: Statut;
+  confirmee: boolean;
+  situation_id: string | null;
+  situations_proposees: Situation[];
+  articles: ArticleCite[];
+  explication: string;
+  pour_votre_cas?: string;
+  questions: Question[];
+  demarches: string[];
+  pieces: string[];
+  services: string[];
+  a_verifier: string[];
+  a_valider?: boolean;
+  danger_possible?: boolean;
+  source: "hors_ligne" | "en_ligne";
+  ia_utilisee: boolean;
+  cerveau_version: string;
+}
+
+export interface Contexte {
+  situation_id?: string | null;
+  reponses?: Record<string, string>;
+  refus?: boolean;
+}
