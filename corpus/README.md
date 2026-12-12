@@ -43,3 +43,12 @@ Le registre est produit par `python tools/enregistrer_corpus.py`. Chaque fichier
 - `corpus/brut/07_Telecharges/` : textes telecharges avec leur URL et leur date dans `sources.csv` (OHADA : societes, droit commercial general, suretes, cooperatives, procedures collectives, comptable, transport ; foncier rural).
 - Qualite d'extraction : `python -I tools/diagnostic_corpus.py <sortie.csv> <dossier>`. Les PDF « scan » n'ont pas de texte : il faut les passer a l'OCR avant d'en extraire les articles (Convention collective de 1977, loi 99-477, ordonnance 2019-636, decret 2022-986).
 - Pour regenerer le registre : `python -I tools/enregistrer_corpus.py`.
+
+## Extraction des articles
+
+`python -I tools/extraire_articles.py` decoupe les PDF du registre (travail, foncier, affaires, protection sociale par defaut ; `--domaines` ou `--id` pour d'autres) en articles : un fichier `corpus/texte/<id>.jsonl` par texte, plus `corpus/texte/_rapport.csv` (pages, nombre d'articles, premiers et derniers numeros, articles trop longs a revoir, verdict).
+
+- Reconnait « Article 5 », « Art.1.- », « Article premier » et les numeros par points du Code du travail (« Article 16.4 »). Une numerotation qui repart a 1 dans un meme PDF ouvre un nouveau bloc (`b1-`, `b2-`…) pour garder des identifiants uniques.
+- Les PDF sans couche texte sont signales `scan : OCR necessaire` et ne produisent rien.
+- `corpus/texte/` reste hors de Git (voir `.gitignore`) : les fichiers se regenerent a partir de `corpus/brut/`, et l'origine de beaucoup de reproductions n'est pas confirmee.
+- Etat au 12/12/2026 : 81 textes lus, 7 060 articles, 19 scans en attente d'OCR.
