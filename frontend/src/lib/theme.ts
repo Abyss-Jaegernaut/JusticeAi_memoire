@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { majPrefs } from "./reglages";
 
 export type Theme = "dark" | "light";
 
@@ -18,8 +19,7 @@ export function useTheme(): Theme {
 }
 
 export function choisirTheme(theme: Theme) {
-  document.documentElement.dataset.theme = theme;
-  try { localStorage.setItem("mj-theme", theme); } catch { /* stockage indisponible */ }
+  majPrefs({ theme });
 }
 
 function souscrireAnimations(rappel: () => void) {

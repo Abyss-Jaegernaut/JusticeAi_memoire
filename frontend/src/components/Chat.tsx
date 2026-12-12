@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { analyser, ErreurApi } from "@/lib/api";
 import { useSession, type Echange, type Pour } from "@/lib/session";
 import { CARTES } from "@/config/accueil";
+import { noterUsage } from "@/lib/reglages";
 import { Logo } from "./Coque";
 import { IcEnvoyer, IcOndes, IcPlus } from "./Icones";
 import Live from "./Live";
@@ -29,7 +30,9 @@ export default function Chat() {
   async function interroger(discussionId: number, e: Echange, situationId: string | null, reponses: Record<string, string>, refus = false) {
     maj(discussionId, e.id, { occupe: true, erreur: "" });
     try {
+      const debut = performance.now();
       const r = await analyser(e.texte, e.pour, { situation_id: situationId, reponses, refus });
+      noterUsage(performance.now() - debut, Boolean((r as { ia_utilisee?: boolean }).ia_utilisee));
       maj(discussionId, e.id, { reponse: r, reponses, occupe: false });
     } catch (err) {
       maj(discussionId, e.id, { occupe: false, erreur: err instanceof ErreurApi ? err.message : "Impossible de joindre le serveur." });

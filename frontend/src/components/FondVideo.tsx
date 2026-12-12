@@ -1,5 +1,6 @@
 "use client";
 
+import { usePrefs } from "@/lib/reglages";
 import { useImageFixe, useTheme } from "@/lib/theme";
 
 // Fond : la mer doree (video lourde) en theme sombre, le mur et l'eau claire (video legere) en theme clair.
@@ -11,7 +12,7 @@ const FONDS = {
 
 export default function FondVideo() {
   const theme = useTheme();
-  const fixe = useImageFixe();
+  const fixe = useImageFixe() || usePrefs().fond === "image";
   const f = FONDS[theme];
   return (
     <div className="fond" aria-hidden="true">
