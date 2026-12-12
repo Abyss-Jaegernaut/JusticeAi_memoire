@@ -13,7 +13,7 @@ Le front VBG est en Flutter : son code ne se reutilise pas tel quel. Ce qui se r
 
 | Chemin | Contenu |
 |---|---|
-| `frontend/design/vbg-tokens.css` | Variables CSS **generees** depuis le code Dart par `scripts/design/gen_vbg_tokens.py` : 31 roles de couleur en theme sombre et clair (`[data-theme="dark"|"light"]`), couleurs fixes (eau, leurres), rayons, espacements, typographie, durees et courbe d'animation, classes de texte `.mj-*`. Ne pas editer a la main : relancer le script. |
+| `frontend/design/vbg-tokens.css` | Variables CSS **generees** depuis le code Dart par `tools/gen_vbg_tokens.py` : 31 roles de couleur en theme sombre et clair (`[data-theme="dark"|"light"]`), couleurs fixes (eau, leurres), rayons, espacements, typographie, durees et courbe d'animation, classes de texte `.mj-*`. Ne pas editer a la main : relancer le script. |
 | `frontend/design/flutter-reference/` | Copie en lecture des composants Dart (`design_system/components`, `themes`, `water`) : reference exacte pour porter chaque composant. |
 | `frontend/design/shaders/living_water.frag` | Shader de l'eau nocturne (GLSL Flutter) a porter en WebGL. |
 | `frontend/public/fonts/` | Noto Sans (400, 500, 600, 700) et Noto Serif (400, 600, 700), licence SIL OFL 1.1, glyphes ivoiriens verifies (e ouvert, o ouvert, eng, tons). |

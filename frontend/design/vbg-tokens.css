@@ -1,4 +1,4 @@
-/* Genere par scripts/design/gen_vbg_tokens.py depuis lib/design_system/tokens (Flutter, Mon juriste). Ne pas editer a la main. */
+/* Genere par tools/gen_vbg_tokens.py depuis lib/design_system/tokens (Flutter, Mon juriste). Ne pas editer a la main. */
 
 @font-face { font-family: 'NotoSans'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/NotoSans-Regular.ttf') format('truetype'); }
 @font-face { font-family: 'NotoSans'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/NotoSans-Medium.ttf') format('truetype'); }
