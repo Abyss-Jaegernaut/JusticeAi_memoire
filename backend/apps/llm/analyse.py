@@ -6,6 +6,7 @@ import logging
 from apps.rag import composeur
 
 from .consignes import CONSIGNES, SCHEMA, rediger_demande
+from .domaine import enrichir_domaine
 from .fournisseur import ErreurIA
 from .validation import valider_reponse_ia
 
@@ -13,6 +14,9 @@ journal = logging.getLogger('monjuriste')
 
 
 def enrichir(service, texte, pour, contexte, base):
+    # Travail, foncier, affaires : pas de fiche, l'IA explique les textes proches.
+    if base.get('domaine') and base.get('a_verifier') and not contexte.situation_id:
+        return enrichir_domaine(service, texte, pour, base)
     cerveau = service.cerveau
     candidats_articles, candidats_fiches = service.moteur.candidats(texte)
     fiche = cerveau.fiche.get(contexte.situation_id) if base['confirmee'] else None
