@@ -1,0 +1,23 @@
+import type { SVGProps } from "react";
+
+function Base({ children, ...p }: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...p}>
+      {children}
+    </svg>
+  );
+}
+
+export const IcMenu = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M4 7h16M4 12h16M4 17h16" /></Base>;
+export const IcPanneau = (p: SVGProps<SVGSVGElement>) => <Base {...p}><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></Base>;
+export const IcNouvelle = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M12 20h8" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></Base>;
+export const IcLivre = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></Base>;
+export const IcLoupe = (p: SVGProps<SVGSVGElement>) => <Base {...p}><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></Base>;
+export const IcSoleil = (p: SVGProps<SVGSVGElement>) => <Base {...p}><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></Base>;
+export const IcLune = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></Base>;
+export const IcInfo = (p: SVGProps<SVGSVGElement>) => <Base {...p}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></Base>;
+export const IcUtilisateur = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></Base>;
+export const IcEnvoyer = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M12 19V5M5 12l7-7 7 7" /></Base>;
+export const IcPlus = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M12 5v14M5 12h14" /></Base>;
+export const IcOndes = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" /></Base>;
+export const IcFermer = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M6 6l12 12M18 6 6 18" /></Base>;
