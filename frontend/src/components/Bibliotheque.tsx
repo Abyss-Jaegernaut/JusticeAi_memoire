@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { DOMAINES } from "@/config/domaines";
 import { IcLoupe } from "./Icones";
+import Surligne from "./Surligne";
 import {
   chercher, favoris, lienArticle, lienTexte, listerTextes,
   type ArticleResume, type Favori, type Liste,
 } from "@/lib/biblio";
 
 type Vue = "textes" | "favoris" | "chiffres";
+const SUJETS = ["Stage", "Licenciement", "Préavis", "Congés payés", "Salaire", "Harcèlement", "Certificat foncier", "Titre foncier", "SARL", "Recouvrement", "Pension alimentaire", "Divorce", "Héritage", "Acte de naissance", "Vol"];
 export const libelle = (d: string) => DOMAINES[d] ?? d;
 
 // Bibliotheque : les textes de loi que Justice AI connait, a lire en entier, avec recherche, favoris et chiffres.
@@ -20,7 +22,7 @@ export default function Bibliotheque() {
   const [q, setQ] = useState("");
   const [domaine, setDomaine] = useState("");
   const [filtres, setFiltres] = useState(false);
-  const [resultats, setResultats] = useState<{ liste: ArticleResume[]; total: number; q: string } | null>(null);
+  const [resultats, setResultats] = useState<{ liste: ArticleResume[]; total: number; q: string; mots: string[] } | null>(null);
   const [cherche, setCherche] = useState(false);
   const [favs, setFavs] = useState<Favori[]>([]);
 
@@ -33,14 +35,15 @@ export default function Bibliotheque() {
     return [...n.entries()].sort((a, b) => b[1] - a[1]);
   }, [liste]);
 
-  async function lancer(ev?: React.FormEvent) {
+  async function lancer(ev?: React.FormEvent, force?: string) {
     ev?.preventDefault();
-    const terme = q.trim();
+    const terme = (force ?? q).trim();
+    if (force !== undefined) setQ(force);
     if (terme.length < 2) { setResultats(null); return; }
     setCherche(true);
     try {
       const r = await chercher(terme, domaine);
-      setResultats({ liste: r.resultats, total: r.total, q: terme });
+      setResultats({ liste: r.resultats, total: r.total, q: terme, mots: r.mots ?? [] });
     } catch (e) { setErreur((e as Error).message); } finally { setCherche(false); }
   }
 
@@ -59,7 +62,7 @@ export default function Bibliotheque() {
           <label className="recherche-page">
             <IcLoupe />
             <input type="search" value={q} onChange={(e) => { setQ(e.target.value); if (!e.target.value) setResultats(null); }}
-              placeholder="Rechercher un article, une loi, un mot : « préavis », « article 15 »…" aria-label="Rechercher dans la bibliothèque" />
+              placeholder="Quel sujet ? « stage », « préavis », « titre foncier », « article 15 »…" aria-label="Rechercher dans la bibliothèque" />
           </label>
           <button type="submit" className="bouton-plein" disabled={cherche}>{cherche ? "…" : "Rechercher"}</button>
           <button type="button" className="filtre" aria-pressed={filtres} onClick={() => setFiltres(!filtres)}>Filtres</button>
@@ -73,6 +76,12 @@ export default function Bibliotheque() {
           </div>
         )}
         {erreur && <p className="erreur-bib" role="alert">{erreur}</p>}
+        {!resultats && (
+          <div className="sujets" role="group" aria-label="Sujets fréquents">
+            <span className="sujets-titre">Sujets fréquents</span>
+            {SUJETS.map((m) => <button key={m} type="button" className="puce" onClick={() => void lancer(undefined, m)}>{m}</button>)}
+          </div>
+        )}
 
         {resultats ? (
           <section aria-live="polite">
@@ -85,8 +94,9 @@ export default function Bibliotheque() {
               {resultats.liste.map((a) => (
                 <li key={a.id}>
                   <Link className="livre" href={lienArticle(a.id)}>
-                    <b>{a.reference}{a.loi ? ` · ${a.loi}` : ""}</b>
-                    <span>{a.apercu}…</span>
+                    <b>{a.reference}</b>
+                    {a.loi && <span className="loi-nom">{a.loi.replace(/\s*\(.*$/, "")}</span>}
+                    <span className="extrait"><Surligne texte={a.apercu} mots={resultats.mots} />…</span>
                   </Link>
                 </li>
               ))}

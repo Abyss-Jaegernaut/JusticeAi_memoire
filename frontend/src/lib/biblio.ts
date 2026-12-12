@@ -2,7 +2,8 @@
 export interface TexteResume { id: string; titre: string; domaine: string; nb: number }
 export interface ArticleResume { id: string; reference: string; apercu: string; loi?: string; domaine?: string }
 export interface Liste { textes: TexteResume[]; total_articles: number }
-export interface TexteDetail { id: string; titre: string; domaine: string; articles: ArticleResume[] }
+export interface Section { avant: string; titre: string }
+export interface TexteDetail { id: string; titre: string; domaine: string; articles: ArticleResume[]; sections?: Section[] }
 export interface Voisin { id: string; reference: string }
 export interface ArticleDetail {
   id: string; loi: string; reference: string; domaine: string; texte: string; a_valider: boolean;
@@ -18,8 +19,8 @@ async function lire<T>(url: string): Promise<T> {
 export const listerTextes = () => lire<Liste>("/api/v1/bibliotheque");
 export const lireTexte = (doc: string) => lire<TexteDetail>(`/api/v1/bibliotheque/texte?doc=${encodeURIComponent(doc)}`);
 export const lireArticle = (id: string) => lire<ArticleDetail>(`/api/v1/bibliotheque/article?id=${encodeURIComponent(id)}`);
-export const chercher = (q: string, domaine = "") =>
-  lire<{ resultats: ArticleResume[]; total: number }>(`/api/v1/bibliotheque/recherche?q=${encodeURIComponent(q)}${domaine ? `&domaine=${encodeURIComponent(domaine)}` : ""}`);
+export const chercher = (q: string, domaine = "", doc = "") =>
+  lire<{ resultats: ArticleResume[]; total: number; mots?: string[] }>(`/api/v1/bibliotheque/recherche?q=${encodeURIComponent(q)}${domaine ? `&domaine=${encodeURIComponent(domaine)}` : ""}${doc ? `&doc=${encodeURIComponent(doc)}` : ""}`);
 
 export const lienArticle = (id: string) => `/bibliotheque/article?id=${encodeURIComponent(id)}`;
 export const lienTexte = (id: string) => `/bibliotheque/texte?doc=${encodeURIComponent(id)}`;
