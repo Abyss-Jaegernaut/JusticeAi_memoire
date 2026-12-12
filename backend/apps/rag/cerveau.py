@@ -13,6 +13,11 @@ class CerveauInvalide(Exception):
     pass
 
 
+# Fichiers listes dans le manifeste mais absents de git (trop lourds, regenerables) :
+# leur absence n'est pas une erreur, le moteur retombe sur les mots seuls.
+OPTIONNELS = {'modele.onnx'}
+
+
 def lire_table_pliage(chemin):
     table = {}
     for ligne in chemin.read_text(encoding='utf-8').split('\n'):
@@ -29,6 +34,8 @@ class Cerveau:
         manifest = self._json('manifest.json')
         if verifier:
             for nom, empreinte in manifest['fichiers'].items():
+                if nom in OPTIONNELS and not (self.dossier / nom).exists():
+                    continue
                 if hashlib.sha256((self.dossier / nom).read_bytes()).hexdigest() != empreinte:
                     raise CerveauInvalide('empreinte différente : %s' % nom)
         self.version = manifest['cerveau_version']
