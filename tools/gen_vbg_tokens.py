@@ -1,7 +1,7 @@
 """Genere frontend/design/vbg-tokens.css a partir du design system Flutter de Mon juriste (VBG).
 
 Source de verite : le code Dart (pas DESIGN.md, qui est en retard sur le code, ex. ivoryText sombre F4F3EC).
-Usage : python scripts/design/gen_vbg_tokens.py <dossier_VBG> <fichier_sortie.css>
+Usage : python tools/gen_vbg_tokens.py <dossier_VBG> <fichier_sortie.css>
 """
 import re
 import sys
@@ -33,7 +33,7 @@ notes = re.search(r'decoyNoteColors = <Color>\[(.*?)\];', colors, re.S).group(1)
 notes = re.findall(r'Color\((0x[0-9A-Fa-f]{8})\)', notes)
 
 L = []
-L.append('/* Genere par scripts/design/gen_vbg_tokens.py depuis lib/design_system/tokens (Flutter, Mon juriste). Ne pas editer a la main. */')
+L.append('/* Genere par tools/gen_vbg_tokens.py depuis lib/design_system/tokens (Flutter, Mon juriste). Ne pas editer a la main. */')
 L.append('')
 for pol in ('NotoSans:Regular:400', 'NotoSans:Medium:500', 'NotoSans:SemiBold:600', 'NotoSans:Bold:700',
             'NotoSerif:Regular:400', 'NotoSerif:SemiBold:600', 'NotoSerif:Bold:700'):
