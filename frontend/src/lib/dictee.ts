@@ -25,6 +25,7 @@ export function useDictee(onTexte: (texte: string) => void) {
   const [ecoute, setEcoute] = useState(false);
   const [erreur, setErreur] = useState("");
   const rec = useRef<Reconnaissance | null>(null);
+  const base = useRef("");
   const rappel = useRef(onTexte);
   rappel.current = onTexte;
 
@@ -35,17 +36,20 @@ export function useDictee(onTexte: (texte: string) => void) {
   }, []);
 
   const arreter = useCallback(() => { rec.current?.stop(); }, []);
+  // Annuler : on abandonne ce qui a ete dicte et on rend le texte d'avant.
+  const annuler = useCallback(() => { rec.current?.abort(); rappel.current(base.current); setEcoute(false); }, []);
 
-  const demarrer = useCallback((base: string) => {
+  const demarrer = useCallback((base_: string) => {
     const w = window as unknown as { SpeechRecognition?: Constructeur; webkitSpeechRecognition?: Constructeur };
     const C = w.SpeechRecognition || w.webkitSpeechRecognition;
     if (!C) return;
     setErreur("");
+    base.current = base_;
     const r = new C();
     r.lang = "fr-FR";
     r.continuous = true;
     r.interimResults = true;
-    let figé = base.trim();
+    let figé = base_.trim();
     r.onresult = (e) => {
       let provisoire = "";
       for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -61,5 +65,5 @@ export function useDictee(onTexte: (texte: string) => void) {
     try { r.start(); setEcoute(true); } catch { setEcoute(false); }
   }, []);
 
-  return { dispo, ecoute, erreur, demarrer, arreter };
+  return { dispo, ecoute, erreur, demarrer, arreter, annuler };
 }

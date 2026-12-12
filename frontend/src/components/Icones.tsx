@@ -27,3 +27,7 @@ export const IcReglages = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="
 export const IcEpingle = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M12 17v5M9 3h6l-1 6 3 3H7l3-3-1-6z" /></Base>;
 
 export const IcMicro = (p: SVGProps<SVGSVGElement>) => <Base {...p}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></Base>;
+
+export const IcCoche = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="m5 12.5 4.5 4.5L19 7.5" /></Base>;
+export const IcFichier = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></Base>;
+export const IcAppareil = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></Base>;

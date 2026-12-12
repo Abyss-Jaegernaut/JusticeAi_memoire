@@ -14,8 +14,8 @@ export async function versionCerveau(): Promise<string> {
   return versionCache;
 }
 
-export async function analyser(texte: string, pour: "moi" | "proche", contexte: Contexte): Promise<Reponse> {
-  const corps = { cerveau_version: await versionCerveau(), texte, pour, contexte };
+export async function analyser(texte: string, pour: "moi" | "proche", contexte: Contexte, document = ""): Promise<Reponse> {
+  const corps = { cerveau_version: await versionCerveau(), texte, pour, contexte, ...(document ? { document } : {}) };
   const r = await fetch("/api/v1/analyser", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -46,4 +46,36 @@ export async function liveDisponible(): Promise<boolean> {
   } catch {
     return false;
   }
+}
+// Document ou photo joint a la question : le serveur en lit le texte (OCR local) et ne garde rien.
+export interface DocumentLu { texte: string; pages: number; confiance: number | null; ocr: boolean; tronque: boolean }
+
+// Reduit une photo de telephone avant l'envoi : plus rapide et assez nette pour la lecture.
+async function reduire(f: File): Promise<File> {
+  if (!f.type.startsWith("image/") || f.type === "image/gif") return f;
+  try {
+    const bmp = await createImageBitmap(f);
+    const k = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext("2d")?.drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise<Blob | null>((ok) => c.toBlob(ok, "image/jpeg", 0.9));
+    return blob ? new File([blob], f.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : f;
+  } catch { return f; }
+}
+
+export async function lireDocument(fichier: File): Promise<DocumentLu> {
+  const f = await reduire(fichier);
+  if (f.size > 8 * 1024 * 1024) throw new ErreurApi(413, "Fichier trop lourd (8 Mo au maximum).");
+  const forme = new FormData();
+  forme.append("fichier", f, f.name);
+  let r: Response;
+  try { r = await fetch("/api/v1/document", { method: "POST", body: forme }); }
+  catch { throw new ErreurApi(0, "Impossible de joindre le serveur."); }
+  if (!r.ok) {
+    let message = "Ce document n'a pas pu être lu.";
+    try { message = ((await r.json()) as { erreur?: string }).erreur ?? message; } catch { /* corps vide */ }
+    throw new ErreurApi(r.status, message);
+  }
+  return (await r.json()) as DocumentLu;
 }

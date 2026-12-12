@@ -14,6 +14,8 @@ export interface Echange {
   reponses: Record<string, string>;
   occupe: boolean;
   erreur: string;
+  document?: string; // texte lu dans le document joint, jamais garde dans l'historique
+  fichier?: string;
 }
 
 export interface Discussion { id: number; titre: string; fil: Echange[]; epingle?: boolean }
@@ -29,7 +31,7 @@ interface Session {
   supprimer: (id: number) => void;
   epingler: (id: number) => void;
   effacerTout: () => void;
-  ajouter: (texte: string, pour: Pour) => { discussionId: number; echange: Echange };
+  ajouter: (texte: string, pour: Pour, joint?: { document: string; fichier: string }) => { discussionId: number; echange: Echange };
   maj: (discussionId: number, echangeId: number, modif: Partial<Echange>) => void;
 }
 
@@ -68,7 +70,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     try {
       if (!prefs().historique) { localStorage.removeItem(CLE); return; }
       if (discussions.some((d) => d.fil.some((e) => e.occupe))) return;
-      localStorage.setItem(CLE, JSON.stringify(discussions.slice(0, MAX_DISCUSSIONS)));
+      localStorage.setItem(CLE, JSON.stringify(discussions.slice(0, MAX_DISCUSSIONS).map((d) => ({ ...d, fil: d.fil.map((e) => ({ ...e, document: undefined })) }))));
     } catch { /* quota atteint ou stockage indisponible */ }
   }, [discussions, charge]);
 
@@ -86,8 +88,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     try { localStorage.removeItem(CLE); } catch { /* stockage indisponible */ }
   }, []);
 
-  const ajouter = useCallback((texte: string, pour: Pour) => {
-    const echange: Echange = { id: ++compteur.current, texte, pour, reponse: null, reponses: {}, occupe: true, erreur: "" };
+  const ajouter = useCallback((texte: string, pour: Pour, joint?: { document: string; fichier: string }) => {
+    const echange: Echange = { id: ++compteur.current, texte, pour, reponse: null, reponses: {}, occupe: true, erreur: "", ...(joint ?? {}) };
     let cible = actifId;
     if (cible === null) {
       cible = ++compteur.current;
