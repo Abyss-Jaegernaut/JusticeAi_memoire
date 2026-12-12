@@ -1,7 +1,39 @@
 # Corpus
 
-Registre des textes de loi collectés. Un texte n'entre dans le corpus que s'il figure dans `sources.csv`.
+Registre des textes de loi collectes. Un texte n'entre dans le corpus que s'il figure dans `sources.csv`.
 
-Colonnes : identifiant, titre, domaine (travail, foncier, affaires), URL de la source officielle, date de collecte, version du texte, conditions de réutilisation, empreinte SHA-256 du fichier, statut (à collecter, collecté, indexé, abrogé).
+## Organisation
 
-Domaines prévus en version 1 : droit du travail, droit foncier, droit des affaires (Actes uniformes OHADA).
+| Chemin | Contenu | Dans git |
+|---|---|---|
+| `sources.csv` | Registre : un texte par ligne | oui |
+| `brut/` | Fichiers d'origine (PDF, pages web enregistrees), classes par dossier | non (138 Mo, droits a verifier) |
+| `texte/` | Texte extrait des PDF, article par article | a decider selon les droits de reutilisation |
+
+Le registre est produit par `python tools/enregistrer_corpus.py`. Chaque fichier de `brut/` doit etre decrit dans `tools/corpus_textes.py` : le script refuse un fichier inconnu.
+
+## Colonnes de `sources.csv`
+
+| Colonne | Sens |
+|---|---|
+| `id` | Identifiant stable (`ci-` Cote d'Ivoire, `int-` international, `pvd-` page « Pour vos droits », `tiers-` organisation tierce) |
+| `titre` | Titre, repris du nom du fichier ; rien n'est invente |
+| `domaine` | travail, civil, famille, penal, procedure penale, procedure civile, numerique, education, vbg, international... |
+| `fiabilite` | `officiel` (texte de loi), `officiel non normatif` (plan, guide), `compilation`, `non officiel (vulgarisation)`, `organisation tierce` |
+| `origine` | D'ou vient le fichier |
+| `url_source` | Source officielle d'origine ; vide tant qu'elle n'est pas retrouvee |
+| `date_collecte`, `version` | Date de reception, version du texte (« a preciser » si inconnue) |
+| `conditions_de_reutilisation` | « Non verifiee » tant que personne n'a confirme les droits |
+| `sha256` | Empreinte du fichier |
+| `statut` | `collecte`, `a collecter`, puis `indexe` ou `abroge` |
+| `fichier_local`, `remarques` | Chemin sous `corpus/brut/` ; points a verifier |
+
+## Regles
+
+1. Seuls les textes `officiel` alimentent le moteur de recherche. Les pages de vulgarisation, les compilations et les documents de tiers aident a retrouver le texte officiel, ils ne sont jamais cites comme source juridique.
+2. Quand deux fichiers existent pour un meme texte, on indique celui a privilegier dans `remarques`.
+3. Un texte telecharge est enregistre avec son URL officielle avant d'etre utilise.
+
+## Etat de depart
+
+48 fichiers recus de la juriste de l'equipe (Mon juriste, violences basees sur le genre), 7 textes connus comme manquants. Le perimetre de JusticeAi est plus large : droit du travail, foncier et affaires (Actes uniformes OHADA) restent a collecter.
