@@ -74,5 +74,21 @@ class NettoyageTests(unittest.TestCase):
         self.assertFalse(ex.BRUIT.match('Le travailleur a droit a 12 jours.'))
 
 
+class LectureOcrTests(unittest.TestCase):
+    def test_pages_separees_par_saut_de_page(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / 'x.txt'
+            f.write_text('Article 1\nUn.\fArticle 2\nDeux.', encoding='utf-8', newline='\n')
+            pages = ex.lire_ocr(f)
+        self.assertEqual(pages, [['Article 1', 'Un.'], ['Article 2', 'Deux.']])
+
+    def test_texte_ocr_decoupe_en_articles_avec_leur_page(self):
+        pages = [['Article 1', 'Le preneur paie.'], ['Article 2', 'Le bail est ecrit.']]
+        pages_lues, lignes_propres = ex.lignes_propres(pages)
+        a = ex.decouper(lignes_propres)
+        self.assertEqual(refs(a), ['1', '2'])
+        self.assertEqual([x['page'] for x in a], [1, 2])
+
 if __name__ == '__main__':
     unittest.main()
