@@ -21,6 +21,7 @@ from pypdf import PdfReader
 
 RACINE = Path(__file__).resolve().parent.parent
 SORTIE = RACINE / 'corpus' / 'texte'
+OCR = RACINE / 'corpus' / 'ocr'
 DOMAINES_DEFAUT = ['travail', 'foncier', 'affaires', 'protection sociale']
 EXCLUS = ('non officiel',)
 MAX_CARACTERES = 6000
@@ -39,13 +40,21 @@ def numero(brut):
     return tuple(int(x) for x in brut.split('.'))
 
 
-def lignes_propres(pdf):
+def pages_pdf(pdf):
     pages = []
     for page in PdfReader(str(pdf)).pages:
         try:
             pages.append((page.extract_text() or '').replace('\u00ad', '').replace('\u2010', '-').replace('\u2011', '-').splitlines())
         except Exception:  # page illisible : on continue
             pages.append([])
+    return pages
+
+
+def lire_ocr(chemin):
+    return [p.splitlines() for p in chemin.read_text(encoding='utf-8').split('\f')]
+
+
+def lignes_propres(pages):
     compte = collections.Counter(l.strip() for p in pages for l in set(p) if 3 < len(l.strip()) < 90)
     seuil = max(4, len(pages) * 0.3)
     repetees = {l for l, n in compte.items() if n >= seuil}
@@ -101,7 +110,8 @@ def traiter(ligne, domaines_ok):
     if pdf.suffix.lower() != '.pdf' or not pdf.exists():
         return dict(base, pages=0, articles=0, premier='', dernier='', suspects=0, verdict='fichier absent ou non PDF')
     try:
-        pages, lignes = lignes_propres(pdf)
+        ocr = OCR / (ligne['id'] + '.txt')
+        pages, lignes = lignes_propres(lire_ocr(ocr) if ocr.exists() else pages_pdf(pdf))
     except Exception as e:
         return dict(base, pages=0, articles=0, premier='', dernier='', suspects=0, verdict='erreur : %s' % type(e).__name__)
     if pages and len(lignes) < pages * 3:
@@ -118,9 +128,9 @@ def traiter(ligne, domaines_ok):
             f.write(json.dumps({
                 'id': '%s#%s%s' % (ligne['id'], 'b%d-' % a['bloc'] if a['bloc'] else '', ref.lower().replace(' ', '-')), 'bloc': a['bloc'], 'texte_id': ligne['id'],
                 'loi': ligne['titre'], 'reference': ref, 'texte': texte[:MAX_CARACTERES], 'page': a['page'],
-                'domaine': ligne['domaine'], 'fiabilite': ligne['fiabilite'], 'tronque': long,
+                'domaine': ligne['domaine'], 'fiabilite': ligne['fiabilite'], 'tronque': long, 'ocr': (OCR / (ligne['id'] + '.txt')).exists(),
                 'vide': len(texte) < 15}, ensure_ascii=False) + '\n')
-    verdict = 'ok' if len(articles) >= 3 else ('aucun article detecte' if not articles else 'peu d articles')
+    verdict = ('ok (OCR)' if (OCR / (ligne['id'] + '.txt')).exists() else 'ok') if len(articles) >= 3 else ('aucun article detecte' if not articles else 'peu d articles')
     refs = ['.'.join(map(str, a['n'])) for a in articles]
     return dict(base, pages=pages, articles=len(articles), premier=refs[0] if refs else '',
                 dernier=refs[-1] if refs else '', suspects=suspects, verdict=verdict)
