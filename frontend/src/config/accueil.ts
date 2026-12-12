@@ -1,14 +1,12 @@
-// Puces de l'accueil : des exemples de questions, un par domaine du droit couvert.
-// Cliquer sur une puce remplit la zone de saisie avec la phrase, que la personne peut modifier.
-export interface Puce { libelle: string; phrase: string; domaine: "travail" | "foncier" | "affaires" | "famille" | "vbg" }
+// Cartes de l'accueil : un exemple de question par domaine du droit couvert.
+// Cliquer sur une carte remplit la zone de saisie avec la phrase, que la personne peut modifier avant d'envoyer.
+export interface Carte { titre: string; detail: string; phrase: string }
 
-export const PUCES: Puce[] = [
-  { libelle: "Licenciement", phrase: "Mon employeur m'a licencié sans préavis ni motif.", domaine: "travail" },
-  { libelle: "Salaire impayé", phrase: "Mon employeur ne me paie pas mon salaire depuis deux mois.", domaine: "travail" },
-  { libelle: "Litige de terrain", phrase: "Quelqu'un a vendu mon terrain sans mon accord.", domaine: "foncier" },
-  { libelle: "Certificat foncier", phrase: "Comment obtenir un certificat foncier pour mon terrain au village ?", domaine: "foncier" },
-  { libelle: "Créer une société", phrase: "Je veux créer une société, quelles sont les règles ?", domaine: "affaires" },
-  { libelle: "Dettes d'une entreprise", phrase: "Notre entreprise a des dettes, que prévoit la loi ?", domaine: "affaires" },
-  { libelle: "Pension non payée", phrase: "Le père de mes enfants ne verse pas la pension.", domaine: "famille" },
-  { libelle: "Violences", phrase: "Mon conjoint me frappe.", domaine: "vbg" },
+export const CARTES: Carte[] = [
+  { titre: "Travail et CNPS", detail: "Licenciement, salaire, congés, stage, déclaration à la CNPS.", phrase: "Mon employeur m'a licencié sans préavis ni motif, quels sont mes droits ?" },
+  { titre: "Terrain et foncier", detail: "Certificat foncier, titre foncier, litige de terrain, achat au village.", phrase: "Comment obtenir un titre foncier pour mon terrain ?" },
+  { titre: "Affaires et OHADA", detail: "Créer une société, dettes, recouvrement, commerce.", phrase: "Je veux créer une SARL, quelles sont les règles à respecter ?" },
+  { titre: "Famille", detail: "Pension alimentaire, divorce, mariage, enfants.", phrase: "Le père de mes enfants ne verse pas la pension alimentaire, que faire ?" },
+  { titre: "Violences", detail: "Coups, menaces, harcèlement, mariage forcé.", phrase: "Mon conjoint me frappe et me menace." },
+  { titre: "Un contrat ou un document", detail: "Collez les clauses : je vous montre ce que la loi en dit.", phrase: "Dans mon contrat de stage il est écrit : le stagiaire ne perçoit aucune rémunération et travaille 50 heures par semaine. Est-ce permis ?" },
 ];

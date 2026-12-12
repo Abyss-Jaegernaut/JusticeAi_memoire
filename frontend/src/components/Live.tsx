@@ -1,16 +1,16 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { liveDisponible } from "@/lib/api";
-import Coque from "./Coque";
 
 type Etat = "verification" | "indisponible" | "pret";
 
-// Page « Live » : parler à JusticeAi en direct. La conversation vocale passera par une passerelle
-// du serveur ; tant que le serveur ne l'a pas activée (/sante : live), la page le dit clairement.
-export default function Live() {
+// Fenetre « Live » : on l'ouvre depuis la barre de saisie et on la coupe a tout moment (bouton, Echap ou clic a cote).
+// La conversation vocale passera par une passerelle du serveur ; tant qu'elle n'est pas activee (/sante : live),
+// la fenetre le dit clairement et ne simule rien.
+export default function Live({ onCouper }: { onCouper: () => void }) {
   const [etat, setEtat] = useState<Etat>("verification");
+  const bouton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let annule = false;
@@ -18,21 +18,25 @@ export default function Live() {
     return () => { annule = true; };
   }, []);
 
+  useEffect(() => {
+    bouton.current?.focus();
+    const touche = (e: KeyboardEvent) => { if (e.key === "Escape") onCouper(); };
+    window.addEventListener("keydown", touche);
+    return () => window.removeEventListener("keydown", touche);
+  }, [onCouper]);
+
   return (
-    <Coque>
-      <div className="page-centre">
-        <span className="hero-icone" aria-hidden="true">🎙</span>
-        <h1 className="mj-hero-serif">Live</h1>
-        <p className="mj-body-secondary">Parlez à JusticeAi, il répond à voix haute.</p>
-        {etat === "verification" && <p className="mj-body-secondary">Vérification du serveur…</p>}
-        {etat === "indisponible" && (
-          <p className="mj-body-secondary" role="status">
-            Le mode Live n&apos;est pas encore activé sur ce serveur. Vous pouvez poser votre question par écrit.
-          </p>
-        )}
-        {etat === "pret" && <p className="mj-body-secondary" role="status">Le serveur accepte le Live. La conversation vocale arrive.</p>}
-        <Link href="/" className="bouton-lien">Revenir au chat</Link>
+    <div className="live-fenetre" role="dialog" aria-modal="true" aria-labelledby="live-titre" onClick={(e) => { if (e.target === e.currentTarget) onCouper(); }}>
+      <div className="live-carte">
+        <div className={`orbe${etat === "pret" ? "" : " eteint"}`} aria-hidden="true" />
+        <h2 id="live-titre">Live</h2>
+        {etat === "verification" && <p role="status">Vérification du serveur…</p>}
+        {etat === "indisponible" && <p role="status">Le mode Live n&apos;est pas encore activé sur ce serveur. La voix en dioula, baoulé et agni est en préparation. En attendant, écrivez votre question.</p>}
+        {etat === "pret" && <p role="status">Le serveur accepte le Live. La conversation vocale arrive.</p>}
+        <button ref={bouton} type="button" className="live-couper" onClick={onCouper}>
+          {etat === "pret" ? "Couper le Live" : "Fermer"}
+        </button>
       </div>
-    </Coque>
+    </div>
   );
 }
