@@ -1,4 +1,4 @@
-"""Trois routes : état du serveur, analyse et détails (texte des articles et noms des
+"""Routes : état du serveur, analyse, détails (texte des articles et noms des
 services cités dans une réponse). Aucune route pour des documents, des photos, du son
 ou un historique."""
 from django.conf import settings
@@ -7,11 +7,13 @@ from ninja import Router
 
 from apps.llm.analyse import enrichir
 
+from .bibliotheque import router as routes_bibliotheque
 from .protections import appel_autorise, masquage_secours
 from .schemas import DemandeDetails, Requete
 from .services import service
 
 router = Router()
+router.add_router('/bibliotheque', routes_bibliotheque)
 
 
 def erreur(code, message):
