@@ -143,3 +143,10 @@ TEXTES += [
 ]
 _dl = {t[1] for t in TEXTES if t[0].startswith('07_Telecharges')}
 MANQUANTS[:] = [m for m in MANQUANTS if m[0] not in _dl and m[0] not in ('ohada-audcif', 'ohada-autmr')]
+
+# Recouvrement et voies d'execution : version revisee du 17/10/2023, Journal officiel special de l'OHADA.
+TEXTES.append(
+    ('07_Telecharges\\ohada-auprsrve-2023', 'ohada-auprsrve', "Acte uniforme revise portant organisation des procedures simplifiees de recouvrement et des voies d'execution (17/10/2023)", 'affaires', OFFICIEL, '2023',
+     "Journal officiel special de l'OHADA du 15/11/2023 (version qui remplace celle de 1998 pour les procedures engagees apres son entree en vigueur)",
+     'https://www.ohada.com/uploads/actualite/7010/J.O._special_AUVE_15.11.2023.pdf', 'ohada.com (OHADA), telechargement du 12/12/2026', '2026-12-12'))
+MANQUANTS[:] = [m for m in MANQUANTS if m[0] != 'ohada-auprsrve']
