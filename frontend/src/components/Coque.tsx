@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { choisirTheme, useTheme } from "@/lib/theme";
+import { appliquer, prefs } from "@/lib/reglages";
 import { useSession } from "@/lib/session";
 import FondVideo from "./FondVideo";
-import { IcFermer, IcInfo, IcLivre, IcLune, IcMenu, IcNouvelle, IcPanneau, IcSoleil, IcUtilisateur, IcLoupe } from "./Icones";
+import { IcFermer, IcInfo, IcLivre, IcLune, IcMenu, IcNouvelle, IcPanneau, IcSoleil, IcLoupe, IcReglages } from "./Icones";
 
 function Logo({ className = "logo-svg" }: { className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
@@ -36,10 +37,17 @@ export default function Coque({ children }: { children: ReactNode }) {
   const theme = useTheme();
   const chemin = usePathname();
   const routeur = useRouter();
-  const { discussions, actifId, nouvelle, choisir } = useSession();
+  const { discussions, actifId, nouvelle, choisir, supprimer } = useSession();
   const [reduit, setReduit] = useState(false);
   const [ouvert, setOuvert] = useState(false);
   const [recherche, setRecherche] = useState("");
+
+  // Theme automatique : on le reevalue chaque minute (clair le jour, sombre la nuit).
+  useEffect(() => {
+    appliquer(prefs());
+    const t = setInterval(() => { if (prefs().theme === "auto") appliquer(prefs()); }, 60_000);
+    return () => clearInterval(t);
+  }, []);
 
   const visibles = discussions.filter((d) => d.titre.toLowerCase().includes(recherche.trim().toLowerCase()));
   const fermer = () => setOuvert(false);
@@ -81,14 +89,17 @@ export default function Coque({ children }: { children: ReactNode }) {
           <input type="search" value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Rechercher une discussion" aria-label="Rechercher une discussion" />
         </label>
 
-        <nav className="discussions" aria-label="Discussions de cette session">
-          <div className="discussions-titre">Cette session</div>
-          {discussions.length === 0 && <p className="vide-lateral">Vos questions apparaîtront ici. Rien n&apos;est enregistré après la fermeture de la page.</p>}
+        <nav className="discussions" aria-label="Discussions">
+          <div className="discussions-titre">Récentes</div>
+          {discussions.length === 0 && <p className="vide-lateral">Vos discussions apparaîtront ici.</p>}
           {discussions.length > 0 && visibles.length === 0 && <p className="vide-lateral">Aucune discussion trouvée.</p>}
           {visibles.map((d) => (
-            <button key={d.id} type="button" className="discussion" aria-current={chemin === "/" && d.id === actifId ? "true" : undefined} onClick={() => onChoisir(d.id)} title={d.titre}>
-              {d.titre}
-            </button>
+            <div key={d.id} className="discussion-ligne">
+              <button type="button" className="discussion" aria-current={chemin === "/" && d.id === actifId ? "true" : undefined} onClick={() => onChoisir(d.id)} title={d.titre}>
+                {d.titre}
+              </button>
+              <button type="button" className="supprimer-discussion" onClick={() => supprimer(d.id)} aria-label={`Supprimer la discussion ${d.titre}`} title="Supprimer"><IcFermer width={14} height={14} /></button>
+            </div>
           ))}
         </nav>
 
@@ -99,7 +110,9 @@ export default function Coque({ children }: { children: ReactNode }) {
           <button type="button" className="menu-element" onClick={() => choisirTheme(theme === "dark" ? "light" : "dark")} title="Changer de thème">
             {theme === "dark" ? <IcSoleil /> : <IcLune />}<span>{theme === "dark" ? "Thème clair" : "Thème sombre"}</span>
           </button>
-          <div className="visiteur"><span className="avatar-visiteur"><IcUtilisateur width={16} height={16} /></span><span>Visiteur · rien n&apos;est enregistré</span></div>
+          <Link href="/reglages" className="menu-element" aria-current={chemin === "/reglages" ? "page" : undefined} onClick={fermer} title="Réglages">
+            <IcReglages /><span>Réglages</span>
+          </Link>
         </div>
       </aside>
       <div className={`rideau${ouvert ? " visible" : ""}`} onClick={fermer} aria-hidden="true" />

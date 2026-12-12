@@ -21,3 +21,5 @@ export const IcEnvoyer = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M
 export const IcPlus = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M12 5v14M5 12h14" /></Base>;
 export const IcOndes = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" /></Base>;
 export const IcFermer = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M6 6l12 12M18 6 6 18" /></Base>;
+
+export const IcReglages = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></Base>;
