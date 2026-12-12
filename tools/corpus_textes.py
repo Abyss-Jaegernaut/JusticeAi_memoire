@@ -4,6 +4,7 @@ ORIGINE_EQUIPE = "Fourni par Aicha Ouattara (juriste de l'equipe HEXAVENOM), gro
 REUTILISATION = "Non verifiee : texte officiel, reproduction a confirmer aupres du Journal officiel"
 REUTILISATION_TIERS = "Non verifiee : document d'un tiers, ne pas republier sans accord"
 
+REPRODUCTION = 'reproduction (origine a confirmer)'
 OFFICIEL, NON_NORMATIF, COMPILATION, VULGARISATION, TIERS = (
     'officiel', 'officiel non normatif', 'compilation', 'non officiel (vulgarisation)', 'organisation tierce')
 
@@ -97,3 +98,48 @@ MANQUANTS += [
     ('ohada-autmr', 'Acte uniforme relatif aux contrats de transport de marchandises par route', 'affaires', ''),
     ('ohada-aum', 'Acte uniforme relatif a la mediation', 'affaires', ''),
 ]
+# Textes deja presents sur le PC (inventaire_pc.py puis importer_pc.py) : 8e a 10e valeurs ajoutees ici.
+from corpus_textes_pc import ORIGINE_PC, TEXTES_PC  # noqa: E402
+
+TEXTES += [t + ('', ORIGINE_PC, '2026-12-12') for t in TEXTES_PC]
+# Arbitrage et mediation 2017 : trouves sur le PC, plus a collecter.
+MANQUANTS[:] = [m for m in MANQUANTS if m[0] not in ('ohada-aua-2017', 'ohada-aum')]
+
+# Deuxieme vague de telechargements (12/12/2026, apres inventaire du PC).
+TEXTES += [
+    ('07_Telecharges\\ohada-audcg-2010', 'ohada-audcg-2010', 'Acte uniforme portant sur le droit commercial general (15/12/2010)', 'affaires', REPRODUCTION, '2010',
+     'Copie Droit-Afrique hebergee par FAOLEX : comparer avec le JO OHADA n 23 du 15/02/2011',
+     'https://faolex.fao.org/docs/pdf/oha195620.pdf', 'FAOLEX (FAO), copie Droit-Afrique, telechargement du 12/12/2026', '2026-12-12'),
+    ('07_Telecharges\\ohada-aus-suretes', 'ohada-aus-suretes', 'Acte uniforme portant organisation des suretes (15/12/2010)', 'affaires', OFFICIEL, '2010',
+     'Numero du Journal officiel de l\'OHADA n 22 du 15/02/2011 (site ohada.org)',
+     'https://www.ohada.org/wp-content/uploads/2016/05/JO_OHADA_Journal_officiel_n_22.pdf', 'ohada.org (Journal officiel OHADA), telechargement du 12/12/2026', '2026-12-12'),
+    ('07_Telecharges\\ohada-ausc-cooperatives', 'ohada-ausc-cooperatives', 'Acte uniforme relatif au droit des societes cooperatives (15/12/2010)', 'affaires', OFFICIEL, '2010',
+     'Journal officiel de l\'OHADA (copie hebergee par FAOLEX) : verifier le numero du JO',
+     'https://faolex.fao.org/docs/pdf/oha158178f.pdf', 'FAOLEX (FAO), telechargement du 12/12/2026', '2026-12-12'),
+    ('07_Telecharges\\ohada-auppc', 'ohada-auppc', "Acte uniforme portant organisation des procedures collectives d'apurement du passif (revise le 10/09/2015)", 'affaires', REPRODUCTION, '2015',
+     'Copie Droit-Afrique hebergee par le ministere de la Justice des Comores : comparer avec le JO OHADA special du 25/09/2015',
+     'https://justice.gouv.km/wp-content/uploads/2025/03/ohada-acte-uniforme-2015-procedures-collectives.pdf', 'Ministere de la Justice des Comores (copie Droit-Afrique), telechargement du 12/12/2026', '2026-12-12'),
+]
+_dl = {t[1] for t in TEXTES if t[0].startswith('07_Telecharges')}
+MANQUANTS[:] = [m for m in MANQUANTS if m[0] not in _dl and m[0] not in ('ohada-audcif', 'ohada-autmr')]
+
+# Troisieme vague (12/12/2026) : OHADA comptable et transport, foncier rural.
+TEXTES += [
+    ('07_Telecharges\\ohada-audcif-2017', 'ohada-audcif-2017', "Acte uniforme relatif au droit comptable et a l'information financiere (26/01/2017)", 'affaires', REPRODUCTION, '2017',
+     "Copie hebergee par Natural Justice (38 pages) : verifier la completude (annexe SYSCOHADA) contre le JO OHADA du 15/02/2017",
+     'https://naturaljustice.org/wp-content/uploads/2022/04/Acte-uniforme-relatif-au-droit-comptable-et-a-linformation-financiere.pdf', 'Natural Justice (copie), telechargement du 12/12/2026', '2026-12-12'),
+    ('07_Telecharges\\ohada-autmr-2003', 'ohada-autmr-2003', 'Acte uniforme relatif aux contrats de transport de marchandises par route (22/03/2003)', 'affaires', REPRODUCTION, '2003',
+     'Copie Droit-Afrique hebergee par le SGG du Congo : comparer avec le JO OHADA n 13 du 31/07/2003',
+     'https://www.sgg.cg/txts-droit-reg/OHADA-Acte-Uniforme-2003-Transport.pdf', 'SGG Congo (copie Droit-Afrique), telechargement du 12/12/2026', '2026-12-12'),
+    ('07_Telecharges\\foncier-an-2019-868', 'ci-loi-2019-868-foncier-rural-an', "Loi modificative du domaine foncier rural (2019-868), copie du site de l'Assemblee nationale", 'foncier', OFFICIEL, '2019',
+     'Texte propre (3 pages) a utiliser a la place du scan degrade ci-loi-2019-868-foncier-rural ; meme loi',
+     'https://www.assnat.ci/IMG/pdf/loi_modificative_foncier_rural.pdf', 'assnat.ci (Assemblee nationale), telechargement du 12/12/2026', '2026-12-12'),
+    ('07_Telecharges\\foncier-decret-2019-266', 'ci-decret-2019-266-foncier-coutumier', "Decret n 2019-266 du 27 mars 2019 fixant les modalites d'application au domaine foncier rural coutumier de la loi 98-750", 'foncier', OFFICIEL, '2019',
+     'Extrait du Journal officiel (copie FAOLEX)',
+     'https://faolex.fao.org/docs/pdf/Ivc188537.pdf', 'FAOLEX (FAO), copie du Journal officiel, telechargement du 12/12/2026', '2026-12-12'),
+    ('07_Telecharges\\foncier-decret-99-595', 'ci-decret-99-595-consolidation-concessions', 'Decret n 99-595 du 13 octobre 1999 fixant la procedure de consolidation des droits des concessionnaires provisoires de terres du domaine foncier rural', 'foncier', OFFICIEL, '1999',
+     'Copie FAOLEX',
+     'https://faolex.fao.org/docs/pdf/ivc69131.pdf', 'FAOLEX (FAO), telechargement du 12/12/2026', '2026-12-12'),
+]
+_dl = {t[1] for t in TEXTES if t[0].startswith('07_Telecharges')}
+MANQUANTS[:] = [m for m in MANQUANTS if m[0] not in _dl and m[0] not in ('ohada-audcif', 'ohada-autmr')]
