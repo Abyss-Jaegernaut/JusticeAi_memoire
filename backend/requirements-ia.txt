@@ -1,0 +1,32 @@
+# JusticeAi - dependances de la partie IA (importee d'AOCEDA, versions validees au laboratoire).
+# Installer dans un environnement dedie : pip install -r backend/requirements-ia.txt
+
+# Noyau Django (l'IA s'appuie sur les reglages Django et sur channels pour l'appel Live)
+Django==6.0.6
+djangorestframework==3.17.1
+djangorestframework-simplejwt==5.5.1
+python-decouple==3.8
+requests==2.34.2
+channels==4.3.2
+daphne==4.2.3
+
+# Assistant IA : cerveau, ecoute, voix
+google-genai==2.25.0        # Gemini Live (appel vocal en direct)
+starlette==1.7.0            # WebSocket de l'appel Live
+faster-whisper==1.2.1       # transcription Whisper sur le serveur
+ctranslate2==4.8.2
+av==18.1.0
+tokenizers==0.23.2
+huggingface_hub==1.33.0
+onnxruntime==1.30.0         # ecoute dioula / baoule (Omnilingual, Apache 2.0)
+sherpa-onnx==2.0.1          # ecoute wolof (Whisper small wolof ONNX)
+edge-tts==7.3.1             # voix Microsoft
+kokoro-onnx==0.6.1          # voix de secours
+numpy==2.5.3
+soundfile==0.14.0
+py3langid==0.4.0            # detection de la langue
+
+# Tests
+pytest==9.1.1
+pytest-django==4.14.0
+uvicorn==0.54.0

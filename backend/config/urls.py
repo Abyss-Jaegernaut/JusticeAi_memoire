@@ -1,0 +1,13 @@
+from django.conf import settings
+from django.urls import path
+
+from ninja import NinjaAPI
+
+from api.routes import router
+
+# La documentation interactive n'est ouverte qu'en développement.
+api = NinjaAPI(title='Mon juriste', version='1', docs_url='/docs' if settings.DEBUG else None,
+               openapi_url='/openapi.json' if settings.DEBUG else None)
+api.add_router('', router)
+
+urlpatterns = [path('api/v1/', api.urls)]

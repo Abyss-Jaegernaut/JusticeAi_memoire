@@ -48,3 +48,11 @@ corpus/brut/
 # Sorties de mesure volumineuses
 evaluation/**/resultats/
 evaluation/**/*.log
+
+# Backend et cerveau
+.venv-backend/
+backend/**/*.wav
+backend/donnees_ia/
+backend/**/cache/
+backend/**/journaux/
+cerveau/build/modele.onnx

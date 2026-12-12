@@ -1,0 +1,8 @@
+django>=5.1,<5.3
+django-ninja>=1.4,<2
+python-dotenv>=1.0
+numpy>=1.26
+# Modèle de sens (même famille de version que l'application, voir le plan 5.4).
+onnxruntime>=1.23
+# Serveur de production.
+gunicorn>=23
