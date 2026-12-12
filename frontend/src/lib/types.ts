@@ -20,6 +20,7 @@ export interface Reponse {
   a_verifier: string[];
   a_valider?: boolean;
   danger_possible?: boolean;
+  domaine?: string;
   source: "hors_ligne" | "en_ligne";
   ia_utilisee: boolean;
   cerveau_version: string;

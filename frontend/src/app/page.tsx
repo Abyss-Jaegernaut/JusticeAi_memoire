@@ -1,5 +1,5 @@
-import Accueil from "@/components/Accueil";
+import Chat from "@/components/Chat";
 
 export default function Page() {
-  return <Accueil />;
+  return <Chat />;
 }

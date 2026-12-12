@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import BandeauUrgences from "./BandeauUrgences";
+import { DOMAINES } from "@/config/domaines";
 import { NUMERO_ECOUTE_VBG } from "@/config/vbg";
 import { lireDetails } from "@/lib/api";
 import type { Details, Reponse } from "@/lib/types";
@@ -13,7 +14,6 @@ interface Props {
   onConfirmer: (situationId: string) => void;
   onRefuser: () => void;
   onRepondre: (questionId: string, choix: string) => void;
-  onRecommencer: () => void;
 }
 
 function Liste({ titre, elements }: { titre: string; elements: string[] }) {
@@ -26,12 +26,13 @@ function Liste({ titre, elements }: { titre: string; elements: string[] }) {
   );
 }
 
-export default function Resultat({ reponse: r, reponses, occupe, onConfirmer, onRefuser, onRepondre, onRecommencer }: Props) {
+// Une reponse de JusticeAi dans le fil : situation proposee, explication, questions, textes de loi, demarches.
+export default function Resultat({ reponse: r, reponses, occupe, onConfirmer, onRefuser, onRepondre }: Props) {
   const [details, setDetails] = useState<Details | null>(null);
-  const idsArticles = r.confirmee ? r.articles.map((a) => a.id) : [];
-  const cle = `${idsArticles.join(",")}|${r.confirmee ? r.services.join(",") : ""}`;
+  const aLire = r.confirmee ? r.articles.map((a) => a.id) : r.a_verifier;
+  const cle = `${aLire.join(",")}|${r.confirmee ? r.services.join(",") : ""}`;
 
-  // Va chercher le texte des articles et le nom des services (la réponse ne porte que des identifiants).
+  // Va chercher le texte des articles et le nom des services (la reponse ne porte que des identifiants).
   useEffect(() => {
     if (!cle.replace("|", "")) return;
     const [arts, servs] = cle.split("|");
@@ -42,25 +43,23 @@ export default function Resultat({ reponse: r, reponses, occupe, onConfirmer, on
     return () => { annule = true; };
   }, [cle]);
 
-  const nomsServices = r.services.map((id) => {
-    const s = details?.services.find((x) => x.id === id);
-    return s ? s.nom : id;
-  });
+  const nomsServices = r.services.map((id) => details?.services.find((x) => x.id === id)?.nom ?? id);
   const propose = !r.confirmee && r.situations_proposees.length > 0;
+
   return (
-    <section className="resultat" aria-live="polite" aria-busy={occupe}>
+    <div className="resultat" aria-busy={occupe}>
       {r.danger_possible && (
         <p className="danger" role="alert">
           Si vous ou un proche êtes en danger maintenant, appelez le <a href={`tel:${NUMERO_ECOUTE_VBG}`}>{NUMERO_ECOUTE_VBG}</a> (gratuit) ou la police (110, 111, 170).
         </p>
       )}
-
       {r.danger_possible && <BandeauUrgences />}
 
-      {propose && (
-        <section className="carte">
-          <h2 className="mj-title-medium">{r.statut === "reconnue" ? "Est-ce votre situation ?" : "Laquelle de ces situations ressemble à la vôtre ?"}</h2>
-          <p className="mj-body-secondary">{r.explication}</p>
+      {r.domaine && <p className="etiquette">{DOMAINES[r.domaine] ?? r.domaine}</p>}
+
+      {propose ? (
+        <>
+          <p className="mj-body">{r.statut === "reconnue" ? "Est-ce bien votre situation ?" : "Laquelle de ces situations ressemble à la vôtre ?"}</p>
           <div className="choix">
             {r.situations_proposees.map((s) => (
               <button key={s.id} type="button" className="choix-bouton" disabled={occupe} onClick={() => onConfirmer(s.id)}>
@@ -69,17 +68,12 @@ export default function Resultat({ reponse: r, reponses, occupe, onConfirmer, on
             ))}
             <button type="button" className="choix-bouton secondaire" disabled={occupe} onClick={onRefuser}>Non, autre chose</button>
           </div>
-        </section>
+        </>
+      ) : (
+        r.explication.split("\n\n").map((p, i) => <p key={i} className="mj-body">{p}</p>)
       )}
-
-      {!propose && r.explication && (
-        <section className="carte">
-          <h2 className="mj-title-medium">{r.confirmee ? "Ce que dit la loi" : "Information"}</h2>
-          {r.explication.split("\n\n").map((p, i) => <p key={i} className="mj-body">{p}</p>)}
-          {r.pour_votre_cas && <p className="mj-body-secondary">{r.pour_votre_cas}</p>}
-          {r.a_valider && <p className="badge">Fiche en attente de relecture par un juriste</p>}
-        </section>
-      )}
+      {r.pour_votre_cas && <p className="mj-body-secondary">{r.pour_votre_cas}</p>}
+      {r.a_valider && r.confirmee && <p className="badge">Fiche en attente de relecture par un juriste</p>}
 
       {r.confirmee && r.questions.filter((q) => !(q.id in reponses)).map((q) => (
         <section key={q.id} className="carte">
@@ -92,15 +86,15 @@ export default function Resultat({ reponse: r, reponses, occupe, onConfirmer, on
         </section>
       ))}
 
-      {r.confirmee && r.articles.length > 0 && (
+      {aLire.length > 0 && (
         <section className="carte">
-          <h2 className="mj-section-header">Textes de loi concernés</h2>
+          <h2 className="mj-section-header">{r.confirmee ? "Textes de loi concernés" : "Textes proches, à lire et à faire vérifier"}</h2>
           <ul className="articles">
-            {r.articles.map((a) => {
-              const det = details?.articles.find((x) => x.id === a.id);
-              if (!det) return <li key={a.id} className="mj-body-small">{a.id}</li>;
+            {aLire.map((id) => {
+              const det = details?.articles.find((x) => x.id === id);
+              if (!det) return <li key={id} className="mj-body-small">{id}</li>;
               return (
-                <li key={a.id}>
+                <li key={id}>
                   <details>
                     <summary className="mj-body">{det.reference}, {det.loi}</summary>
                     {det.explication && <p className="mj-body-secondary">{det.explication}</p>}
@@ -117,9 +111,6 @@ export default function Resultat({ reponse: r, reponses, occupe, onConfirmer, on
       {r.confirmee && <Liste titre="Démarches" elements={r.demarches} />}
       {r.confirmee && <Liste titre="Pièces utiles" elements={r.pieces} />}
       {r.confirmee && <Liste titre="Où s'adresser" elements={nomsServices} />}
-      {!r.confirmee && r.a_verifier.length > 0 && <Liste titre="Textes proches, à vérifier" elements={r.a_verifier} />}
-
-      <button type="button" className="recommencer" onClick={onRecommencer}>Poser une autre question</button>
-    </section>
+    </div>
   );
 }
