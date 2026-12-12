@@ -6,9 +6,9 @@ INTRO = {
     'proche': "D'après les faits rapportés pour votre proche :",
 }
 HORS_CHAMP = (
-    "Je n'ai pas trouvé de situation que je reconnais avec assez de certitude. "
-    "Je préfère ne pas conclure. Le 1308 peut vous écouter et vous orienter ; "
-    "pour un enfant, le 116. Un professionnel pourra examiner votre cas.")
+    "Je n'ai pas trouvé de texte assez proche de votre question et je préfère ne pas conclure. "
+    "Un avocat, un juriste ou la maison de justice la plus proche pourra examiner votre cas. "
+    "En cas de violences, le 1308 peut vous écouter ; pour un enfant, le 116.")
 A_VERIFIER = (
     "Je n'ai pas reconnu votre situation avec certitude. Les textes ci-dessous "
     "peuvent s'en rapprocher : ils sont à vérifier avec un professionnel.")
@@ -17,9 +17,9 @@ CONFIRMER = {
     'a_confirmer': "Est-ce l'une de ces situations ?",
 }
 ACCUEIL = (
-    'Bonjour. Racontez-moi ce qui se passe, avec vos mots : pour vous ou pour un proche. '
-    'En cas de danger immédiat, appelez la police ou le 1308.')
-SERVICES_PAR_DEFAUT = ['1308', '116']
+    "Bonjour. Posez votre question avec vos mots : travail, terrain, affaires, famille, violences. "
+    "En cas de danger immédiat, appelez la police ou le 1308.")
+SERVICES_PAR_DEFAUT = []
 
 
 def reponse_vide(cerveau, statut, source='hors_ligne'):
@@ -89,4 +89,19 @@ def composer(cerveau, fiche_id, pour='moi', reponses=None):
     r['services'] = list(fiche['services'])
     r['a_valider'] = fiche['relecture']['statut'] != 'relue'
     r['danger_possible'] = fiche['danger_possible']
+    return r
+
+TEXTES_PROCHES = (
+    "Voici les textes de loi qui se rapprochent le plus de votre question. "
+    "Je ne conclus pas sur votre cas : lisez-les, puis faites-les vérifier par un avocat, "
+    "un juriste ou la maison de justice la plus proche.")
+
+
+def textes_proches(cerveau, domaine, articles):
+    """Question de travail, de foncier ou d'affaires : des textes à lire, sans conclure."""
+    r = reponse_vide(cerveau, 'hors_champ')
+    r['explication'] = TEXTES_PROCHES
+    r['a_verifier'] = list(articles)
+    r['domaine'] = domaine
+    r['a_valider'] = True
     return r

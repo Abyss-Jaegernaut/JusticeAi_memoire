@@ -1,4 +1,6 @@
 """Le chemin complet d'une question : recherche, fiches, décision, réponse."""
+import re
+
 from . import composeur
 from .recherche import chercher_articles
 from .situations import IndexPhrases, decider, noter_fiches
@@ -7,6 +9,12 @@ from .texte import segments
 ARTICLES_A_VERIFIER = 3
 CANDIDATS_ARTICLES = 8
 CANDIDATS_FICHES = 3
+# Domaines hors violences (travail, foncier, affaires) : le texte le plus proche
+# doit ressembler assez à la question, sinon on s'abstient.
+SEUIL_DOMAINE = 0.50
+ARTICLES_DOMAINE = 5
+PROFONDEUR_DOMAINE = 15
+BRUIT_DOMAINE = re.compile(r"c[ôo]te\s+d['’]?\s*ivoire|ivoirien(?:ne)?s?", re.I)
 
 
 class Moteur:
@@ -14,6 +22,9 @@ class Moteur:
         self.cerveau = cerveau
         self.encodeur = encodeur
         self.index_phrases = IndexPhrases(cerveau)
+
+    def _domaine_de(self, indice):
+        return self.cerveau.articles[indice].get('domaine', 'vbg')
 
     def chercher(self, texte):
         """(classement des articles, notes des fiches)."""
@@ -24,7 +35,9 @@ class Moteur:
         if self.encodeur is not None:
             vecteurs = [self.encodeur.vecteur(s) for s in segments(texte)]
         articles = chercher_articles(self.cerveau, texte, None if vecteurs is None else vecteurs[0], self.encodeur)
-        notes = noter_fiches(self.cerveau, self.index_phrases, texte, articles, self.encodeur, vecteurs)
+        # Les fiches ne se jugent que sur les articles des violences.
+        articles_vbg = [x for x in articles if self._domaine_de(x[1]) == 'vbg']
+        notes = noter_fiches(self.cerveau, self.index_phrases, texte, articles_vbg, self.encodeur, vecteurs)
         return articles, notes
 
     def candidats(self, texte):
@@ -33,12 +46,33 @@ class Moteur:
         return ([self.cerveau.articles[i]['id'] for _, i in articles[:CANDIDATS_ARTICLES]],
                 [i for _, i, _ in notes[:CANDIDATS_FICHES]])
 
+    def domaine(self, texte, articles):
+        """(domaine, [identifiants]) si des textes de travail, de foncier ou
+        d'affaires ressemblent assez à la question, sinon None."""
+        if self.encodeur is None:
+            return None
+        propre = BRUIT_DOMAINE.sub(' ', texte)
+        similarites = self.encodeur.similarites_articles(self.encodeur.vecteur(propre))
+        proches = [(similarites[i], i) for _, i in articles[:PROFONDEUR_DOMAINE] if self._domaine_de(i) != 'vbg']
+        if not proches or max(s for s, _ in proches) < SEUIL_DOMAINE:
+            return None
+        decompte = {}
+        for _, i in proches[:ARTICLES_DOMAINE]:
+            decompte[self._domaine_de(i)] = decompte.get(self._domaine_de(i), 0) + 1
+        choisi = max(decompte, key=lambda d: (decompte[d], -[self._domaine_de(i) for _, i in proches].index(d)))
+        ids = [self.cerveau.articles[i]['id'] for _, i in proches if self._domaine_de(i) == choisi][:ARTICLES_DOMAINE]
+        return choisi, ids
+
     def sans_fiche(self, texte):
         """La personne a répondu « Non, autre chose » : des textes à vérifier,
         sans conclure."""
         articles, _ = self.chercher(texte)
+        autre = self.domaine(texte, articles)
+        if autre:
+            return composeur.textes_proches(self.cerveau, *autre)
+        vbg = [i for _, i in articles if self._domaine_de(i) == 'vbg']
         return composeur.hors_champ(
-            self.cerveau, [self.cerveau.articles[i]['id'] for _, i in articles[:ARTICLES_A_VERIFIER]])
+            self.cerveau, [self.cerveau.articles[i]['id'] for i in vbg[:ARTICLES_A_VERIFIER]])
 
     def analyser(self, texte, pour='moi', situation_id=None, reponses=None, refus=False):
         """Situation déjà confirmée : réponse complète. Sinon : proposition,
@@ -52,6 +86,10 @@ class Moteur:
         articles, notes = self.chercher(texte)
         statut, ids, proche = decider(notes, self.encodeur is not None)
         if statut == 'hors_champ':
-            a_verifier = [self.cerveau.articles[i]['id'] for _, i in articles[:ARTICLES_A_VERIFIER]] if proche else []
+            autre = self.domaine(texte, articles)
+            if autre:
+                return composeur.textes_proches(self.cerveau, *autre)
+            vbg = [i for _, i in articles if self._domaine_de(i) == 'vbg']
+            a_verifier = [self.cerveau.articles[i]['id'] for i in vbg[:ARTICLES_A_VERIFIER]] if proche else []
             return composeur.hors_champ(self.cerveau, a_verifier)
         return composeur.proposer(self.cerveau, statut, ids)
