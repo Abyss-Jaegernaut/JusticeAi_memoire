@@ -42,10 +42,13 @@ def main():
             non_decrits.append(relatif)
             continue
         utilises.add(trouve[1])
-        _, ident, titre, domaine, fiabilite, version, remarques = trouve
+        ident, titre, domaine, fiabilite, version, remarques = trouve[1:7]
+        url = trouve[7] if len(trouve) > 7 else ''
+        origine = trouve[8] if len(trouve) > 8 else ORIGINE_EQUIPE
+        date = trouve[9] if len(trouve) > 9 else '2026-11-29'
         reutilisation = REUTILISATION if fiabilite in (OFFICIEL, NON_NORMATIF) else REUTILISATION_TIERS
-        lignes.append({'id': ident, 'titre': titre, 'domaine': domaine, 'fiabilite': fiabilite, 'origine': ORIGINE_EQUIPE,
-                       'url_source': '', 'date_collecte': '2026-11-29', 'version': version,
+        lignes.append({'id': ident, 'titre': titre, 'domaine': domaine, 'fiabilite': fiabilite, 'origine': origine,
+                       'url_source': url, 'date_collecte': date, 'version': version,
                        'conditions_de_reutilisation': reutilisation, 'sha256': empreinte(chemin), 'statut': 'collecte',
                        'fichier_local': 'corpus/brut/' + relatif.replace('\\', '/'), 'remarques': remarques})
     if non_decrits:

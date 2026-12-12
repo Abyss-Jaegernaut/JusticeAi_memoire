@@ -71,3 +71,29 @@ MANQUANTS = [
     ('ci-loi-81-588-avocats', "Loi n 81-588 (profession d'avocat)", 'justice', ''),
     ('ci-loi-2018-863', 'Loi n 2018-863', 'a preciser', 'Objet a verifier'),
 ]
+
+# Textes telecharges (url, origine, date) : 8e, 9e et 10e valeurs.
+TEXTES += [
+    ('07_Telecharges\\foncier-98-750', 'ci-loi-98-750-foncier-rural', 'Loi n 98-750 du 23 decembre 1998 relative au domaine foncier rural', 'foncier', OFFICIEL, '1998 (version d\'origine)',
+     'Relais du texte officiel (6 pages) : verifier la completude et le nombre d\'articles contre le Journal officiel ; modifiee en 2004, 2013 et 2019',
+     'https://www.ecoi.net/en/file/local/1060700/1504_1217417002_loi-n-98-750-du-23-decembre-1998-relative-au-domaine-foncier-rural.pdf', 'ecoi.net (relais), telechargement du 12/12/2026', '2026-12-12'),
+    ('07_Telecharges\\foncier-2019-868', 'ci-loi-2019-868-foncier-rural', 'Loi n 2019-868 du 14 octobre 2019 modifiant la loi n 98-750 relative au domaine foncier rural', 'foncier', OFFICIEL, '2019',
+     'Scan du Journal officiel avec reconnaissance de texte degradee (4 pages) : le texte extrait contient des erreurs, a relire contre le PDF avant indexation',
+     'https://faolex.fao.org/docs/pdf/ivc195709.pdf', 'FAOLEX (FAO), copie du Journal officiel ivoirien, telechargement du 12/12/2026', '2026-12-12'),
+    ('07_Telecharges\\ohada-auscgie-2014', 'ohada-auscgie-2014', "Acte uniforme revise relatif au droit des societes commerciales et du groupement d'interet economique (adopte le 30/01/2014 a Ouagadougou)", 'affaires', OFFICIEL, '2014',
+     "Copie du texte publie sur ohada.com via FAOLEX (209 pages) : comparer avec le Journal officiel de l'OHADA",
+     'https://faolex.fao.org/docs/pdf/oha195728.pdf', 'FAOLEX (FAO), copie de ohada.com, telechargement du 12/12/2026', '2026-12-12'),
+]
+MANQUANTS += [
+    ('ci-loi-2004-412-foncier-rural', 'Loi n 2004-412 du 14 aout 2004 (modifie la loi 98-750)', 'foncier', 'Citee comme modificative par un decret du Journal officiel ; texte a trouver'),
+    ('ci-loi-2013-655-foncier-rural', 'Loi n 2013-655 du 13 septembre 2013 (modifie la loi 98-750)', 'foncier', 'Idem'),
+    ('ohada-audcg-2010', 'Acte uniforme revise portant sur le droit commercial general (15/12/2010)', 'affaires', "Publie au JO OHADA n 23 du 15/02/2011 ; WIPO Lex renvoie une page HTML a la place du PDF, autre source a chercher"),
+    ('ohada-aus-suretes', 'Acte uniforme portant organisation des suretes', 'affaires', ''),
+    ('ohada-auprsrve', 'Acte uniforme portant organisation des procedures simplifiees de recouvrement et des voies d\'execution (10/04/1998)', 'affaires', ''),
+    ('ohada-auppc', 'Acte uniforme portant organisation des procedures collectives d\'apurement du passif', 'affaires', ''),
+    ('ohada-aua-2017', 'Acte uniforme relatif au droit de l\'arbitrage (23/11/2017)', 'affaires', ''),
+    ('ohada-audcif', 'Acte uniforme relatif au droit comptable et a l\'information financiere (26/01/2017)', 'affaires', ''),
+    ('ohada-ausc-cooperatives', 'Acte uniforme relatif au droit des societes cooperatives (15/12/2010)', 'affaires', ''),
+    ('ohada-autmr', 'Acte uniforme relatif aux contrats de transport de marchandises par route', 'affaires', ''),
+    ('ohada-aum', 'Acte uniforme relatif a la mediation', 'affaires', ''),
+]
