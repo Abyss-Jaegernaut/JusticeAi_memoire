@@ -1,27 +1,35 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { analyser, ErreurApi } from "@/lib/api";
+import { analyser, ErreurApi, lireDocument } from "@/lib/api";
+import { useDictee } from "@/lib/dictee";
 import { useSession, type Echange, type Pour } from "@/lib/session";
 import { CARTES } from "@/config/accueil";
-import { useDictee } from "@/lib/dictee";
 import { noterUsage } from "@/lib/reglages";
 import { Logo } from "./Coque";
-import { IcEnvoyer, IcMicro, IcOndes, IcPlus } from "./Icones";
+import { IcAppareil, IcCoche, IcEnvoyer, IcFermer, IcFichier, IcMicro, IcOndes, IcPlus } from "./Icones";
 import Live from "./Live";
 import Resultat from "./Resultat";
 
 const HAUTEUR_MAX = 176;
 
-// Chat JusticeAi : une zone de messages, une barre de saisie en verre, un bouton Live qui ouvre une fenetre.
+interface Piece { nom: string; etat: "lecture" | "ok" | "erreur"; texte: string; message: string }
+
+// Chat Justice AI : la saisie se resume a « + », le texte, le micro et un bouton qui est Live quand on n'a rien ecrit, Envoyer sinon.
 export default function Chat() {
   const { actif, actifId, brouillon, setBrouillon, ajouter, maj } = useSession();
   const pour: Pour = "moi"; // la question est toujours posée pour soi : les conseils sont les mêmes
   const [live, setLive] = useState(false);
+  const [menuPlus, setMenuPlus] = useState(false);
+  const [piece, setPiece] = useState<Piece | null>(null);
+  const [salut, setSalut] = useState("Bonjour");
   const champ = useRef<HTMLTextAreaElement>(null);
   const zone = useRef<HTMLDivElement>(null);
+  const plus = useRef<HTMLDivElement>(null);
+  const fichierRef = useRef<HTMLInputElement>(null);
+  const photoRef = useRef<HTMLInputElement>(null);
   const fil = actif?.fil ?? [];
-  const [salut, setSalut] = useState("Bonjour");
+  const vide = fil.length === 0;
   const dictee = useDictee((t) => { setBrouillon(t); requestAnimationFrame(() => { if (champ.current) ajuster(champ.current); }); });
 
   // Salutation selon l'heure de l'appareil.
@@ -33,11 +41,21 @@ export default function Chat() {
     requestAnimationFrame(() => zone.current?.scrollTo({ top: zone.current.scrollHeight, behavior: calme ? "auto" : "smooth" }));
   }, [fil.length, fil[fil.length - 1]?.reponse, actifId]);
 
+  // Le menu « + » se ferme au clic ailleurs et avec Echap.
+  useEffect(() => {
+    if (!menuPlus) return;
+    const hors = (e: MouseEvent) => { if (plus.current && !plus.current.contains(e.target as Node)) setMenuPlus(false); };
+    const touche = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuPlus(false); };
+    document.addEventListener("mousedown", hors);
+    document.addEventListener("keydown", touche);
+    return () => { document.removeEventListener("mousedown", hors); document.removeEventListener("keydown", touche); };
+  }, [menuPlus]);
+
   async function interroger(discussionId: number, e: Echange, situationId: string | null, reponses: Record<string, string>, refus = false) {
     maj(discussionId, e.id, { occupe: true, erreur: "" });
     try {
       const debut = performance.now();
-      const r = await analyser(e.texte, e.pour, { situation_id: situationId, reponses, refus });
+      const r = await analyser(e.texte, e.pour, { situation_id: situationId, reponses, refus }, e.document);
       noterUsage(performance.now() - debut, Boolean((r as { ia_utilisee?: boolean }).ia_utilisee));
       maj(discussionId, e.id, { reponse: r, reponses, occupe: false });
     } catch (err) {
@@ -45,14 +63,31 @@ export default function Chat() {
     }
   }
 
+  const pret = Boolean(brouillon.trim()) || piece?.etat === "ok";
+  const occupe = fil.some((e) => e.occupe);
+
   function envoyer() {
-    const question = brouillon.trim();
-    if (!question) return;
+    if (!pret || piece?.etat === "lecture") return;
     dictee.arreter();
-    const { discussionId, echange } = ajouter(question, pour);
+    const question = brouillon.trim();
+    const joint = piece?.etat === "ok" ? piece : null;
+    const { discussionId, echange } = ajouter(question || "Que dit la loi sur ce document ?", pour, joint ? { document: joint.texte, fichier: joint.nom } : undefined);
     setBrouillon("");
+    setPiece(null);
     if (champ.current) champ.current.style.height = "auto";
     void interroger(discussionId, echange, null, {});
+  }
+
+  async function joindre(f: File | undefined) {
+    setMenuPlus(false);
+    if (!f) return;
+    setPiece({ nom: f.name, etat: "lecture", texte: "", message: "" });
+    try {
+      const r = await lireDocument(f);
+      setPiece({ nom: f.name, etat: "ok", texte: r.texte, message: `${r.pages} page${r.pages > 1 ? "s" : ""} lue${r.pages > 1 ? "s" : ""}${r.confiance !== null && r.confiance < 60 ? " · image peu nette, vérifiez le texte" : ""}${r.tronque ? " · début du document seulement" : ""}` });
+    } catch (e) {
+      setPiece({ nom: f.name, etat: "erreur", texte: "", message: e instanceof ErreurApi ? e.message : "Impossible de lire ce fichier." });
+    }
   }
 
   function ajuster(el: HTMLTextAreaElement) {
@@ -60,80 +95,106 @@ export default function Chat() {
     el.style.height = `${Math.min(el.scrollHeight, HAUTEUR_MAX)}px`;
   }
 
-  const occupe = fil.some((e) => e.occupe);
-
-  return (
-    <div className="chat">
-      <div className="defilement" ref={zone}>
-        <div className="colonne">
-          {fil.length === 0 ? (
-            <div className="accueil">
-              <Logo className="logo-grand" />
-              <h1>{salut}, comment puis-je vous aider ?</h1>
-              <p className="bienvenue">Décrivez votre situation avec vos mots, à l&apos;écrit ou à la voix : je vous explique ce que dit la loi ivoirienne et OHADA, article à l&apos;appui.</p>
-            </div>
-          ) : (
-            <div className="fil" aria-live="polite" aria-label="Conversation">
-              {fil.map((e) => (
-                <div key={e.id} className="echange">
-                  <div className="msg-moi">
-                    {e.pour === "proche" && <span className="etiquette">Pour un proche</span>}
-                    <p>{e.texte}</p>
-                  </div>
-                  <div className="msg-ia">
-                    <span className="avatar-ia"><Logo /></span>
-                    <div className="msg-ia-corps">
-                      {e.reponse && (
-                        <Resultat reponse={e.reponse} reponses={e.reponses} occupe={e.occupe}
-                          onConfirmer={(id) => interroger(actifId!, e, id, e.reponses)}
-                          onRefuser={() => interroger(actifId!, e, null, {}, true)}
-                          onRepondre={(q, choix) => interroger(actifId!, e, e.reponse?.situation_id ?? null, { ...e.reponses, [q]: choix })} />
-                      )}
-                      {e.occupe && !e.reponse && <span className="attente" role="status" aria-label="Justice AI réfléchit"><i /><i /><i /></span>}
-                      {e.erreur && (
-                        <p className="erreur" role="alert">{e.erreur}{" "}
-                          <button type="button" className="lien" onClick={() => interroger(actifId!, e, e.reponse?.situation_id ?? null, e.reponses)}>Réessayer</button>
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              ))}
+  const saisie = (
+    <form className={`composeur${dictee.ecoute ? " dictee" : ""}`} onSubmit={(ev) => { ev.preventDefault(); if (!occupe) envoyer(); }}>
+      {piece && (
+        <div className={`piece ${piece.etat}`} role="status">
+          <span className="piece-icone"><IcFichier /></span>
+          <span className="piece-texte"><b>{piece.nom}</b><small>{piece.etat === "lecture" ? "Lecture du document…" : piece.message}</small></span>
+          {piece.etat === "lecture" && <i className="tourne" aria-hidden="true" />}
+          <button type="button" className="piece-retirer" onClick={() => setPiece(null)} aria-label="Retirer le document"><IcFermer width={14} height={14} /></button>
+        </div>
+      )}
+      <div className="composeur-ligne">
+        <div className="plus-zone" ref={plus}>
+          <button type="button" className="rond" onClick={() => setMenuPlus((m) => !m)} aria-expanded={menuPlus} aria-haspopup="menu" aria-label="Joindre un document ou une photo" title="Joindre un document ou une photo"><IcPlus /></button>
+          {menuPlus && (
+            <div className="menu-plus" role="menu">
+              <button type="button" role="menuitem" onClick={() => fichierRef.current?.click()}><IcFichier /><span>Joindre un document<small>PDF, Word, texte ou image</small></span></button>
+              <button type="button" role="menuitem" onClick={() => photoRef.current?.click()}><IcAppareil /><span>Prendre une photo<small>d&apos;un contrat, d&apos;une lettre…</small></span></button>
             </div>
           )}
+          <input ref={fichierRef} type="file" hidden accept="application/pdf,.pdf,.docx,.txt,text/plain,image/*" onChange={(e) => { void joindre(e.target.files?.[0]); e.target.value = ""; }} />
+          <input ref={photoRef} type="file" hidden accept="image/*" capture="environment" onChange={(e) => { void joindre(e.target.files?.[0]); e.target.value = ""; }} />
         </div>
+        <label htmlFor="recit" className="visuellement-cache">Votre question</label>
+        <textarea id="recit" ref={champ} value={brouillon} rows={1} maxLength={2000} autoComplete="off" spellCheck
+          placeholder={dictee.ecoute ? "Je vous écoute…" : piece?.etat === "ok" ? "Votre question ?" : "Posez votre question"}
+          onChange={(ev) => { setBrouillon(ev.target.value); ajuster(ev.target); }}
+          onKeyDown={(ev) => { if (ev.key === "Enter" && !ev.shiftKey && !ev.nativeEvent.isComposing) { ev.preventDefault(); if (!occupe) envoyer(); } }} />
+        {dictee.ecoute ? (
+          <>
+            <span className="barres-voix" aria-hidden="true"><i /><i /><i /><i /></span>
+            <button type="button" className="rond" onClick={dictee.annuler} aria-label="Annuler la dictée" title="Annuler"><IcFermer /></button>
+            <button type="button" className="rond valider" onClick={dictee.arreter} aria-label="Valider la dictée" title="Valider"><IcCoche /></button>
+          </>
+        ) : (
+          <>
+            {dictee.dispo && (
+              <button type="button" className="rond" onClick={() => dictee.demarrer(brouillon)} aria-label="Dicter ma question à la voix" title="Dicter à la voix"><IcMicro /></button>
+            )}
+            {pret ? (
+              <button type="submit" className="envoyer" disabled={occupe || piece?.etat === "lecture"} aria-label="Envoyer"><IcEnvoyer /></button>
+            ) : (
+              <button type="button" className="live-bouton" onClick={() => setLive(true)} aria-label="Ouvrir le mode Live (voix)" title="Live : parler à Justice AI"><IcOndes /></button>
+            )}
+          </>
+        )}
       </div>
+    </form>
+  );
 
-      <div className="saisie-zone">
-        {fil.length === 0 && (
+  return (
+    <div className={`chat${vide ? " vide" : ""}`}>
+      {vide ? (
+        <div className="accueil-centre">
+          <Logo className="logo-grand" />
+          <h1>{salut}, comment puis-je vous aider ?</h1>
+          {saisie}
           <div className="puces" role="group" aria-label="Exemples de questions">
             {CARTES.map((c) => (
               <button key={c.puce} type="button" className="puce" title={c.detail} onClick={() => { setBrouillon(c.phrase); champ.current?.focus(); }}>{c.puce}</button>
             ))}
           </div>
-        )}
-        <form className="composeur" onSubmit={(ev) => { ev.preventDefault(); if (!occupe) envoyer(); }}>
-          <button type="button" className="rond" disabled title="Joindre un document ou une photo : bientôt" aria-label="Joindre un document, bientôt disponible"><IcPlus /></button>
-          <label htmlFor="recit" className="visuellement-cache">Votre question</label>
-          <textarea id="recit" ref={champ} value={brouillon} rows={1} maxLength={2000} autoComplete="off" spellCheck
-            placeholder={dictee.ecoute ? "Je vous écoute…" : "Votre question…"}
-            onChange={(ev) => { setBrouillon(ev.target.value); ajuster(ev.target); }}
-            onKeyDown={(ev) => { if (ev.key === "Enter" && !ev.shiftKey && !ev.nativeEvent.isComposing) { ev.preventDefault(); if (!occupe) envoyer(); } }} />
-          {dictee.dispo && (
-            <button type="button" className={`rond micro${dictee.ecoute ? " ecoute" : ""}`} aria-pressed={dictee.ecoute}
-              onClick={() => (dictee.ecoute ? dictee.arreter() : dictee.demarrer(brouillon))}
-              aria-label={dictee.ecoute ? "Arrêter la dictée" : "Dicter ma question à la voix"} title={dictee.ecoute ? "Arrêter la dictée" : "Dicter à la voix"}>
-              <IcMicro />
-            </button>
-          )}
-          <button type="button" className="live-bouton" onClick={() => setLive(true)} aria-label="Ouvrir le mode Live (voix)" title="Parler à Justice AI à voix haute">
-            <IcOndes /><span>Live</span>
-          </button>
-          <button type="submit" className="envoyer" disabled={occupe || !brouillon.trim()} aria-label="Envoyer"><IcEnvoyer /></button>
-        </form>
-        {dictee.erreur && <p className="mention erreur-dictee" role="alert">{dictee.erreur}</p>}
-        <p className="mention">Justice AI peut se tromper : vérifiez les articles cités.</p>
-      </div>
+        </div>
+      ) : (
+        <>
+          <div className="defilement" ref={zone}>
+            <div className="colonne">
+              <div className="fil" aria-live="polite" aria-label="Conversation">
+                {fil.map((e) => (
+                  <div key={e.id} className="echange">
+                    <div className="msg-moi">
+                      {e.fichier && <span className="fichier-joint"><IcFichier width={14} height={14} />{e.fichier}</span>}
+                      <p>{e.texte}</p>
+                    </div>
+                    <div className="msg-ia">
+                      <span className="avatar-ia"><Logo /></span>
+                      <div className="msg-ia-corps">
+                        {e.reponse && (
+                          <Resultat reponse={e.reponse} reponses={e.reponses} occupe={e.occupe}
+                            onConfirmer={(id) => interroger(actifId!, e, id, e.reponses)}
+                            onRefuser={() => interroger(actifId!, e, null, {}, true)}
+                            onRepondre={(q, choix) => interroger(actifId!, e, e.reponse?.situation_id ?? null, { ...e.reponses, [q]: choix })} />
+                        )}
+                        {e.occupe && !e.reponse && <span className="attente" role="status" aria-label="Justice AI réfléchit"><i /><i /><i /></span>}
+                        {e.erreur && (
+                          <p className="erreur" role="alert">{e.erreur}{" "}
+                            <button type="button" className="lien" onClick={() => interroger(actifId!, e, e.reponse?.situation_id ?? null, e.reponses)}>Réessayer</button>
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="saisie-zone">{saisie}</div>
+        </>
+      )}
+      {dictee.erreur && <p className="mention erreur-dictee" role="alert">{dictee.erreur}</p>}
+      <p className="mention">Justice AI peut se tromper : vérifiez les articles cités.</p>
       {live && <Live onCouper={() => setLive(false)} />}
     </div>
   );
