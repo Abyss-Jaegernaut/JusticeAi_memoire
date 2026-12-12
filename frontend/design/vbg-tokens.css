@@ -1,0 +1,145 @@
+/* Genere par scripts/design/gen_vbg_tokens.py depuis lib/design_system/tokens (Flutter, Mon juriste). Ne pas editer a la main. */
+
+@font-face { font-family: 'NotoSans'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/NotoSans-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'NotoSans'; font-weight: 500; font-style: normal; font-display: swap; src: url('/fonts/NotoSans-Medium.ttf') format('truetype'); }
+@font-face { font-family: 'NotoSans'; font-weight: 600; font-style: normal; font-display: swap; src: url('/fonts/NotoSans-SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'NotoSans'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/NotoSans-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'NotoSerif'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/NotoSerif-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'NotoSerif'; font-weight: 600; font-style: normal; font-display: swap; src: url('/fonts/NotoSerif-SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'NotoSerif'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/NotoSerif-Bold.ttf') format('truetype'); }
+
+:root, [data-theme="dark"] {
+  --mj-night-bg: #0E1217;
+  --mj-panel-bg: #13181D;
+  --mj-elevated-surface: rgba(16, 22, 31, 0.722);
+  --mj-youth-surface: #16202C;
+  --mj-scanner-bg: #121826;
+  --mj-surface-light-4: rgba(255, 255, 255, 0.078);
+  --mj-border-hairline-6: rgba(255, 255, 255, 0.122);
+  --mj-border-input-8: rgba(255, 255, 255, 0.141);
+  --mj-glass-fill: rgba(16, 22, 31, 0.69);
+  --mj-glass-fill-reinforced: rgba(16, 22, 31, 0.8);
+  --mj-glass-opaque-fallback: #151B22;
+  --mj-glass-opaque-border: #252E39;
+  --mj-scrim-dark-60: rgba(0, 0, 0, 0.6);
+  --mj-chip-bg-dark-72: rgba(14, 18, 23, 0.8);
+  --mj-ivory-text: #F4F3EC;
+  --mj-secondary-text: #C8D0DA;
+  --mj-tertiary-text: #A8B3C0;
+  --mj-icon-on-ivory: #0D0C08;
+  --mj-primary-action: #1E4E9C;
+  --mj-on-primary-action: #FFFFFF;
+  --mj-link-blue: #9AC5FF;
+  --mj-accent-blue-soft: #6BA3F7;
+  --mj-accent-blue-light: #A8C8FF;
+  --mj-accent-blue-ice: #C8DEFF;
+  --mj-emergency-red: #C42B2B;
+  --mj-verified-badge-bg: #1F6E58;
+  --mj-advisory-badge-bg: #24303D;
+  --mj-progress-track: #232C37;
+  --mj-quitter-bg: #EEEDE4;
+  --mj-quitter-fg: #0E1217;
+  --mj-quitter-border: #26303B;
+}
+
+[data-theme="light"] {
+  --mj-night-bg: #FFFFFF;
+  --mj-panel-bg: #FFFFFF;
+  --mj-elevated-surface: rgba(255, 255, 255, 0.8);
+  --mj-youth-surface: #F4F7FA;
+  --mj-scanner-bg: #121826;
+  --mj-surface-light-4: rgba(0, 0, 0, 0.039);
+  --mj-border-hairline-6: rgba(0, 0, 0, 0.09);
+  --mj-border-input-8: rgba(0, 0, 0, 0.141);
+  --mj-glass-fill: rgba(255, 255, 255, 0.851);
+  --mj-glass-fill-reinforced: rgba(255, 255, 255, 0.949);
+  --mj-glass-opaque-fallback: #FFFFFF;
+  --mj-glass-opaque-border: #E2E6EC;
+  --mj-scrim-dark-60: rgba(0, 0, 0, 0.4);
+  --mj-chip-bg-dark-72: rgba(255, 255, 255, 0.949);
+  --mj-ivory-text: #11161C;
+  --mj-secondary-text: #2F3742;
+  --mj-tertiary-text: #454E5A;
+  --mj-icon-on-ivory: #FFFFFF;
+  --mj-primary-action: #1E4E9C;
+  --mj-on-primary-action: #FFFFFF;
+  --mj-link-blue: #1E4E9C;
+  --mj-accent-blue-soft: #2F64B8;
+  --mj-accent-blue-light: #2A5AA8;
+  --mj-accent-blue-ice: #1E4E9C;
+  --mj-emergency-red: #B3261E;
+  --mj-verified-badge-bg: #1F6E58;
+  --mj-advisory-badge-bg: #E3ECF8;
+  --mj-progress-track: #E2E6EC;
+  --mj-quitter-bg: #1A1F26;
+  --mj-quitter-fg: #FFFFFF;
+  --mj-quitter-border: #1A1F26;
+}
+
+:root {
+  color-scheme: dark;
+  /* Couleurs fixes (eau, leurres : independantes du theme) */
+  --mj-water-peak-max: #4E6884;
+  --mj-decoy-notes-bg: #F7F6F2;
+  --mj-decoy-notes-card: #FFFFFF;
+  --mj-decoy-notes-fg: #1C1B1F;
+  --mj-decoy-notes-muted: #5F6368;
+  --mj-decoy-notes-accent: #1E4E9C;
+  --mj-decoy-calc-bg: #0B0C0F;
+  --mj-decoy-calc-key: #1C1F26;
+  --mj-decoy-calc-equals: #1E4E9C;
+  --mj-decoy-notes-primary-container: #E3ECF8;
+  --mj-decoy-notes-outline: #DADCE0;
+  --mj-decoy-notes-outline-variant: #E8EAED;
+  --mj-decoy-notes-surface-high: #F1F3F4;
+  --mj-decoy-notes-card-border: #E0E2E7;
+  --mj-decoy-calc-outline: #2B303A;
+  --mj-decoy-calc-surface-high: #262A33;
+  --mj-decoy-calc-surface-highest: #303642;
+  --mj-decoy-notes-card-border-strong: #D3D7DE;
+  --mj-decoy-notes-secondary: #4A4F57;
+  --mj-decoy-notes-search-border: #D9DCE1;
+  --mj-decoy-calc-operator-bg: #243247;
+  --mj-decoy-calc-operator-fg: #9CC7FF;
+  --mj-decoy-calc-clear-fg: #FF8A80;
+  --mj-decoy-note-color-0: #FFFFFF;
+  --mj-decoy-note-color-1: #FFF8D6;
+  --mj-decoy-note-color-2: #E6F4EA;
+  --mj-decoy-note-color-3: #E3F0FB;
+  --mj-decoy-note-color-4: #FCE8EC;
+  --mj-decoy-note-color-5: #F1F3F4;
+
+  /* AppRadii */
+  --mj-radius-pill: 999px; --mj-radius-input-card-compact: 28px; --mj-radius-input-card: 32px;
+  --mj-radius-sheet-top: 20px; --mj-radius-card: 16px; --mj-radius-row: 10px;
+
+  /* AppSpacing (grille de 4) */
+  --mj-space-xs: 4px; --mj-space-sm: 8px; --mj-space-md: 12px; --mj-space-lg: 16px;
+  --mj-space-xl: 20px; --mj-space-xxl: 24px; --mj-space-xxxl: 32px; --mj-touch-min: 48px;
+  --mj-margin-x: 20px; --mj-input-card-margin: 12px;
+
+  /* AppTypography */
+  --mj-font-sans: 'NotoSans', system-ui, sans-serif; --mj-font-serif: 'NotoSerif', Georgia, serif;
+
+  /* AppMotion */
+  --mj-dur-route: 220ms; --mj-dur-drawer: 260ms; --mj-dur-sheet: 280ms; --mj-dur-sheet-inner: 220ms;
+  --mj-dur-mic-wave: 2400ms; --mj-dur-reduced: 120ms; --mj-ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+@media (max-width: 374.98px) { :root { --mj-margin-x: 16px; } }
+@media (max-width: 359.98px) { :root { --mj-radius-input-card: 28px; --mj-input-card-margin: 8px; } }
+[data-theme="light"] { color-scheme: light; }
+
+/* Styles de texte (AppTypography). Tailles en px = sp Flutter a l'echelle 1. */
+.mj-hero-serif { font-family: var(--mj-font-serif); font-size: 28px; line-height: 1.25; font-weight: 400; color: var(--mj-ivory-text); }
+@media (max-width: 359.98px) { .mj-hero-serif { font-size: 24px; } }
+.mj-page-title { font-family: var(--mj-font-sans); font-size: 22px; line-height: 1.28; font-weight: 600; color: var(--mj-ivory-text); }
+.mj-question-title { font-family: var(--mj-font-sans); font-size: 22px; line-height: 1.32; font-weight: 600; color: var(--mj-ivory-text); }
+.mj-title-medium { font-family: var(--mj-font-sans); font-size: 18px; line-height: 1.3; font-weight: 600; color: var(--mj-ivory-text); }
+.mj-section-header { font-family: var(--mj-font-sans); font-size: 14px; line-height: 1.35; font-weight: 500; letter-spacing: 0.2px; color: var(--mj-secondary-text); }
+.mj-body { font-family: var(--mj-font-sans); font-size: 16px; line-height: 1.45; font-weight: 400; color: var(--mj-ivory-text); }
+.mj-body-youth-small { font-family: var(--mj-font-sans); font-size: 18px; line-height: 1.5; font-weight: 400; color: var(--mj-ivory-text); }
+.mj-body-secondary { font-family: var(--mj-font-sans); font-size: 16px; line-height: 1.45; font-weight: 400; color: var(--mj-secondary-text); }
+.mj-body-small { font-family: var(--mj-font-sans); font-size: 14px; line-height: 1.45; font-weight: 400; color: var(--mj-secondary-text); }
+.mj-label-medium { font-family: var(--mj-font-sans); font-size: 14px; line-height: 1.25; font-weight: 500; color: var(--mj-ivory-text); }
+.mj-button-label { font-family: var(--mj-font-sans); font-size: 15px; line-height: 1.2; font-weight: 600; color: var(--mj-on-primary-action); }
+.mj-prototype-footer { font-family: var(--mj-font-sans); font-size: 11.5px; line-height: 1.35; font-weight: 400; color: var(--mj-secondary-text); }
