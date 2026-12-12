@@ -13,6 +13,7 @@ Sans réexport, numpy et onnxruntime suffisent.
 Le script ne lit que le JSON du corpus et les fiches : aucun PDF ni scan.
 """
 import argparse
+import csv
 import datetime
 import hashlib
 import json
@@ -29,7 +30,7 @@ from apps.rag.cerveau import DIMENSION, EncodeurSens, lire_table_pliage  # noqa:
 from apps.rag.controle import valider_texte  # noqa: E402
 from apps.rag.texte import Regles  # noqa: E402
 
-CORPUS = RACINE / 'DOC FAIT AICHA/Monjuriste_Juridique/Contenus/corpus_rag_vbg_enfant_ci.json'
+CORPUS = RACINE / 'cerveau/sources/corpus_vbg.json'
 SOURCES = RACINE / 'cerveau/sources'
 BUILD = RACINE / 'cerveau/build'
 TXT = RACINE / 'DOC FAIT AICHA/Monjuriste_Juridique/Contenus/textes_utf8'
@@ -67,9 +68,43 @@ def filtrer_citables(data):
         'services': a['service_ids'], 'recours': a['recourse_ids'], 'pieces': a['required_proofs'],
         'extrait': not a.get('text_complete', True),
         'a_valider': a.get('review_status') == 'explication_corrigee_a_valider',
-        'source': a['source_pdf'],
+        'source': a['source_pdf'], 'domaine': 'vbg',
     } for a in data['articles'] if a['citable'] and a['category'] not in CATEGORIES_INTERNES]
 
+
+# ------------------------------------------------------------------ autres domaines
+def charger_articles_domaines():
+    """Articles extraits des textes de travail, de foncier et d'affaires
+    (corpus/texte, produit par tools/extraire_articles.py). Aucune explication
+    n'est inventee : le texte de loi est cite tel quel et reste a valider."""
+    dossier = RACINE / 'corpus/texte'
+    if not dossier.exists():
+        return []
+    cfg = json.loads((RACINE / 'corpus/domaines.json').read_text(encoding='utf-8'))
+    exacts = {e[1:] for e in cfg['exclus'] if e.startswith('=')}
+    prefixes = tuple(e for e in cfg['exclus'] if not e.startswith('='))
+    with (RACINE / 'corpus/sources.csv').open(encoding='utf-8', newline='') as f:
+        registre = {r['id']: r for r in csv.DictReader(f)}
+    articles = []
+    for chemin in sorted(dossier.glob('*.jsonl')):
+        tid = chemin.stem
+        src = registre.get(tid)
+        if tid.startswith('_') or tid in exacts or tid.startswith(prefixes) or not src:
+            continue
+        domaine = cfg['domaine_force'].get(tid) or cfg['domaine_force'].get(next(
+            (k for k in cfg['domaine_force'] if tid.startswith(k)), ''), '') or cfg['domaines'].get(src['domaine'])
+        if not domaine:
+            continue
+        for ligne in chemin.read_text(encoding='utf-8').splitlines():
+            a = json.loads(ligne)
+            if a['vide'] or len(a['texte']) < 60:
+                continue
+            articles.append({
+                'id': a['id'], 'loi': src['titre'], 'reference': a['reference'], 'texte': a['texte'],
+                'explication': '', 'mots_cles': [], 'categorie': domaine, 'services': [], 'recours': [],
+                'pieces': [], 'extrait': a['tronque'], 'a_valider': True, 'source': Path(src['fichier_local']).name,
+                'domaine': domaine, 'fiabilite': 'officiel' if src['fiabilite'] == 'officiel' else 'a_confirmer'})
+    return articles
 
 # ------------------------------------------------------------------ fiches
 def charger_fiches(articles, services, strict):
@@ -141,7 +176,8 @@ def construire_index(articles, regles):
     def sac(a, decouper):
         # Poids : texte de loi x1, explication x2, mots-clés x4.
         return (decouper(a['texte']) + decouper(a['explication']) * 2
-                + decouper(' '.join(a['mots_cles'])) * 4)
+                + decouper(' '.join(a['mots_cles'])) * 4
+                + (decouper(a['loi']) if a.get('domaine', 'vbg') != 'vbg' else []))
 
     ecrire_json('index_mots.json', index([sac(a, regles.mots) for a in articles]), compact=True)
     ecrire_json('index_morceaux.json', index([sac(a, regles.morceaux) for a in articles]), compact=True)
@@ -240,7 +276,8 @@ def calculer_vecteurs(articles, phrases):
     def matrice(textes):
         return np.stack([encodeur.vecteur(t) for t in textes]).astype('<f4')
 
-    matrice([a['explication'] + ' ' + ' '.join(a['mots_cles']) + '. ' + a['texte'][:400]
+    matrice([(a['explication'] + ' ' + ' '.join(a['mots_cles']) + '. ' + a['texte'][:400]) if a.get('domaine', 'vbg') == 'vbg'
+             else (a['loi'] + '. ' + a['reference'] + '. ' + a['texte'][:500])
              for a in articles]).tofile(BUILD / 'articles.f32')
     matrice([p['texte'] for p in phrases]).tofile(BUILD / 'phrases.f32')
     assert (BUILD / 'articles.f32').stat().st_size == len(articles) * DIMENSION * 4
@@ -266,9 +303,10 @@ def main():
     BUILD.mkdir(parents=True, exist_ok=True)
 
     data = charger_corpus()
-    articles = filtrer_citables(data)
+    vbg = filtrer_citables(data)
     services = json.loads((SOURCES / 'services.json').read_text(encoding='utf-8'))['services']
-    fiches = charger_fiches(articles, services, args.strict)
+    fiches = charger_fiches(vbg, services, args.strict)
+    articles = vbg + charger_articles_domaines()
     phrases = [{'fiche': f['id'], 'texte': p} for f in fiches for p in f['phrases_exemples']]
 
     if args.exporter_modele or any(not (BUILD / n).exists() for n in FICHIERS_MODELE):
