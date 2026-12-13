@@ -8,7 +8,7 @@ import { niveauVoix } from "./voix";
 // gardé 700 ms en arrière pour ne pas manquer le début du premier mot, et rendu en WAV 16 kHz mono (aucune compression).
 // Parler pendant que Libra répond l'interrompt : on est alors plus exigeant (seuil plus haut, parole plus longue)
 // pour que sa propre voix, qui revient un peu dans le micro, ne la coupe pas.
-export const SILENCE_FIN_MS = 1800;
+export const SILENCE_FIN_MS = 1200;
 const PREROULEMENT_MS = 700;
 const PAROLE_MIN_MS = 350;
 const ENONCE_MAX_S = 40;
