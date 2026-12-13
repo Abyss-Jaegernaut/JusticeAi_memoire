@@ -10,7 +10,7 @@ import Mascotte, { type EtatMascotte } from "./Mascotte";
 // Chaque étape a son état, son message et son animation. On coupe à tout moment (bouton, croix ou Échap).
 // Il ne s'ouvre pour de bon que si le serveur a la voix (/sante : voix).
 
-type Etat = "verification" | "indisponible" | "attente" | "ecoute" | "transcription" | "comprend" | "reflexion" | "lecture";
+type Etat = "verification" | "indisponible" | "accueil" | "attente" | "ecoute" | "transcription" | "comprend" | "reflexion" | "lecture";
 
 const ETAPES = ["Écoute", "Compris", "Recherche", "Réponse"];
 const RANG: Partial<Record<Etat, number>> = { ecoute: 0, transcription: 0, comprend: 1, reflexion: 2, lecture: 3 };
@@ -18,13 +18,17 @@ const RANG: Partial<Record<Etat, number>> = { ecoute: 0, transcription: 0, compr
 const TEXTES: Record<Etat, [string, string]> = {
   verification: ["Un instant…", "Je vérifie que la voix est prête."],
   indisponible: ["La voix n'est pas disponible", "Le serveur n'a pas la voix, le micro est absent ou la page n'est pas sécurisée. La voix en dioula, baoulé et agni est en préparation. En attendant, écrivez votre question."],
+  accueil: ["Bonjour, je suis Libra", "Je réponds à vos questions sur le droit ivoirien. Touchez le micro pour me parler."],
   attente: ["Posez votre question", "Touchez le micro, parlez, puis « J'ai fini »."],
   ecoute: ["Je vous écoute", "Parlez naturellement, je suis là."],
   transcription: ["Je note ce que vous dites", "Quelques secondes."],
-  comprend: ["J'ai compris", "Je regarde ce que dit la loi."],
+  comprend: ["J'ai compris", "Voici votre question. Si ce n'est pas ça, je recommence."],
   reflexion: ["Je cherche dans les textes", "Lois ivoiriennes et textes OHADA."],
   lecture: ["Voici ma réponse", "Je vous la lis. Touchez pour m'interrompre."],
 };
+
+const SALUT = "Bonjour, je suis Libra. Je réponds à vos questions sur le droit ivoirien. Quand vous voulez, touchez le micro et posez-moi votre question.";
+const CLE_SALUT = "live-salut";
 
 const BARRES = [0.5, 0.8, 1, 0.7, 1.1, 0.75, 0.9, 0.6, 0.45];
 
@@ -39,26 +43,41 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
   const principal = useRef<HTMLButtonElement>(null);
   const ferme = useRef<HTMLButtonElement>(null);
   const vivant = useRef(true);
+  const manche = useRef(0);
+  const salue = useRef(false);
   const fil = useRef<HTMLDivElement>(null);
   const lecture = useLecture();
   // À l'écran, on retire les renvois [1] [2] des articles : ils gênent la lecture et sont déjà absents de la voix.
-  const affichee = useMemo(() => reponse.replace(/\s*\[\d+(?:[\s,;-]*\d+)*\]/g, "").replace(/\s+([.,;:!?])/g, "$1").trim(), [reponse]);
+  const affichee = useMemo(() => reponse.replace(/\s*\[\d+(?:[\s,;-]*\d+)*\]/g, "").replace(/\s+([.,;:!?])/g, "$1").replace(/\s+-\s+(?=[A-ZÀ-Ý])/g, "\n• ").trim(), [reponse]);
 
   async function traiter(t: string) {
+    const num = ++manche.current;
+    const actuelle = () => vivant.current && manche.current === num;
     setDit(t);
     setReponse("");
     setSouci("");
     setComprend(true);
-    window.setTimeout(() => { if (vivant.current) setComprend(false); }, 1500);
+    window.setTimeout(() => { if (actuelle()) setComprend(false); }, 2200);
     setReflechit(true);
     try {
       const texte = await onQuestion(t);
-      if (texte && vivant.current) { setReponse(texte); setReflechit(false); await lecture.lire("live", texte); }
+      if (texte && actuelle()) { setReponse(texte); setReflechit(false); await lecture.lire("live", texte); }
     } catch {
-      setSouci("Je n'ai pas pu répondre. Réessayez.");
+      if (actuelle()) setSouci("Je n'ai pas pu répondre. Réessayez.");
     } finally {
-      setReflechit(false);
+      if (manche.current === num) setReflechit(false);
     }
+  }
+
+  // « Ce n'est pas ça » : la question transcrite est fausse, on abandonne cette manche et on laisse la personne reparler.
+  function refaire() {
+    manche.current += 1;
+    setComprend(false);
+    setReflechit(false);
+    setDit("");
+    setReponse("");
+    setSouci("");
+    lecture.arreter();
   }
 
   const rec = useEnregistrement((t) => { void traiter(t); }, dispo === true);
@@ -68,6 +87,15 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     voixDisponible().then((ok) => { if (vivant.current) setDispo(ok); });
     return () => { vivant.current = false; };
   }, []);
+
+  // À l'ouverture, Libra se présente à voix haute (une seule fois) puis laisse la parole.
+  const { lire } = lecture;
+  useEffect(() => {
+    if (dispo === true && rec.dispo && !salue.current) {
+      salue.current = true;
+      void lire(CLE_SALUT, SALUT);
+    }
+  }, [dispo, rec.dispo, lire]);
 
   useEffect(() => {
     (principal.current ?? ferme.current)?.focus();
@@ -99,20 +127,23 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     : rec.ecoute ? "ecoute"
     : rec.traitement ? "transcription"
     : comprend ? "comprend"
+    : lecture.courant?.cle === CLE_SALUT ? "accueil"
     : reflechit || lecture.courant?.etat === "chargement" ? "reflexion"
     : lecture.courant ? "lecture"
     : "attente";
-  const message = souci || rec.erreur || lecture.erreur;
+  const message = souci || rec.erreur || (salue.current && lecture.courant?.cle === CLE_SALUT ? "" : lecture.erreur);
   const [titre, aide] = TEXTES[etat];
   const rang = RANG[etat] ?? -1;
   const mascotte: EtatMascotte = etat === "ecoute" ? "ecoute"
     : etat === "comprend" ? "compris"
     : etat === "transcription" || etat === "reflexion" ? "reflexion"
-    : etat === "lecture" ? "parole"
+    : etat === "lecture" || (etat === "accueil" && lecture.courant?.etat === "lecture") ? "parole"
     : "repos";
   const occupe = etat === "transcription" || etat === "comprend" || etat === "reflexion";
+  const pret = etat === "attente" || etat === "accueil";
 
   function parler() {
+    lecture.arreter();
     setDit("");
     setReponse("");
     setSouci("");
@@ -147,7 +178,7 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
         <div key={etat} className="live-texte" role="status" aria-live="polite">
           <h2 id="live-titre">{titre}</h2>
           <p>{aide}</p>
-          {(etat === "ecoute" || etat === "lecture") && (
+          {(etat === "ecoute" || etat === "lecture" || (etat === "accueil" && lecture.courant?.etat === "lecture")) && (
             <span className="live-barres" aria-hidden="true">
               {BARRES.map((k, i) => <i key={i} style={{ "--k": k, "--i": i } as CSSProperties} />)}
             </span>
@@ -159,22 +190,23 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
 
         {etat !== "indisponible" && etat !== "verification" && (dit || affichee) && (
           <div ref={fil} className="live-fil">
-            {dit && <p className={`live-vous${affichee && etat !== "reflexion" ? " court" : ""}`}><small>Vous</small>{dit}</p>}
+            {dit && <p className={`live-vous${affichee && etat !== "reflexion" ? " court" : ""}`}><small>{etat === "comprend" || etat === "reflexion" ? "Vous avez dit" : "Vous"}</small>{dit}</p>}
             {affichee && etat !== "reflexion" && <p className="live-libra-dit"><small>Libra</small>{affichee}</p>}
           </div>
         )}
       </div>
 
       <footer className="live-bas">
-        {etat === "attente" && <button ref={principal} type="button" className="live-main" onClick={parler} aria-label="Parler"><IcMicro /></button>}
+        {pret && <button ref={principal} type="button" className="live-main" onClick={parler} aria-label="Parler"><IcMicro /></button>}
         {etat === "ecoute" && <button ref={principal} type="button" className="live-main actif" onClick={rec.arreter} aria-label="J'ai fini"><IcCoche /></button>}
         {etat === "lecture" && <button ref={principal} type="button" className="live-main" onClick={lecture.arreter} aria-label="Interrompre"><IcStop /></button>}
         {occupe && <span className="live-main attend" role="status" aria-label="En cours"><i className="tourne" /></span>}
-        {etat === "attente" && <span className="live-main-nom">Parler</span>}
+        {pret && <span className="live-main-nom">Parler</span>}
         {etat === "ecoute" && <span className="live-main-nom">J&apos;ai fini</span>}
         {etat === "lecture" && <span className="live-main-nom">Interrompre</span>}
         {occupe && <span className="live-main-nom">Un instant…</span>}
         {etat === "ecoute" && <button type="button" className="live-lien" onClick={rec.annuler}>Annuler</button>}
+        {(etat === "comprend" || etat === "reflexion") && <button type="button" className="live-lien" onClick={refaire}>Ce n&apos;est pas ça</button>}
         <button type="button" className="live-couper-bas" onClick={onCouper}>{etat === "indisponible" || etat === "verification" ? "Fermer" : "Couper le Live"}</button>
       </footer>
     </div>
