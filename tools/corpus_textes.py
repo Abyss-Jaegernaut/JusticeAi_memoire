@@ -150,3 +150,21 @@ TEXTES.append(
      "Journal officiel special de l'OHADA du 15/11/2023 (version qui remplace celle de 1998 pour les procedures engagees apres son entree en vigueur)",
      'https://www.ohada.com/uploads/actualite/7010/J.O._special_AUVE_15.11.2023.pdf', 'ohada.com (OHADA), telechargement du 12/12/2026', '2026-12-12'))
 MANQUANTS[:] = [m for m in MANQUANTS if m[0] != 'ohada-auprsrve']
+
+# Lois manquantes recuperees le 13/12/2026 sur loidici.biz (relais non officiel qui republie le Journal officiel).
+TEXTES += [
+    ('07_Telecharges\\loidici-2022-793-divorce', 'ci-loi-2022-793-divorce', 'Loi n 2022-793 du 13 octobre 2022 relative au divorce et a la separation de corps', 'famille', REPRODUCTION, '2022',
+     'Relais non officiel : comparer avec le Journal officiel. Abroge les lois 64-376, 83-801, 98-748 et 64-381 (63 articles, 10 pages du site assemblees ici)',
+     'https://loidici.biz/?p=46276', 'loidici.biz (relais non officiel), telechargement du 13/12/2026', '2026-12-13'),
+    ('07_Telecharges\\loidici-2021-894-protection', 'ci-loi-2021-894-ordonnance-protection', 'Loi n 2021-894 du 21 decembre 2021 relative aux mesures de protection des victimes de violences domestiques, de viol et de violences sexuelles autres que domestiques', 'penal', REPRODUCTION, '2021',
+     'Relais non officiel : comparer avec le Journal officiel (15 articles)',
+     'https://loidici.biz/?p=24590', 'loidici.biz (relais non officiel), telechargement du 13/12/2026', '2026-12-13'),
+    ('07_Telecharges\\loidici-2013-655-droits-coutumiers', 'ci-loi-2013-655-foncier-rural', 'Loi n 2013-655 du 13 septembre 2013 relative au delai accorde pour la constatation des droits coutumiers (modifie l\'article 6 de la loi 98-750)', 'foncier', REPRODUCTION, '2013',
+     'Relais non officiel : comparer avec le Journal officiel ; en partie reprise par la loi 2019-868',
+     'https://loidici.biz/?p=12217', 'loidici.biz (relais non officiel), telechargement du 13/12/2026', '2026-12-13'),
+    ('07_Telecharges\\loidici-2004-412-foncier-art26', 'ci-loi-2004-412-foncier-rural', 'Loi n 2004-412 du 14 aout 2004 portant amendement de l\'article 26 de la loi n 98-750 relative au domaine foncier rural', 'foncier', REPRODUCTION, '2004',
+     'Relais non officiel : comparer avec le Journal officiel ; l\'article 26 a ensuite ete modifie par la loi 2019-868',
+     'https://loidici.biz/?p=5297', 'loidici.biz (relais non officiel), telechargement du 13/12/2026', '2026-12-13'),
+]
+_dl = {t[1] for t in TEXTES if t[0].startswith('07_Telecharges')}
+MANQUANTS[:] = [m for m in MANQUANTS if m[0] not in _dl and m[0] not in ('ohada-audcif', 'ohada-autmr')]
