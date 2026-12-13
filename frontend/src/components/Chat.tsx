@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { analyser, ErreurApi, lireDocument } from "@/lib/api";
 import { useDictee } from "@/lib/dictee";
 import type { Reponse } from "@/lib/types";
@@ -136,10 +136,31 @@ export default function Chat() {
     }
   }
 
+  // La barre grandit avec le texte jusqu'à HAUTEUR_MAX, puis défile ; la barre de défilement n'apparaît qu'à ce moment-là.
   function ajuster(el: HTMLTextAreaElement) {
     el.style.height = "auto";
     el.style.height = `${Math.min(el.scrollHeight, HAUTEUR_MAX)}px`;
+    el.style.overflowY = el.scrollHeight > HAUTEUR_MAX ? "auto" : "hidden";
   }
+
+  // Quelle que soit l'origine du texte (frappe, exemple touché, dictée, brouillon repris), la barre se redimensionne.
+  useLayoutEffect(() => {
+    if (champ.current) ajuster(champ.current);
+  }, [brouillon, vide]);
+
+  // Et quand la largeur change (rotation du téléphone, fenêtre redimensionnée, panneau latéral), les lignes se recalculent.
+  useEffect(() => {
+    const el = champ.current;
+    if (!el) return;
+    let largeur = el.clientWidth;
+    const obs = new ResizeObserver(() => {
+      if (el.clientWidth === largeur) return;
+      largeur = el.clientWidth;
+      ajuster(el);
+    });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [vide]);
 
   const saisie = (
     <form className={`composeur${dictee.ecoute ? " dictee" : ""}`} onSubmit={(ev) => { ev.preventDefault(); if (!occupe) envoyer(); }}>
