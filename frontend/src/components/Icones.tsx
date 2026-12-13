@@ -35,3 +35,5 @@ export const IcImage = (p: SVGProps<SVGSVGElement>) => <Base {...p}><rect x="3" 
 export const IcModele = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4" /><path d="M14 3v5h5v2" /><path d="M10 13h3M10 17h1" /><path d="m21 14-6 6-3 .6.6-3 6-6z" /></Base>;
 export const IcFiltre = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></Base>;
 export const IcChevron = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="m9 6 6 6-6 6" /></Base>;
+export const IcHautParleur = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M11 5 6 9H3v6h3l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></Base>;
+export const IcStop = (p: SVGProps<SVGSVGElement>) => <Base {...p}><rect x="6" y="6" width="12" height="12" rx="2" /></Base>;
