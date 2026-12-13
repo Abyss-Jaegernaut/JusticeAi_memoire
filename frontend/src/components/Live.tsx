@@ -23,12 +23,14 @@ const TEXTES: Record<Etat, [string, string]> = {
   ecoute: ["Je vous écoute", "Parlez naturellement, je suis là."],
   transcription: ["Je note ce que vous dites", "Quelques secondes."],
   comprend: ["J'ai compris", "Voici votre question. Si ce n'est pas ça, je recommence."],
-  reflexion: ["Je cherche dans les textes", "Lois ivoiriennes et textes OHADA."],
+  reflexion: ["Attends, je réfléchis…", "Je cherche dans les lois ivoiriennes et les textes OHADA."],
   lecture: ["Voici ma réponse", "Je vous la lis. Touchez pour m'interrompre."],
 };
 
 const SALUT = "Bonjour, je suis Libra. Je réponds à vos questions sur le droit ivoirien. Quand vous voulez, touchez le micro et posez-moi votre question.";
 const CLE_SALUT = "live-salut";
+const PHRASE_ATTENTE = "Attends, je réfléchis.";
+const CLE_ATTENTE = "live-attente";
 
 const BARRES = [0.5, 0.8, 1, 0.7, 1.1, 0.75, 0.9, 0.6, 0.45];
 
@@ -59,6 +61,7 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     setComprend(true);
     window.setTimeout(() => { if (actuelle()) setComprend(false); }, 2200);
     setReflechit(true);
+    void lecture.lire(CLE_ATTENTE, PHRASE_ATTENTE); // Libra prévient qu'elle réfléchit ; la vraie réponse la remplacera
     try {
       const texte = await onQuestion(t);
       if (texte && actuelle()) { setReponse(texte); setReflechit(false); await lecture.lire("live", texte); }
@@ -129,9 +132,9 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     : comprend ? "comprend"
     : lecture.courant?.cle === CLE_SALUT ? "accueil"
     : reflechit || lecture.courant?.etat === "chargement" ? "reflexion"
-    : lecture.courant ? "lecture"
+    : lecture.courant && lecture.courant.cle !== CLE_ATTENTE ? "lecture"
     : "attente";
-  const message = souci || rec.erreur || (salue.current && lecture.courant?.cle === CLE_SALUT ? "" : lecture.erreur);
+  const message = souci || rec.erreur || (etat === "reflexion" || (salue.current && lecture.courant?.cle === CLE_SALUT) ? "" : lecture.erreur);
   const [titre, aide] = TEXTES[etat];
   const rang = RANG[etat] ?? -1;
   const mascotte: EtatMascotte = etat === "ecoute" ? "ecoute"
@@ -173,6 +176,7 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
           <Mascotte className="live-libra" etat={mascotte} />
           <span className="live-traits g" aria-hidden="true"><i /><i /><i /></span>
           <span className="live-traits d" aria-hidden="true"><i /><i /><i /></span>
+          {(etat === "transcription" || etat === "reflexion") && <span className="live-pense" aria-hidden="true"><i /><i /><i /></span>}
         </div>
 
         <div key={etat} className="live-texte" role="status" aria-live="polite">
@@ -183,7 +187,6 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
               {BARRES.map((k, i) => <i key={i} style={{ "--k": k, "--i": i } as CSSProperties} />)}
             </span>
           )}
-          {(etat === "transcription" || etat === "reflexion") && <span className="live-points" aria-hidden="true"><i /><i /><i /></span>}
         </div>
 
         {message && <p className="live-souci" role="alert">{message}</p>}
