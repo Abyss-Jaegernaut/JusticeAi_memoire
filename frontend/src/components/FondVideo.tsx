@@ -12,7 +12,8 @@ const FONDS = {
 
 export default function FondVideo() {
   const theme = useTheme();
-  const fixe = useImageFixe() || usePrefs().fond === "image";
+  const prefs = usePrefs();
+  const fixe = useImageFixe() || prefs.fond === "image";
   const f = FONDS[theme];
   return (
     <div className="fond" aria-hidden="true">

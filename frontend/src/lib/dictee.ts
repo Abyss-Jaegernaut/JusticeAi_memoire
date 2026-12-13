@@ -27,7 +27,9 @@ export function useDictee(onTexte: (texte: string) => void) {
   const rec = useRef<Reconnaissance | null>(null);
   const base = useRef("");
   const rappel = useRef(onTexte);
-  rappel.current = onTexte;
+  useEffect(() => {
+    rappel.current = onTexte;
+  });
 
   useEffect(() => {
     const w = window as unknown as { SpeechRecognition?: Constructeur; webkitSpeechRecognition?: Constructeur };

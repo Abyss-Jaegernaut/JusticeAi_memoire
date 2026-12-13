@@ -10,7 +10,7 @@ function Choix<T extends string>({ valeur, options, onChange, nom }: { valeur: T
   return (
     <div className="onglets" role="radiogroup" aria-label={nom}>
       {options.map(([v, texte]) => (
-        <button key={v} type="button" role="radio" aria-checked={valeur === v} className="onglet" aria-selected={valeur === v} onClick={() => onChange(v)}>{texte}</button>
+        <button key={v} type="button" role="radio" aria-checked={valeur === v} className="onglet" onClick={() => onChange(v)}>{texte}</button>
       ))}
     </div>
   );

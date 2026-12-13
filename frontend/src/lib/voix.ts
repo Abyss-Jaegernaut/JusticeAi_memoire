@@ -184,7 +184,9 @@ export function useEnregistrement(onTexte: (texte: string) => void, actif: boole
   const annule = useRef(false);
   const minuteur = useRef(0);
   const rappel = useRef(onTexte);
-  rappel.current = onTexte;
+  useEffect(() => {
+    rappel.current = onTexte;
+  });
 
   useEffect(() => {
     setDispo(actif && typeof MediaRecorder !== "undefined" && Boolean(navigator.mediaDevices?.getUserMedia));
