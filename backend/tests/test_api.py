@@ -141,6 +141,28 @@ class ControleTests(SimpleTestCase):
         self.assertIs(corps['store'], False)
 
 
+@override_settings(IA_FOURNISSEUR='aucun')
+class AccueilTests(Base):
+    def explication(self, texte):
+        return self.poster(texte).json()['explication']
+
+    def test_la_salutation_suit_les_mots_ou_l_heure(self):
+        self.assertTrue(self.explication('Bonsoir').startswith('Bonsoir.'))
+        self.assertTrue(self.explication('Bonjour').startswith('Bonjour.'))
+        with mock.patch('apps.rag.composeur.heure_locale', return_value=21):
+            self.assertTrue(self.explication('Salut').startswith('Bonsoir.'))
+        with mock.patch('apps.rag.composeur.heure_locale', return_value=9):
+            self.assertTrue(self.explication('Salut').startswith('Bonjour.'))
+
+    def test_merci_et_accord_ne_saluent_pas(self):
+        merci = self.explication('Merci beaucoup')
+        self.assertTrue(merci.startswith('Avec plaisir.'))
+        self.assertNotIn('Bonjour', merci)
+        accord = self.explication("D'accord")
+        self.assertTrue(accord.startswith("D'accord."))
+        self.assertNotIn('Bonjour', accord)
+
+
 class ChaineTests(SimpleTestCase):
     class Faux:
         def __init__(self, nom, resultat):

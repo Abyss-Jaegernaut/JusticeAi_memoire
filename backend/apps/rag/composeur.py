@@ -1,5 +1,6 @@
 """Construit la réponse au format commun (cerveau/schema_reponse.json) à
 partir d'une fiche. Même logique que lib/rag/composeur.dart."""
+from datetime import datetime, timezone
 
 INTRO = {
     'moi': "D'après ce que vous décrivez :",
@@ -16,9 +17,10 @@ CONFIRMER = {
     'reconnue': 'Est-ce bien votre situation ?',
     'a_confirmer': "Est-ce l'une de ces situations ?",
 }
-ACCUEIL = (
-    "Bonjour. Posez votre question avec vos mots : travail, terrain, affaires, famille, violences. "
+ACCUEIL_SUITE = (
+    " Posez votre question avec vos mots : travail, terrain, affaires, famille, violences. "
     "En cas de danger immédiat, appelez la police ou le 1308.")
+ACCUEIL = "Bonjour." + ACCUEIL_SUITE
 SERVICES_PAR_DEFAUT = []
 
 
@@ -58,9 +60,27 @@ def hors_champ(cerveau, articles_proches):
     return r
 
 
-def accueil(cerveau):
+def heure_locale():
+    return datetime.now(timezone.utc).hour  # la Côte d'Ivoire est à l'heure UTC
+
+
+def accueil(cerveau, texte=''):
+    """Répond à « bonjour », « merci », « d'accord »… : on ne salue que si la personne a salué, selon l'heure ou ses mots."""
+    t = texte.lower()
+    if 'merci' in t:
+        phrase = "Avec plaisir. Si vous avez une autre question, posez-la avec vos mots."
+    else:
+        if 'bonsoir' in t:
+            salut = 'Bonsoir'
+        elif 'bonjour' in t:
+            salut = 'Bonjour'
+        elif any(m in t for m in ('salut', 'coucou', 'hello', 'hey')):
+            salut = 'Bonjour' if 5 <= heure_locale() < 18 else 'Bonsoir'
+        else:
+            salut = ''
+        phrase = (salut + '.' if salut else "D'accord.") + ACCUEIL_SUITE
     r = reponse_vide(cerveau, 'hors_champ')
-    r['explication'] = ACCUEIL
+    r['explication'] = phrase
     return r
 
 

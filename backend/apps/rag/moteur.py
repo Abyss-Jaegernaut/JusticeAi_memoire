@@ -86,7 +86,7 @@ class Moteur:
         if situation_id in self.cerveau.fiche:
             return composeur.composer(self.cerveau, situation_id, pour, reponses)
         if self.cerveau.regles.est_politesse(texte):
-            return composeur.accueil(self.cerveau)
+            return composeur.accueil(self.cerveau, texte)
         if refus:
             return self.sans_fiche(texte)
         articles, notes = self.chercher(texte)
