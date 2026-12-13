@@ -170,6 +170,11 @@ a { color: var(--lien); }
 .composeur textarea { overflow-y: hidden; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--bord-fort) transparent; }
 .composeur textarea::-webkit-scrollbar { width: 6px; }
 .composeur textarea::-webkit-scrollbar-thumb { background: var(--bord-fort); border-radius: 6px; }
+@media (max-width: 640px) {
+  .composeur-ligne { flex-wrap: wrap; }
+  .composeur-ligne:has(textarea[data-multi="1"]) textarea { order: -1; flex: 1 1 100%; }
+  .composeur-ligne:has(textarea[data-multi="1"]) .plus-zone { margin-right: auto; }
+}
 .rond { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--bord); background: var(--verre); display: grid; place-items: center; color: var(--texte); }
 .rond:hover:not(:disabled) { background: var(--verre-fort); border-color: var(--bord-fort); }
 .rond:disabled { opacity: .45; cursor: not-allowed; }

@@ -140,6 +140,10 @@ export default function Chat() {
     el.style.height = "auto";
     el.style.height = `${Math.min(el.scrollHeight, HAUTEUR_MAX)}px`;
     el.style.overflowY = el.scrollHeight > HAUTEUR_MAX ? "auto" : "hidden";
+    // Sur téléphone, dès que le texte passe sur plusieurs lignes il prend toute la largeur et les boutons descendent
+    // (le mode ne se défait que quand la barre est vidée, pour éviter tout va-et-vient pendant la frappe).
+    if (!el.value) el.dataset.multi = "0";
+    else if (el.scrollHeight > 44) el.dataset.multi = "1";
   }
 
   // Quelle que soit l'origine du texte (frappe, exemple touché, dictée, brouillon repris), la barre se redimensionne.
