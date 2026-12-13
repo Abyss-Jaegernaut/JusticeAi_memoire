@@ -243,8 +243,8 @@ def candidats(service, texte, requetes, deja):
     vus, sortie = set(), []
     for i in ordre:
         a = service.cerveau.article.get(i)
-        if a is None:
-            continue
+        if a is None or 'PARTIE NON OFFICIELLE' in a['texte']:
+            continue  # morceau de Journal officiel mal découpé (annonces de particuliers) : jamais proposé comme source
         empreinte = _norm(a['texte'])[:300]
         if empreinte in vus:  # copie du même article dans un autre fichier
             continue

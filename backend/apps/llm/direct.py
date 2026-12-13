@@ -42,7 +42,8 @@ CONSIGNES_DIRECT = (
     "(un article = un numéro, dans l'ordre d'apparition, avec un extrait copié MOT POUR MOT dans l'article, 30 mots "
     "au plus). Relis TOUS les articles fournis : chaque fois que l'un d'eux éclaire un point de ta réponse, "
     "cite-le. Ils viennent d'une recherche automatique : n'utilise que ceux qui visent bien la situation (même "
-    "type de contrat, de société, de public) et ignore les autres.\n"
+    "type de contrat, de société, de public) et ignore les autres. Si aucun ne vise bien la situation, n'en cite aucun et réponds avec tes connaissances. "
+    "Ne parle jamais d'« articles fournis » ni de « textes fournis » dans ta réponse : la personne ne les voit pas, dis « la loi ».\n"
     "3. Pour ce qui ne vient pas d'un article fourni, réponds avec tes connaissances générales, sans marqueur. "
     "Ne donne jamais un numéro d'article, une date de loi, un délai, un montant ou un taux que tu n'as pas lu dans "
     "les articles fournis, sauf si tu en es certain ; en cas de doute, écris par exemple « un délai est prévu, à "
@@ -70,7 +71,7 @@ CONSIGNES_DIRECT = (
 CONSIGNE_VOCALE = (
     "\n8. MODE VOCAL (cette règle remplace la règle 6) : ta réponse sera LUE À VOIX HAUTE. 70 mots au plus, "
     "en 3 phrases courtes : la réponse d'abord, puis l'étape utile. Ni liste, ni gras, ni titre. "
-    "Cite quand même l'article qui fonde ta réponse : marqueur [1] dans le texte et entrée dans « sources » (règle 2).")
+    "Cite quand même l'article qui fonde ta réponse, s'il en existe un qui vise bien la situation : marqueur [1] dans le texte et entrée dans « sources » (règle 2).")
 
 SCHEMA_DIRECT = {
     'type': 'object',
@@ -218,6 +219,8 @@ def valider(sortie, permis, recit=''):
         if source not in ordre:
             ordre.append(source)
     sources = ordre[:SOURCES_MAX]
+    # Un marqueur qui renverrait à une source écartée (au-delà de SOURCES_MAX) est retiré.
+    texte = re.sub(r'\[(\d+)\]', lambda m: m.group(0) if int(m.group(1)) <= len(sources) else '', texte)
     texte = re.sub(r'[ \t]{2,}', ' ', texte)
     texte = re.sub(r'[ \t]+([.,])', r'\1', texte)
     texte = remettre_les_puces(texte)
@@ -240,8 +243,8 @@ def hors_sujet(sortie):
     return isinstance(sortie, dict) and sortie.get('hors_sujet') is True
 
 
-RAPPEL_SOURCES = ("\n\nRappel : ta réponse doit s'appuyer sur au moins un des articles ci-dessus. Place son identifiant exact "
-                  "dans « sources » et le marqueur [1] dans le texte.")
+RAPPEL_SOURCES = ("\n\nRappel : relis les articles ci-dessus. Si l'un d'eux vise vraiment la situation, place son identifiant exact "
+                  "dans « sources » et le marqueur [1] dans le texte ; si aucun ne la vise, réponds sans source.")
 
 
 def repondre_direct(service, texte, pour, base, historique=(), vocal=False):

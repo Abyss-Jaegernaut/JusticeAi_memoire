@@ -160,6 +160,23 @@ class OutilsDirectTests(SimpleTestCase):
         self.assertEqual(ok['texte'], 'Un puis deux [1].')
         self.assertEqual([s['id'] for s in ok['sources']], ['a1'])
 
+    def test_morceau_d_annonces_du_journal_officiel_jamais_propose(self):
+        service.cache_clear()
+        i = 'pc-decret-2019-118-formation-professionnelle-par-apprentis-e3c005#b2-article-6'
+        self.assertIn('PARTIE NON OFFICIELLE', service().cerveau.article[i]['texte'])
+        sortie = direct.candidats(service(), 'créer une association récépissé préfecture', [], [i])
+        self.assertNotIn(i, sortie)
+
+    def test_marqueur_au_dela_des_sources_gardees_retire(self):
+        permis = {'a%d' % i: {'reference': 'Article %d' % i, 'texte': 'Texte %d.' % i} for i in range(1, 8)}
+        sortie = {'reponse': ' '.join('Point [%d].' % i for i in range(1, 8)),
+                  'sources': [{'id': 'a%d' % i, 'extrait': ''} for i in range(1, 8)]}
+        ok = direct.valider(sortie, permis)
+        self.assertEqual(len(ok['sources']), direct.SOURCES_MAX)
+        self.assertNotIn('[6]', ok['texte'])
+        self.assertNotIn('[7]', ok['texte'])
+        self.assertIn('[5]', ok['texte'])
+
     def test_marqueur_avec_identifiant_converti_en_numero(self):
         sortie = {'reponse': "Le stage n'est pas rémunéré [a1].", 'sources': []}
         ok = direct.valider(sortie, self.PERMIS)
