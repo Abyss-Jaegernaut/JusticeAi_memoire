@@ -4,15 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { niveauVoix } from "@/lib/voix";
 
-// Assistant de Justice AI : un petit personnage 3D, dessiné ici même (aucun fichier de modèle).
-// Quatre états : repos, écoute (il penche la tête, le niveau du micro fait vibrer son antenne),
-// réflexion (il regarde en l'air, son antenne pulse), parole (sa bouche suit le volume de la voix).
+// Libra, l'assistant de Justice AI : un petit personnage 3D, dessiné ici même (aucun fichier de modèle).
+// Son emblème est la balance de la justice (Thémis, Astrée, Libra) et son antenne est la plume de Maât.
+// Quatre états : repos, écoute (il penche la tête, le niveau du micro fait vibrer sa plume),
+// réflexion (il regarde en l'air et pèse, le fléau oscille), parole (sa bouche suit le volume de la voix).
 export type EtatMascotte = "repos" | "ecoute" | "reflexion" | "parole";
 
 const CREME = 0xf6f1e8;
 const NUIT = 0x101826;
 const ORANGE = 0xf08a5d;
-const MARINE = 0x1c2b4a;
+const OR = 0xe2b04a;
+const PLUME = 0xfff1dc;
 const LUEUR = 0xffe3bf;
 
 function approcher(valeur: number, cible: number, k: number) {
@@ -110,22 +112,54 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       perso.add(j);
     }
 
-    // Petit rabat d'avocat sous le visage.
-    const marine = mat(new THREE.MeshPhysicalMaterial({ color: MARINE, roughness: 0.5, clearcoat: 0.3 }));
-    for (const s of [-1, 1]) {
-      const r = new THREE.Mesh(geo(new THREE.BoxGeometry(0.13, 0.34, 0.05)), marine);
-      r.position.set(0.075 * s, -0.55, 0.88);
-      r.rotation.z = -0.1 * s;
-      perso.add(r);
-    }
+    // Emblème : une petite balance dorée sur la poitrine. Le fléau penche selon l'état,
+    // les plateaux restent à l'horizontale.
+    const or = mat(new THREE.MeshStandardMaterial({ color: OR, emissive: OR, emissiveIntensity: 0.22, roughness: 0.35, metalness: 0.35 }));
+    const balance = new THREE.Group();
+    balance.position.set(0, -0.6, 0.86);
+    balance.rotation.x = 0.38;
+    balance.scale.setScalar(1.3);
+    perso.add(balance);
+    const pied = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.024, 0.03, 0.4, 12)), or);
+    pied.position.y = -0.04;
+    const socle = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.1, 0.12, 0.03, 24)), or);
+    socle.position.y = -0.25;
+    const axe = new THREE.Mesh(geo(new THREE.SphereGeometry(0.045, 16, 12)), or);
+    axe.position.y = 0.17;
+    balance.add(pied, socle, axe);
+    const fleau = new THREE.Group();
+    fleau.position.y = 0.17;
+    const barre = new THREE.Mesh(geo(new THREE.BoxGeometry(0.62, 0.028, 0.03)), or);
+    fleau.add(barre);
+    const cuvette = geo(new THREE.SphereGeometry(0.1, 24, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2));
+    const fil = geo(new THREE.CylinderGeometry(0.004, 0.004, 0.2, 6));
+    const plateaux = [-1, 1].map((s) => {
+      const p = new THREE.Group();
+      p.position.set(0.3 * s, 0, 0);
+      const l = new THREE.Mesh(fil, or);
+      l.position.y = -0.1;
+      const c = new THREE.Mesh(cuvette, or);
+      c.position.y = -0.2;
+      p.add(l, c);
+      fleau.add(p);
+      return p;
+    });
+    balance.add(fleau);
 
-    // Antenne : sa lueur dit ce qu'il fait.
-    const tige = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.03, 0.03, 0.3, 16)), peau);
-    tige.position.set(0, 1.2, 0);
+    // Antenne : la plume de Maât, sa lueur dit ce qu'il fait.
+    const tige = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.026, 0.03, 0.26, 16)), peau);
+    tige.position.set(0, 1.18, 0);
     perso.add(tige);
-    const matBoule = mat(new THREE.MeshStandardMaterial({ color: ORANGE, emissive: ORANGE, emissiveIntensity: 0.6, roughness: 0.4 }));
-    const boule = new THREE.Mesh(geo(new THREE.SphereGeometry(0.1, 24, 16)), matBoule);
-    boule.position.set(0, 1.4, 0);
+    const matBoule = mat(new THREE.MeshStandardMaterial({ color: PLUME, emissive: ORANGE, emissiveIntensity: 0.6, roughness: 0.5 }));
+    const boule = new THREE.Group();
+    boule.position.set(0, 1.34, 0);
+    boule.rotation.z = -0.28;
+    const barbes = new THREE.Mesh(geo(new THREE.SphereGeometry(1, 24, 16)), matBoule);
+    barbes.scale.set(0.14, 0.3, 0.035);
+    barbes.position.y = 0.2;
+    const rachis = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.01, 0.01, 0.6, 6)), matBoule);
+    rachis.position.y = 0.2;
+    boule.add(barbes, rachis);
     perso.add(boule);
 
     // Bras : pivot à l'épaule.
@@ -166,7 +200,7 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
     const amp = calme ? 0.25 : 1;
     const debut = performance.now();
     let dernier = debut;
-    const s = { tilt: 0, lx: 0, ly: 0, yeux: 1, lueur: 0.6, penche: 0, niveau: 0 };
+    const s = { tilt: 0, lx: 0, ly: 0, yeux: 1, lueur: 0.6, penche: 0, niveau: 0, fleau: 0 };
     let prochainClin = 2.5;
     let debutClin = -1;
 
@@ -189,6 +223,13 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       s.lueur = approcher(s.lueur, lueurC, k * 1.5);
       s.penche = approcher(s.penche, penche, k);
       s.niveau = approcher(s.niveau, e === "parole" ? niveauVoix.valeur : 0, dt * 18);
+      let fleauC = Math.sin(t * 0.9) * 0.05 * amp;
+      if (e === "ecoute") fleauC = 0.12 + niveauVoix.valeur * 0.3;
+      else if (e === "reflexion") fleauC = Math.sin(t * 2.4) * 0.3 * amp;
+      else if (e === "parole") fleauC = Math.sin(t * 3.2) * (0.05 + niveauVoix.valeur * 0.18) * amp;
+      s.fleau = approcher(s.fleau, fleauC, dt * 10);
+      fleau.rotation.z = s.fleau;
+      for (const p of plateaux) p.rotation.z = -s.fleau;
 
       perso.position.y = Math.sin(t * 1.7) * 0.06 * amp;
       perso.rotation.z = s.tilt + Math.sin(t * 0.8) * 0.02 * amp;
@@ -232,7 +273,7 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
   }, []);
 
   return (
-    <div ref={boite} className={`mascotte ${className}`} role="img" aria-label="Assistant Justice AI" data-etat={etat}>
+    <div ref={boite} className={`mascotte ${className}`} role="img" aria-label="Libra, assistant Justice AI" data-etat={etat}>
       {sansWebgl && <div className="orbe" aria-hidden="true" />}
     </div>
   );
