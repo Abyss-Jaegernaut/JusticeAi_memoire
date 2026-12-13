@@ -6,8 +6,8 @@ import { niveauVoix } from "@/lib/voix";
 
 // Libra, l'assistant de Justice AI : un petit personnage 3D, dessiné ici même (aucun fichier de modèle).
 // Son emblème est la balance de la justice (Thémis, Astrée, Libra) et sa plume dorée est celle de Maât.
-// Quatre états : repos, écoute (il penche la tête, le niveau du micro fait vibrer sa plume et ses écouteurs),
-// réflexion (il regarde en l'air et pèse, le fléau oscille), parole (sa bouche suit le volume de la voix).
+// Quatre états : repos, écoute (il penche la tête, ses écouteurs grandissent et deux mains se posent derrière, en coupe, pour mieux entendre),
+// réflexion (il regarde en l'air, se balance et pèse, le fléau oscille), parole (tout le corps suit la voix : buste, tête, plume et fléau ; seule la bouche en suit le volume).
 // Dès qu'il travaille, un anneau doré tourne autour de lui.
 // « compris » : un bref hochement de tête, les yeux plus ouverts, la balance se remet à l'équilibre.
 export type EtatMascotte = "repos" | "ecoute" | "compris" | "reflexion" | "parole";
@@ -208,6 +208,31 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       return g;
     });
 
+    // Mains : elles apparaissent derrière les écouteurs quand Libra écoute, en coupe, comme pour mieux entendre.
+    const doigt = geo(new THREE.CapsuleGeometry(0.048, 0.14, 6, 12));
+    const paume = geo(new THREE.SphereGeometry(0.2, 24, 18));
+    const mains = [-1, 1].map((sg) => {
+      const m = new THREE.Group();
+      const p = new THREE.Mesh(paume, peau);
+      p.scale.set(0.5, 1.15, 0.85);
+      m.add(p);
+      for (let i = 0; i < 3; i++) {
+        const d = new THREE.Mesh(doigt, peau);
+        d.position.set(0.02 * sg, 0.31 + (i === 1 ? 0.035 : 0), (i - 1) * 0.1);
+        d.rotation.x = (i - 1) * 0.16;
+        d.rotation.z = -0.14 * sg;
+        m.add(d);
+      }
+      const pouce = new THREE.Mesh(doigt, peau);
+      pouce.position.set(-0.02 * sg, -0.02, 0.2);
+      pouce.rotation.x = 1.15;
+      m.add(pouce);
+      m.visible = false;
+      m.scale.setScalar(0.001);
+      perso.add(m);
+      return m;
+    });
+
     // Antenne : un fil sombre et la plume de Maât, dorée. Sa lueur dit ce qu'il fait.
     const sombre = mat(new THREE.MeshStandardMaterial({ color: TIGE, roughness: 0.4, metalness: 0.2 }));
     const base = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.075, 0.095, 0.06, 20)), sombre);
@@ -276,7 +301,8 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
     const amp = calme ? 0.25 : 1;
     const debut = performance.now();
     let dernier = debut;
-    const s = { tilt: 0, lx: 0, ly: 0, yeux: 1, lueur: 0.6, penche: 0, niveau: 0, fleau: 0, orbite: 0 };
+    const s = { tilt: 0, lx: 0, ly: 0, yeux: 1, lueur: 0.6, penche: 0, niveau: 0, fleau: 0, orbite: 0, oreille: 0, mains: 0, niv: 0, parle: 0, refl: 0 };
+    let angleOrbite = 0;
     let prochainClin = 2.5;
     let debutClin = -1;
 
@@ -299,7 +325,13 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       s.yeux = approcher(s.yeux, yeuxC, k);
       s.lueur = approcher(s.lueur, lueurC, k * 1.5);
       s.penche = approcher(s.penche, penche, k);
-      s.niveau = approcher(s.niveau, e === "parole" ? niveauVoix.valeur : 0, dt * 18);
+      // Le volume est lissé : il suit la voix sans trembler.
+      s.niveau = approcher(s.niveau, e === "parole" ? niveauVoix.valeur : 0, dt * (niveauVoix.valeur > s.niveau ? 9 : 4));
+      s.niv = approcher(s.niv, e === "ecoute" ? niveauVoix.valeur : 0, dt * (niveauVoix.valeur > s.niv ? 9 : 4));
+      s.oreille = approcher(s.oreille, e === "ecoute" ? 1 : 0, dt * 4);
+      s.mains = approcher(s.mains, e === "ecoute" ? 1 : 0, dt * 3.5);
+      s.parle = approcher(s.parle, e === "parole" ? 1 : 0, dt * 3.5);
+      s.refl = approcher(s.refl, e === "reflexion" ? 1 : 0, dt * 3);
       s.orbite = approcher(s.orbite, e === "repos" ? 0 : 1, dt * 3);
 
       let fleauC = Math.sin(t * 0.9) * 0.05 * amp;
@@ -311,10 +343,21 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       fleau.rotation.z = s.fleau;
       for (const p of plateaux) p.rotation.z = -s.fleau;
 
-      perso.position.y = Math.sin(t * 1.7) * 0.06 * amp;
-      perso.rotation.z = s.tilt + Math.sin(t * 0.8) * 0.02 * amp;
-      perso.rotation.y = s.lx * 0.35 + Math.sin(t * 0.5) * 0.08 * amp;
-      perso.rotation.x = -s.penche + s.ly * -0.12 + (e === "compris" ? Math.sin(t * 9) * 0.1 * amp : 0);
+      // Parole : tout le corps vit (rebond, balancement, hochements). Réflexion : il se balance lentement. Écoute : il se penche vers le son.
+      perso.position.y = Math.sin(t * 1.7) * 0.06 * amp
+        + s.parle * (Math.abs(Math.sin(t * 3.3)) * 0.05 + s.niveau * 0.07) * amp
+        + s.refl * Math.sin(t * 2.1) * 0.03 * amp
+        + s.oreille * s.niv * 0.04 * amp;
+      perso.rotation.z = s.tilt + Math.sin(t * 0.8) * 0.02 * amp
+        + s.parle * Math.sin(t * 2.2) * 0.06 * amp
+        + s.refl * Math.sin(t * 1.15) * 0.07 * amp;
+      perso.rotation.y = s.lx * 0.35 + Math.sin(t * 0.5) * 0.08 * amp
+        + s.parle * Math.sin(t * 1.45) * 0.2 * amp
+        + s.refl * Math.sin(t * 0.85) * 0.22 * amp
+        + s.oreille * Math.sin(t * 1.3) * 0.05 * amp;
+      perso.rotation.x = -s.penche + s.ly * -0.12 + (e === "compris" ? Math.sin(t * 9) * 0.1 * amp : 0)
+        + s.parle * (-s.niveau * 0.12 + Math.sin(t * 2.9) * 0.04) * amp;
+      corps.scale.set(1 + s.niveau * 0.025, 1.02 - s.niveau * 0.02 + s.niv * 0.015, 1 + s.niveau * 0.025);
       ombre.scale.setScalar(1.1 - perso.position.y * 1.2);
 
       if (t > prochainClin && debutClin < 0) { debutClin = t; prochainClin = t + 2.5 + Math.random() * 3; }
@@ -328,21 +371,32 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       yeux.position.x = s.lx * 0.05;
       yeux.position.y = 0.45 + s.ly * 0.04;
 
-      const ouvert = s.niveau > 0.05;
+      const ouvert = s.niveau > (bouche.visible ? 0.03 : 0.08);
       sourire.visible = !ouvert;
       bouche.visible = ouvert;
       bouche.scale.set(1 + s.niveau * 0.5, 0.12 + s.niveau * 1.4, 0.35);
 
       matBoule.emissiveIntensity = s.lueur;
       boule.scale.setScalar(1 + (e === "reflexion" ? 0.1 * Math.sin(t * 8) : 0) + s.niveau * 0.2);
-      boule.rotation.z = -0.32 + Math.sin(t * 1.5) * 0.05 * amp + (e === "ecoute" ? niveauVoix.valeur * 0.2 : 0);
-      const pouls = 1 + (e === "parole" ? s.niveau : e === "ecoute" ? niveauVoix.valeur : 0) * 0.18;
-      for (const g of ecouteurs) g.scale.setScalar(pouls);
+      boule.rotation.z = -0.32 + Math.sin(t * 1.5) * 0.05 * amp + s.niv * 0.2 + s.parle * Math.sin(t * 5.5) * (0.05 + s.niveau * 0.12) * amp;
+      // Écoute : les écouteurs grandissent et s'écartent un peu, puis battent doucement avec le son. En parole ils restent calmes.
+      const pouls = 1 + s.oreille * (0.5 + s.niv * 0.14);
+      ecouteurs.forEach((g, i) => { g.scale.setScalar(pouls); g.position.x = (i === 0 ? -1 : 1) * 0.96 * (1 + s.oreille * 0.07); });
+      const pop = s.mains < 1 ? s.mains + Math.sin(Math.PI * s.mains) * 0.18 : 1;
+      mains.forEach((m, i) => {
+        const sg = i === 0 ? -1 : 1;
+        m.visible = s.mains > 0.02;
+        m.scale.setScalar(Math.max(0.001, pop));
+        m.position.set(sg * (1.3 + s.oreille * 0.06), 0.2 + Math.sin(t * 2 + i) * 0.012 * amp, 0.04);
+        m.rotation.y = sg * (0.75 + Math.sin(t * 2.2 + i) * 0.05 * amp + s.niv * 0.22);
+        m.rotation.z = -sg * 0.1;
+      });
 
       dore.opacity = s.orbite * 0.85;
       matSol.opacity = s.orbite * 0.5;
       matEtoile.opacity = 0.35 + s.orbite * 0.65;
-      orbite.rotation.y = t * 0.6 * amp;
+      angleOrbite += dt * (0.6 + s.refl * 2 + s.parle * 0.5) * amp;
+      orbite.rotation.y = angleOrbite;
       sol.scale.setScalar(1 + 0.06 * Math.sin(t * 2.2) * amp);
       etoiles.forEach((m, i) => m.scale.setScalar(m.userData.r * (0.7 + 0.3 * Math.sin(t * 2.4 + i * 1.7) * amp)));
 
