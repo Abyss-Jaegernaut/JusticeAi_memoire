@@ -244,6 +244,7 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
 
   return (
     <div ref={racine} className="live-ecran" role="dialog" aria-modal="true" aria-labelledby="live-titre" data-etat={etat} data-fil={dit || affichee ? "oui" : "non"}>
+<div className="live-ciel" aria-hidden="true"><i /></div>
       <header className="live-haut">
         <span className="live-badge"><i aria-hidden="true" />Live</span>
         {etat !== "indisponible" && etat !== "verification" && (

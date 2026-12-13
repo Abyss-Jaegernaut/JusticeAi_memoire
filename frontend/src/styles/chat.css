@@ -6,7 +6,7 @@
 @font-face { font-family: 'NotoSerif'; font-weight: 400; font-display: swap; src: url('/fonts/NotoSerif-Regular.ttf') format('truetype'); }
 @font-face { font-family: 'NotoSerif'; font-weight: 600; font-display: swap; src: url('/fonts/NotoSerif-SemiBold.ttf') format('truetype'); }
 
-:root, [data-theme="dark"] {
+:root, [data-theme="dark"], .live-ecran {
   /* Eau de nuit : voile et verre calibres comme dans VBG, pour que le texte reste lisible sur la video. */
   --voile: linear-gradient(180deg, rgba(14, 18, 23, .50) 0%, rgba(14, 18, 23, .30) 35%, rgba(14, 18, 23, .30) 65%, rgba(14, 18, 23, .55) 100%);
   --verre: rgba(16, 22, 31, .69);
@@ -609,8 +609,33 @@ mark { background: rgba(255, 213, 79, .35); color: inherit; border-radius: 3px; 
 
 /* ---- Live : écran dédié à la conversation à voix haute ---- */
 .live-ecran { --n: 0; --or: #f0b030; position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; padding: max(14px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom)); color: var(--texte); overflow: hidden; animation: apparition .25s ease;
-  background: radial-gradient(110% 70% at 50% 36%, rgba(240, 176, 48, .16), transparent 62%), #070b13; }
-[data-theme="light"] .live-ecran { background: radial-gradient(110% 70% at 50% 36%, rgba(240, 176, 48, .24), transparent 62%), #f8f5ee; }
+  background: radial-gradient(110% 70% at 50% 36%, rgba(240, 176, 48, .16), transparent 62%),
+    radial-gradient(60% 45% at 14% 12%, rgba(98, 84, 214, .22), transparent 70%),
+    radial-gradient(55% 40% at 88% 78%, rgba(36, 112, 206, .18), transparent 70%),
+    linear-gradient(180deg, #040712 0%, #0a1230 58%, #17163a 100%); color-scheme: dark; }
+
+/* Ciel étoilé : trois couches d'étoiles qui scintillent à des rythmes différents, et une étoile filante de temps en temps. */
+.live-ciel { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.live-ciel::before, .live-ciel::after { content: ""; position: absolute; inset: 0; }
+.live-ciel { background-image:
+    radial-gradient(1px 1px at 12px 34px, #fff 55%, transparent), radial-gradient(1.2px 1.2px at 96px 150px, #dfe8ff 55%, transparent),
+    radial-gradient(1px 1px at 170px 70px, #fff 55%, transparent), radial-gradient(1.3px 1.3px at 40px 190px, #fff 55%, transparent),
+    radial-gradient(1px 1px at 140px 20px, #cfd8ff 55%, transparent), radial-gradient(1px 1px at 200px 120px, #fff 55%, transparent);
+  background-size: 220px 220px; animation: ciel-scintille 5s ease-in-out infinite; }
+.live-ciel::before { background-image:
+    radial-gradient(1.6px 1.6px at 60px 80px, #ffeec2 55%, transparent), radial-gradient(1.3px 1.3px at 250px 200px, #fff 55%, transparent),
+    radial-gradient(1.8px 1.8px at 300px 40px, #ffe3a0 55%, transparent), radial-gradient(1.4px 1.4px at 150px 300px, #fff 55%, transparent),
+    radial-gradient(1.2px 1.2px at 320px 260px, #d7e1ff 55%, transparent);
+  background-size: 340px 340px; animation: ciel-scintille 7.5s ease-in-out -2s infinite; }
+.live-ciel::after { background-image:
+    radial-gradient(2.4px 2.4px at 120px 220px, #fff 30%, rgba(255, 255, 255, .25) 60%, transparent), radial-gradient(2px 2px at 380px 90px, #fff 30%, rgba(255, 240, 200, .25) 60%, transparent),
+    radial-gradient(2.2px 2.2px at 260px 400px, #fff 30%, rgba(200, 215, 255, .25) 60%, transparent);
+  background-size: 470px 470px; animation: ciel-scintille 10s ease-in-out -5s infinite; }
+.live-ciel i { position: absolute; top: 12%; left: 70%; width: 120px; height: 1.5px; border-radius: 2px; opacity: 0; transform: rotate(-32deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .95)); animation: ciel-filante 13s ease-in 3s infinite; }
+@keyframes ciel-scintille { 0%, 100% { opacity: .95; } 50% { opacity: .35; } }
+@keyframes ciel-filante { 0%, 88% { opacity: 0; transform: translate(0, 0) rotate(-32deg); } 90% { opacity: 1; } 100% { opacity: 0; transform: translate(-260px, 165px) rotate(-32deg); } }
+@media (prefers-reduced-motion: reduce) { .live-ciel, .live-ciel::before, .live-ciel::after, .live-ciel i { animation: none !important; } .live-ciel i { display: none; } }
 .live-haut { width: 100%; max-width: 780px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .live-badge { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px 0 12px; border-radius: 999px; border: 1px solid var(--bord); background: var(--verre); font-size: 13.5px; font-weight: 600; }
 .live-badge i { width: 8px; height: 8px; border-radius: 50%; background: #e0524a; box-shadow: 0 0 0 0 rgba(224, 82, 74, .6); animation: live-point 1.8s ease-out infinite; }
@@ -700,7 +725,6 @@ mark { background: rgba(255, 213, 79, .35); color: inherit; border-radius: 3px; 
 .live-libra-dit { white-space: pre-line; justify-self: stretch; padding: 14px 18px 16px; border-radius: 22px; background: linear-gradient(180deg, rgba(240, 176, 48, .11), rgba(240, 176, 48, .03)), var(--verre); border: 1px solid rgba(240, 176, 48, .3); box-shadow: 0 10px 34px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .07); font-family: 'NotoSerif', Georgia, serif; font-size: 16px; line-height: 1.6; text-align: left; }
 .live-libra-dit small { display: flex; align-items: center; gap: 8px; color: var(--or); }
 .live-libra-dit small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--or); box-shadow: 0 0 10px var(--or); }
-[data-theme="light"] .live-libra-dit { box-shadow: 0 8px 24px rgba(120, 90, 20, .14), inset 0 1px 0 rgba(255, 255, 255, .6); }
 
 .live-bas { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 10px; }
 .live-main { position: relative; width: 76px; height: 76px; border-radius: 50%; border: 0; display: grid; place-items: center; color: #1b1405; background: linear-gradient(135deg, #ffd479, #f0a83a); box-shadow: 0 10px 32px rgba(240, 168, 58, .45), inset 0 1px 0 rgba(255, 255, 255, .55); transition: transform .15s; }
