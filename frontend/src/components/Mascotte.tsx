@@ -208,6 +208,8 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       return g;
     });
 
+    // Position de la main quand elle caresse le menton (à ajuster à l'œil).
+    const MENTON = { x: -0.02, y: -0.24, z: 1.02, rx: -0.2, ry: 2.7, rz: 0.5 };
     // Main : une seule, en coupe derrière l'oreille (paume vers l'avant, doigts recourbés), comme pour mieux entendre.
     const doigt = geo(new THREE.CapsuleGeometry(0.046, 0.1, 6, 12));
     const mainEcoute = new THREE.Group();
@@ -315,7 +317,7 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
     const amp = calme ? 0.25 : 1;
     const debut = performance.now();
     let dernier = debut;
-    const s = { tilt: 0, lx: 0, ly: 0, yeux: 1, lueur: 0.6, penche: 0, niveau: 0, fleau: 0, orbite: 0, oreille: 0, mains: 0, niv: 0, parle: 0, refl: 0 };
+    const s = { tilt: 0, lx: 0, ly: 0, yeux: 1, lueur: 0.6, penche: 0, niveau: 0, fleau: 0, orbite: 0, oreille: 0, mains: 0, niv: 0, parle: 0, refl: 0, menton: 0 };
     let angleOrbite = 0;
     let prochainClin = 2.5;
     let debutClin = -1;
@@ -346,6 +348,7 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       s.mains = approcher(s.mains, e === "ecoute" ? 1 : 0, dt * 3.5);
       s.parle = approcher(s.parle, e === "parole" ? 1 : 0, dt * 3.5);
       s.refl = approcher(s.refl, e === "reflexion" ? 1 : 0, dt * 3);
+      s.menton = approcher(s.menton, e === "reflexion" ? 1 : 0, dt * 3);
       s.orbite = approcher(s.orbite, e === "repos" ? 0 : 1, dt * 3);
 
       let fleauC = Math.sin(t * 0.9) * 0.05 * amp;
@@ -396,15 +399,29 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       // Écoute : les écouteurs grandissent et s'écartent un peu, puis battent doucement avec le son. En parole ils restent calmes.
       const pouls = 1 + s.oreille * (0.5 + s.niv * 0.14);
       ecouteurs.forEach((g, i) => { g.scale.setScalar(pouls); g.position.x = (i === 0 ? -1 : 1) * 0.96 * (1 + s.oreille * 0.07); });
-      const pop = s.mains < 1 ? s.mains + Math.sin(Math.PI * s.mains) * 0.18 : 1;
-      const leve = 1 - Math.min(1, s.mains);
-      mainEcoute.visible = s.mains > 0.02;
-      mainEcoute.scale.setScalar(Math.max(0.001, pop * 1.25));
-      mainEcoute.position.set(1.3 + leve * 0.5 + s.oreille * 0.05, 0.24 - leve * 0.5 + Math.sin(t * 2) * 0.012 * amp, 0.3);
-      mainEcoute.rotation.set(0.05 + leve * 0.5, -0.75 - s.niv * 0.1 + Math.sin(t * 2.2) * 0.04 * amp, -0.1 - leve * 0.3);
-      // Les doigts se referment un peu avec le son, comme pour mieux le capter.
+      // La même main sert à deux gestes : en coupe derrière l'oreille (écoute), ou qui caresse le menton (réflexion).
+      const presence = Math.min(1, s.mains + s.menton);
+      const pop = presence < 1 ? presence + Math.sin(Math.PI * presence) * 0.18 : 1;
+      const leve = 1 - presence;
+      const m = s.mains + s.menton > 0.001 ? s.menton / (s.mains + s.menton) : 0;
+      const mix = (a: number, b: number) => a + (b - a) * m;
+      const caresse = Math.sin(t * 2.4) * amp;
+      mainEcoute.visible = presence > 0.02;
+      mainEcoute.scale.setScalar(Math.max(0.001, pop * mix(1.25, 1.0)));
+      mainEcoute.position.set(
+        mix(1.3 + leve * 0.5 + s.oreille * 0.05, MENTON.x + leve * 0.45 + caresse * 0.07),
+        mix(0.24 - leve * 0.5 + Math.sin(t * 2) * 0.012 * amp, MENTON.y - leve * 0.55 + caresse * 0.015),
+        mix(0.3, MENTON.z));
+      mainEcoute.rotation.set(
+        mix(0.05 + leve * 0.5, MENTON.rx + caresse * 0.04),
+        mix(-0.75 - s.niv * 0.1 + Math.sin(t * 2.2) * 0.04 * amp, MENTON.ry),
+        mix(-0.1 - leve * 0.3, MENTON.rz + caresse * 0.05));
+      // Les doigts se referment un peu avec le son (écoute) ; au menton ils forment un poing lâche.
       const serre = 1 + s.niv * 0.3 + Math.sin(t * 3) * 0.05 * amp;
-      doigts.forEach((f, i) => { f.base.rotation.x = (0.5 + i * 0.03) * serre; f.bout.rotation.x = 0.95 * serre; });
+      doigts.forEach((f, i) => {
+        f.base.rotation.x = mix((0.5 + i * 0.03) * serre, 1.0 + i * 0.04);
+        f.bout.rotation.x = mix(0.95 * serre, 1.2);
+      });
       dore.opacity = s.orbite * 0.85;
       matSol.opacity = s.orbite * 0.5;
       matEtoile.opacity = 0.35 + s.orbite * 0.65;
