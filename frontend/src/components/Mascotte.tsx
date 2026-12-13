@@ -6,7 +6,7 @@ import { niveauVoix } from "@/lib/voix";
 
 // Libra, l'assistant de Justice AI : un petit personnage 3D, dessiné ici même (aucun fichier de modèle).
 // Son emblème est la balance de la justice (Thémis, Astrée, Libra) et sa plume dorée est celle de Maât.
-// Quatre états : repos, écoute (il penche la tête, ses écouteurs grandissent et deux mains se posent derrière, en coupe, pour mieux entendre),
+// Quatre états : repos, écoute (il penche la tête, ses écouteurs grandissent et une main se met en coupe derrière l'oreille pour mieux entendre),
 // réflexion (il regarde en l'air, se balance et pèse, le fléau oscille), parole (tout le corps suit la voix : buste, tête, plume et fléau ; seule la bouche en suit le volume).
 // Dès qu'il travaille, un anneau doré tourne autour de lui.
 // « compris » : un bref hochement de tête, les yeux plus ouverts, la balance se remet à l'équilibre.
@@ -208,30 +208,44 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       return g;
     });
 
-    // Mains : elles apparaissent derrière les écouteurs quand Libra écoute, en coupe, comme pour mieux entendre.
-    const doigt = geo(new THREE.CapsuleGeometry(0.048, 0.14, 6, 12));
-    const paume = geo(new THREE.SphereGeometry(0.2, 24, 18));
-    const mains = [-1, 1].map((sg) => {
-      const m = new THREE.Group();
-      const p = new THREE.Mesh(paume, peau);
-      p.scale.set(0.5, 1.15, 0.85);
-      m.add(p);
-      for (let i = 0; i < 3; i++) {
-        const d = new THREE.Mesh(doigt, peau);
-        d.position.set(0.02 * sg, 0.31 + (i === 1 ? 0.035 : 0), (i - 1) * 0.1);
-        d.rotation.x = (i - 1) * 0.16;
-        d.rotation.z = -0.14 * sg;
-        m.add(d);
-      }
-      const pouce = new THREE.Mesh(doigt, peau);
-      pouce.position.set(-0.02 * sg, -0.02, 0.2);
-      pouce.rotation.x = 1.15;
-      m.add(pouce);
-      m.visible = false;
-      m.scale.setScalar(0.001);
-      perso.add(m);
-      return m;
+    // Main : une seule, en coupe derrière l'oreille (paume vers l'avant, doigts recourbés), comme pour mieux entendre.
+    const doigt = geo(new THREE.CapsuleGeometry(0.046, 0.1, 6, 12));
+    const mainEcoute = new THREE.Group();
+    const paume = new THREE.Mesh(geo(new THREE.SphereGeometry(0.2, 28, 20)), peau);
+    paume.scale.set(0.95, 1.1, 0.42);
+    const poignet = new THREE.Mesh(geo(new THREE.CapsuleGeometry(0.075, 0.14, 6, 12)), peau);
+    poignet.position.set(0.02, -0.36, -0.03);
+    mainEcoute.add(paume, poignet);
+    const doigts = [[-0.125, 0.9], [-0.042, 1.08], [0.042, 1], [0.125, 0.78]].map(([x, l]) => {
+      const base = new THREE.Group();
+      base.position.set(x, 0.17, 0.02);
+      const p1 = new THREE.Mesh(doigt, peau);
+      p1.position.y = 0.085 * l;
+      p1.scale.y = l;
+      const bout = new THREE.Group();
+      bout.position.y = 0.16 * l;
+      const p2 = new THREE.Mesh(doigt, peau);
+      p2.position.y = 0.065 * l;
+      p2.scale.set(0.9, 0.85 * l, 0.9);
+      bout.add(p2);
+      base.add(p1, bout);
+      mainEcoute.add(base);
+      return { base, bout };
     });
+    const pouce = new THREE.Group();
+    pouce.position.set(-0.17, -0.1, 0.05);
+    pouce.rotation.set(0.35, 0, 0.95);
+    const pc1 = new THREE.Mesh(doigt, peau);
+    pc1.position.y = 0.07;
+    const pc2 = new THREE.Mesh(doigt, peau);
+    pc2.position.set(0, 0.17, 0.02);
+    pc2.scale.set(0.9, 0.8, 0.9);
+    pc2.rotation.x = 0.3;
+    pouce.add(pc1, pc2);
+    mainEcoute.add(pouce);
+    mainEcoute.visible = false;
+    mainEcoute.scale.setScalar(0.001);
+    perso.add(mainEcoute);
 
     // Antenne : un fil sombre et la plume de Maât, dorée. Sa lueur dit ce qu'il fait.
     const sombre = mat(new THREE.MeshStandardMaterial({ color: TIGE, roughness: 0.4, metalness: 0.2 }));
@@ -383,15 +397,14 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       const pouls = 1 + s.oreille * (0.5 + s.niv * 0.14);
       ecouteurs.forEach((g, i) => { g.scale.setScalar(pouls); g.position.x = (i === 0 ? -1 : 1) * 0.96 * (1 + s.oreille * 0.07); });
       const pop = s.mains < 1 ? s.mains + Math.sin(Math.PI * s.mains) * 0.18 : 1;
-      mains.forEach((m, i) => {
-        const sg = i === 0 ? -1 : 1;
-        m.visible = s.mains > 0.02;
-        m.scale.setScalar(Math.max(0.001, pop));
-        m.position.set(sg * (1.3 + s.oreille * 0.06), 0.2 + Math.sin(t * 2 + i) * 0.012 * amp, 0.04);
-        m.rotation.y = sg * (0.75 + Math.sin(t * 2.2 + i) * 0.05 * amp + s.niv * 0.22);
-        m.rotation.z = -sg * 0.1;
-      });
-
+      const leve = 1 - Math.min(1, s.mains);
+      mainEcoute.visible = s.mains > 0.02;
+      mainEcoute.scale.setScalar(Math.max(0.001, pop * 1.25));
+      mainEcoute.position.set(1.3 + leve * 0.5 + s.oreille * 0.05, 0.24 - leve * 0.5 + Math.sin(t * 2) * 0.012 * amp, 0.3);
+      mainEcoute.rotation.set(0.05 + leve * 0.5, -0.75 - s.niv * 0.1 + Math.sin(t * 2.2) * 0.04 * amp, -0.1 - leve * 0.3);
+      // Les doigts se referment un peu avec le son, comme pour mieux le capter.
+      const serre = 1 + s.niv * 0.3 + Math.sin(t * 3) * 0.05 * amp;
+      doigts.forEach((f, i) => { f.base.rotation.x = (0.5 + i * 0.03) * serre; f.bout.rotation.x = 0.95 * serre; });
       dore.opacity = s.orbite * 0.85;
       matSol.opacity = s.orbite * 0.5;
       matEtoile.opacity = 0.35 + s.orbite * 0.65;
