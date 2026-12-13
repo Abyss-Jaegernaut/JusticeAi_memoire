@@ -12,7 +12,6 @@ import { noterUsage } from "@/lib/reglages";
 import { Logo } from "./Coque";
 import { IcAppareil, IcCoche, IcEnvoyer, IcFermer, IcFichier, IcHautParleur, IcMicro, IcOndes, IcPlus, IcStop } from "./Icones";
 import Live from "./Live";
-import Mascotte from "./Mascotte";
 import Resultat from "./Resultat";
 
 const HAUTEUR_MAX = 176;
@@ -217,7 +216,7 @@ export default function Chat() {
     <div className={`chat${vide ? " vide" : ""}`}>
       {vide ? (
         <div className="accueil-centre">
-          <Mascotte className="accueil" etat={traitement || occupe ? "reflexion" : dictee.ecoute ? "ecoute" : lecture.courant?.etat === "lecture" ? "parole" : "repos"} />
+          <Logo className="logo-grand" />
           <h1>{salut}, comment puis-je vous aider ?</h1>
           {saisie}
           <div className="puces" role="group" aria-label="Exemples de questions">
