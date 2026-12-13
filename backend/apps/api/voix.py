@@ -3,6 +3,7 @@
 L'audio n'est ni conservé ni journalisé : il est transmis à Gemini le temps de la requête, puis oublié.
 Seuls le code HTTP et la durée d'un appel sont notés, jamais le son ni le texte. Les clés sont essayées
 à tour de rôle (une seule en panne ne bloque pas la voix) et un plafond par jour protège les quotas."""
+import array
 import base64
 import datetime
 import hashlib
@@ -10,7 +11,9 @@ import io
 import itertools
 import json
 import logging
+import math
 import re
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -102,7 +105,7 @@ def _fichier_cache(texte):
     dossier = getattr(settings, 'VOIX_CACHE_DIR', '')
     if not dossier or len(texte) > CACHE_MAX_CARACTERES:
         return None
-    empreinte = hashlib.sha256(('%s|%s|%s' % (settings.VOIX_MODELE_TTS, settings.VOIX_VOIX, texte)).encode()).hexdigest()[:32]
+    empreinte = hashlib.sha256(('v2|%s|%s|%s' % (settings.VOIX_MODELE_TTS, settings.VOIX_VOIX, texte)).encode()).hexdigest()[:32]
     return Path(dossier) / (empreinte + '.wav')
 
 
@@ -152,6 +155,47 @@ def _couper(texte):
     coupe = texte[:MAX_LECTURE]
     fin = max(coupe.rfind('. '), coupe.rfind('! '), coupe.rfind('? '))
     return coupe[:fin + 1] if fin > MAX_LECTURE // 2 else coupe
+
+
+def _nettoyer_pcm(pcm, cadence):
+    """Le modèle de voix termine chaque lecture par une rafale de bruit blanc très fort (le « pshhh » de fin) et laisse un décalage continu.
+    On retire cette rafale à la fin, on recentre le son et on ajoute un fondu d'entrée et de sortie puis un court silence."""
+    x = array.array('h')
+    x.frombytes(pcm[:len(pcm) // 2 * 2])
+    if sys.byteorder == 'big':
+        x.byteswap()
+    if len(x) < cadence // 10:
+        return pcm
+    pas = max(2, cadence // 100)  # fenêtres de 10 ms
+
+    def parasite(seg):
+        if not any(seg):
+            return True  # des zéros collés à la rafale
+        rms = math.sqrt(sum(v * v for v in seg) / len(seg))
+        hf = math.sqrt(sum((seg[j] - seg[j - 1]) ** 2 for j in range(1, len(seg))) / (len(seg) - 1))
+        # rafale presque à pleine échelle (la parole de cette voix reste sous ~10000), ou bruit fort très riche en aigus
+        return rms > 12000 or (rms > 1500 and hf > 0.7 * rms)
+
+    coupe = len(x)
+    limite = max(0, len(x) - cadence * 6 // 10)  # on ne cherche que dans les 600 dernières ms
+    i = len(x) - pas
+    while i >= limite and parasite(x[i:i + pas]):
+        coupe = i
+        i -= pas
+    x = x[:coupe]
+    moyenne = sum(x) // len(x) if x else 0
+    sortie = array.array('h', (max(-32768, min(32767, v - moyenne)) for v in x))
+    entree = cadence // 200   # 5 ms
+    for k in range(min(entree, len(sortie))):
+        sortie[k] = sortie[k] * k // entree
+    fondu = cadence * 12 // 1000  # 12 ms
+    n = len(sortie)
+    for k in range(min(fondu, n)):
+        sortie[n - 1 - k] = sortie[n - 1 - k] * k // fondu
+    sortie.extend([0] * (cadence * 6 // 100))  # 60 ms de silence : la lecture se termine proprement
+    if sys.byteorder == 'big':
+        sortie.byteswap()
+    return sortie.tobytes()
 
 
 def _en_wav(pcm, cadence):
@@ -223,9 +267,10 @@ def lire(request, demande: Lecture):
     debut = time.monotonic()
     try:
         donnee = _appeler(settings.VOIX_MODELE_TTS, corps)['candidates'][0]['content']['parts'][0]['inlineData']
-        pcm = base64.b64decode(donnee['data'])
+        brut = base64.b64decode(donnee['data'])
         trouve = re.search(r'rate=(\d+)', donnee.get('mimeType', ''))
         cadence = int(trouve.group(1)) if trouve else 24000
+        pcm = _nettoyer_pcm(brut, cadence)
     except (ErreurVoix, KeyError, IndexError, TypeError, ValueError) as e:
         journal.warning('voix lire : %s', e if isinstance(e, ErreurVoix) else type(e).__name__)
         return erreur(502, "La lecture n'a pas pu aboutir. Réessayez dans un instant.")
