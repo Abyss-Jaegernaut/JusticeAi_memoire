@@ -76,6 +76,7 @@ VOIX_VOIX = os.environ.get('VOIX_VOIX', 'Kore')
 VOIX_DELAI_S = float(os.environ.get('VOIX_DELAI_S', '25'))
 VOIX_MAX_SECONDES = int(os.environ.get('VOIX_MAX_SECONDES', '60'))
 VOIX_LIMITE_PAR_JOUR = int(os.environ.get('VOIX_LIMITE_PAR_JOUR', '300'))
+VOIX_CACHE_DIR = os.environ.get('VOIX_CACHE_DIR', str(BASE_DIR / 'cache' / 'voix'))  # lectures déjà faites, gardées sur le disque
 
 TAILLE_MAX_TEXTE = int(os.environ.get('TAILLE_MAX_TEXTE', '2000'))
 LIMITE_PAR_MINUTE = int(os.environ.get('LIMITE_PAR_MINUTE', '20'))

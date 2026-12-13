@@ -5,6 +5,7 @@ Seuls le code HTTP et la durée d'un appel sont notés, jamais le son ni le text
 à tour de rôle (une seule en panne ne bloque pas la voix) et un plafond par jour protège les quotas."""
 import base64
 import datetime
+import hashlib
 import io
 import itertools
 import json
@@ -14,6 +15,7 @@ import time
 import urllib.error
 import urllib.request
 import wave
+from pathlib import Path
 
 from django.conf import settings
 from django.core.cache import cache
@@ -30,6 +32,8 @@ URL = 'https://generativelanguage.googleapis.com/v1beta/models/%s:generateConten
 MAX_OCTETS = 3 * 1024 * 1024
 MAX_LECTURE = 1500
 DELAI_TOTAL_S = 45
+CACHE_MAX_CARACTERES = 450
+CACHE_MAX_FICHIERS = 400
 SANS_PAROLE = '[aucune parole]'
 CONSIGNE = ("Transcris fidèlement, en français, ce que dit la personne dans cet enregistrement. "
             "Réponds uniquement par la transcription, sans commentaire ni guillemets. "
@@ -91,6 +95,15 @@ def _appeler(modele, corps):
             if derniere in ('code HTTP 400', 'code HTTP 404'):  # la demande elle-même est refusée : une autre clé n'y change rien
                 break
     raise ErreurVoix(derniere)
+
+
+def _fichier_cache(texte):
+    """Fichier où garder la lecture d'un texte court (salutation, « Attends, je réfléchis », morceaux de réponse) : rejouée, elle ne coûte plus rien."""
+    dossier = getattr(settings, 'VOIX_CACHE_DIR', '')
+    if not dossier or len(texte) > CACHE_MAX_CARACTERES:
+        return None
+    empreinte = hashlib.sha256(('%s|%s|%s' % (settings.VOIX_MODELE_TTS, settings.VOIX_VOIX, texte)).encode()).hexdigest()[:32]
+    return Path(dossier) / (empreinte + '.wav')
 
 
 def _plafond_du_jour():
@@ -196,6 +209,12 @@ def lire(request, demande: Lecture):
     texte = _couper(nettoyer(demande.texte))
     if len(texte) < 2:
         return erreur(422, 'Rien à lire.')
+    fichier = _fichier_cache(texte)
+    if fichier is not None and fichier.is_file():
+        journal.info('voix lire : cache')
+        reponse = HttpResponse(fichier.read_bytes(), content_type='audio/wav')
+        reponse['Cache-Control'] = 'no-store'
+        return reponse
     if not _plafond_du_jour():
         return erreur(429, "La lecture est très sollicitée aujourd'hui. Réessayez demain.")
     corps = {'contents': [{'parts': [{'text': texte}]}],
@@ -211,6 +230,14 @@ def lire(request, demande: Lecture):
         journal.warning('voix lire : %s', e if isinstance(e, ErreurVoix) else type(e).__name__)
         return erreur(502, "La lecture n'a pas pu aboutir. Réessayez dans un instant.")
     journal.info('voix lire ok %.0f ms', (time.monotonic() - debut) * 1000)
-    reponse = HttpResponse(_en_wav(pcm, cadence), content_type='audio/wav')
+    wav = _en_wav(pcm, cadence)
+    if fichier is not None:
+        try:
+            fichier.parent.mkdir(parents=True, exist_ok=True)
+            if sum(1 for _ in fichier.parent.glob('*.wav')) < CACHE_MAX_FICHIERS:
+                fichier.write_bytes(wav)
+        except OSError:
+            pass  # pas de cache : la lecture marche quand même
+    reponse = HttpResponse(wav, content_type='audio/wav')
     reponse['Cache-Control'] = 'no-store'
     return reponse
