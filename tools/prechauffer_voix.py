@@ -6,6 +6,7 @@ Chaque phrase est demandée une fois à /voix/lire ; le serveur la garde sur dis
 import json
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -21,13 +22,24 @@ def main() -> int:
     for phrase in phrases:
         debut = time.time()
         requete = urllib.request.Request(URL, data=json.dumps({"texte": phrase}).encode("utf-8"), headers={"content-type": "application/json"})
-        try:
-            with urllib.request.urlopen(requete, timeout=60) as r:
-                taille = len(r.read())
-            print(f"ok   {time.time() - debut:4.1f} s  {taille // 1024:4d} Ko  {phrase}")
-        except Exception as e:  # noqa: BLE001
-            echecs += 1
-            print(f"ECHEC {phrase} ({e})")
+        for essai in range(4):
+            try:
+                with urllib.request.urlopen(requete, timeout=60) as r:
+                    taille = len(r.read())
+                print(f"ok   {time.time() - debut:4.1f} s  {taille // 1024:4d} Ko  {phrase}")
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 429 and essai < 3:
+                    time.sleep(20)  # le serveur limite les appels par minute : on patiente
+                    continue
+                echecs += 1
+                print(f"ECHEC {phrase} ({e})")
+                break
+            except Exception as e:  # noqa: BLE001
+                echecs += 1
+                print(f"ECHEC {phrase} ({e})")
+                break
+        time.sleep(1.2)
     print(f"{len(phrases) - echecs}/{len(phrases)} phrases prêtes")
     return 1 if echecs else 0
 
