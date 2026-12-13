@@ -278,6 +278,12 @@ export function useEnregistrement(onTexte: (texte: string) => void, actif: boole
   return { dispo, ecoute, entendu, traitement, erreur, demarrer, arreter, annuler };
 }
 
+// Quand la voix du serveur est indisponible (quota de Gemini atteint), on lit avec la voix du navigateur, gratuite et sans limite.
+let serveurMuetJusqua = 0;
+function voixNavigateurDispo() {
+  return typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+}
+
 // Lecture a voix haute : une seule a la fois. `lire` rend une promesse qui se termine quand le son s'arrete.
 export function useLecture() {
   const [courant, setCourant] = useState<{ cle: string; etat: "chargement" | "lecture" } | null>(null);
@@ -291,6 +297,7 @@ export function useLecture() {
 
   const arreter = useCallback(() => {
     jeton.current++;
+    if (voixNavigateurDispo()) window.speechSynthesis.cancel();
     audio.current?.pause();
     audio.current = null;
     finNiveau.current?.();
@@ -318,13 +325,40 @@ export function useLecture() {
     const a = new Audio(); // un seul lecteur pour tous les morceaux
     audio.current = a;
     finNiveau.current = mesurerAudio(a);
+    // Voix du navigateur : le reste du texte est lu par petits morceaux ; le halo et la bouche suivent un niveau simulé.
+    const avecNavigateur = (depuis: number) => {
+      const morceaux = decouper(parties.slice(depuis).join(" "), 180, 180);
+      const synthese = window.speechSynthesis;
+      const voix = synthese.getVoices().find((v) => /^fr/i.test(v.lang));
+      let parle = false;
+      const minuteur = window.setInterval(() => { niveauVoix.valeur = parle ? 0.22 + Math.random() * 0.5 : 0; }, 90);
+      finNiveau.current?.();
+      finNiveau.current = () => { window.clearInterval(minuteur); niveauVoix.valeur = 0; };
+      let k = 0;
+      const suite = () => {
+        if (jeton.current !== mon) return;
+        if (k >= morceaux.length) { arreter(); return; }
+        const u = new SpeechSynthesisUtterance(morceaux[k++]);
+        u.lang = "fr-FR";
+        if (voix) u.voice = voix;
+        u.rate = 1.03;
+        u.onstart = () => { parle = true; };
+        u.onend = () => { parle = false; suite(); };
+        u.onerror = () => { parle = false; suite(); };
+        synthese.speak(u);
+      };
+      setCourant({ cle, etat: "lecture" });
+      suite();
+    };
     const jouer = async (i: number) => {
       if (jeton.current !== mon) return;
       if (i >= parties.length) { arreter(); return; }
+      if (Date.now() < serveurMuetJusqua && !cle.startsWith("live-") && voixNavigateurDispo()) { avecNavigateur(i); return; }
       let blob: Blob;
       try { blob = await demander(i); }
       catch (e) {
         if (jeton.current !== mon) return;
+        if (voixNavigateurDispo()) { serveurMuetJusqua = Date.now() + 90000; avecNavigateur(i); return; }
         setErreur(e instanceof ErreurApi ? e.message : "La lecture n'a pas pu aboutir.");
         arreter();
         return;
