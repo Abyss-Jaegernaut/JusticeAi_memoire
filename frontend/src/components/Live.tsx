@@ -1,29 +1,59 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useEnregistrement, useLecture, voixDisponible } from "@/lib/voix";
-import Mascotte from "./Mascotte";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { niveauVoix, useEnregistrement, useLecture, voixDisponible } from "@/lib/voix";
+import { IcCoche, IcFermer, IcMicro, IcStop } from "./Icones";
+import Mascotte, { type EtatMascotte } from "./Mascotte";
 
-// Fenetre « Live » : on parle, Justice AI repond a voix haute. Un toucher pour parler, un autre pour finir ; on la coupe
-// a tout moment (bouton, Echap ou clic a cote). Elle ne s'ouvre pour de bon que si le serveur a la voix (/sante : voix).
+// Mode « Live » : un écran dédié à la conversation à voix haute avec Libra.
+// On touche le micro, on parle, on touche « J'ai fini » ; Libra transcrit, comprend, cherche dans les textes puis répond à voix haute.
+// Chaque étape a son état, son message et son animation. On coupe à tout moment (bouton, croix ou Échap).
+// Il ne s'ouvre pour de bon que si le serveur a la voix (/sante : voix).
+
+type Etat = "verification" | "indisponible" | "attente" | "ecoute" | "transcription" | "comprend" | "reflexion" | "lecture";
+
+const ETAPES = ["Écoute", "Compris", "Recherche", "Réponse"];
+const RANG: Partial<Record<Etat, number>> = { ecoute: 0, transcription: 0, comprend: 1, reflexion: 2, lecture: 3 };
+
+const TEXTES: Record<Etat, [string, string]> = {
+  verification: ["Un instant…", "Je vérifie que la voix est prête."],
+  indisponible: ["La voix n'est pas disponible", "Le serveur n'a pas la voix, le micro est absent ou la page n'est pas sécurisée. La voix en dioula, baoulé et agni est en préparation. En attendant, écrivez votre question."],
+  attente: ["Posez votre question", "Touchez le micro, parlez, puis « J'ai fini »."],
+  ecoute: ["Je vous écoute", "Parlez naturellement, je suis là."],
+  transcription: ["Je note ce que vous dites", "Quelques secondes."],
+  comprend: ["J'ai compris", "Je regarde ce que dit la loi."],
+  reflexion: ["Je cherche dans les textes", "Lois ivoiriennes et textes OHADA."],
+  lecture: ["Voici ma réponse", "Je vous la lis. Touchez pour m'interrompre."],
+};
+
+const BARRES = [0.5, 0.8, 1, 0.7, 1.1, 0.75, 0.9, 0.6, 0.45];
 
 export default function Live({ onCouper, onQuestion }: { onCouper: () => void; onQuestion: (texte: string) => Promise<string> }) {
   const [dispo, setDispo] = useState<boolean | null>(null);
   const [reflechit, setReflechit] = useState(false);
+  const [comprend, setComprend] = useState(false);
   const [dit, setDit] = useState("");
+  const [reponse, setReponse] = useState("");
   const [souci, setSouci] = useState("");
+  const racine = useRef<HTMLDivElement>(null);
   const principal = useRef<HTMLButtonElement>(null);
   const ferme = useRef<HTMLButtonElement>(null);
   const vivant = useRef(true);
+  const fil = useRef<HTMLDivElement>(null);
   const lecture = useLecture();
+  // À l'écran, on retire les renvois [1] [2] des articles : ils gênent la lecture et sont déjà absents de la voix.
+  const affichee = useMemo(() => reponse.replace(/\s*\[\d+(?:[\s,;-]*\d+)*\]/g, "").replace(/\s+([.,;:!?])/g, "$1").trim(), [reponse]);
 
   async function traiter(t: string) {
     setDit(t);
+    setReponse("");
     setSouci("");
+    setComprend(true);
+    window.setTimeout(() => { if (vivant.current) setComprend(false); }, 1500);
     setReflechit(true);
     try {
-      const reponse = await onQuestion(t);
-      if (reponse && vivant.current) { setReflechit(false); await lecture.lire("live", reponse); }
+      const texte = await onQuestion(t);
+      if (texte && vivant.current) { setReponse(texte); setReflechit(false); await lecture.lire("live", texte); }
     } catch {
       setSouci("Je n'ai pas pu répondre. Réessayez.");
     } finally {
@@ -46,36 +76,107 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     return () => window.removeEventListener("keydown", touche);
   }, [onCouper, dispo, rec.dispo]);
 
-  const etat = dispo === null ? "verification"
+  // Quand la réponse arrive, le fil défile jusqu'au début de sa bulle : on lit Libra, pas la question.
+  useEffect(() => {
+    const zone = fil.current;
+    const bulle = zone?.querySelector<HTMLElement>(".live-libra-dit");
+    if (zone && bulle) zone.scrollTo({ top: Math.max(0, bulle.offsetTop - 6), behavior: "smooth" });
+  }, [affichee]);
+
+  // Le niveau sonore (micro ou voix de Libra) pilote les ondes, le halo et les barres via la variable CSS --n.
+  useEffect(() => {
+    let id = 0;
+    const boucle = () => {
+      racine.current?.style.setProperty("--n", niveauVoix.valeur.toFixed(3));
+      id = requestAnimationFrame(boucle);
+    };
+    id = requestAnimationFrame(boucle);
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  const etat: Etat = dispo === null ? "verification"
     : !dispo || !rec.dispo ? "indisponible"
     : rec.ecoute ? "ecoute"
     : rec.traitement ? "transcription"
+    : comprend ? "comprend"
     : reflechit || lecture.courant?.etat === "chargement" ? "reflexion"
     : lecture.courant ? "lecture"
     : "attente";
   const message = souci || rec.erreur || lecture.erreur;
+  const [titre, aide] = TEXTES[etat];
+  const rang = RANG[etat] ?? -1;
+  const mascotte: EtatMascotte = etat === "ecoute" ? "ecoute"
+    : etat === "comprend" ? "compris"
+    : etat === "transcription" || etat === "reflexion" ? "reflexion"
+    : etat === "lecture" ? "parole"
+    : "repos";
+  const occupe = etat === "transcription" || etat === "comprend" || etat === "reflexion";
+
+  function parler() {
+    setDit("");
+    setReponse("");
+    setSouci("");
+    void rec.demarrer("");
+  }
 
   return (
-    <div className="live-fenetre" role="dialog" aria-modal="true" aria-labelledby="live-titre" onClick={(e) => { if (e.target === e.currentTarget) onCouper(); }}>
-      <div className="live-carte">
-        <Mascotte className="grande" etat={etat === "ecoute" ? "ecoute" : etat === "transcription" || etat === "reflexion" ? "reflexion" : etat === "lecture" ? "parole" : "repos"} />
-        <h2 id="live-titre">Live</h2>
-        {etat === "verification" && <p role="status">Vérification du serveur…</p>}
-        {etat === "indisponible" && <p role="status">La voix n&apos;est pas disponible ici (serveur sans voix, micro absent ou page non sécurisée). La voix en dioula, baoulé et agni est en préparation. En attendant, écrivez votre question.</p>}
-        {etat === "attente" && <p role="status">Touchez « Parler », posez votre question, puis « J&apos;ai fini ». Justice AI vous répond à voix haute.</p>}
-        {etat === "ecoute" && <p role="status">Je vous écoute…</p>}
-        {etat === "transcription" && <p role="status">Je transcris votre question…</p>}
-        {etat === "reflexion" && <p role="status">Justice AI prépare sa réponse…</p>}
-        {etat === "lecture" && <p role="status">Justice AI vous répond…</p>}
-        {dit && etat !== "indisponible" && <p className="live-dit">Vous : {dit}</p>}
+    <div ref={racine} className="live-ecran" role="dialog" aria-modal="true" aria-labelledby="live-titre" data-etat={etat} data-fil={dit || affichee ? "oui" : "non"}>
+      <header className="live-haut">
+        <span className="live-badge"><i aria-hidden="true" />Live</span>
+        {etat !== "indisponible" && etat !== "verification" && (
+          <ol className="live-etapes" aria-hidden="true">
+            {ETAPES.map((nom, i) => (
+              <li key={nom} data-fait={i < rang} data-actif={i === rang}><i /><span>{nom}</span></li>
+            ))}
+          </ol>
+        )}
+        <button ref={ferme} type="button" className="live-x" onClick={onCouper} aria-label="Couper le Live" title="Couper le Live"><IcFermer /></button>
+      </header>
+
+      <div className="live-centre">
+        <div className="live-scene">
+          <span className="live-halo" aria-hidden="true" />
+          <span className="live-onde" aria-hidden="true" />
+          <span className="live-onde" aria-hidden="true" />
+          <span className="live-onde" aria-hidden="true" />
+          <Mascotte className="live-libra" etat={mascotte} />
+          <span className="live-traits g" aria-hidden="true"><i /><i /><i /></span>
+          <span className="live-traits d" aria-hidden="true"><i /><i /><i /></span>
+        </div>
+
+        <div key={etat} className="live-texte" role="status" aria-live="polite">
+          <h2 id="live-titre">{titre}</h2>
+          <p>{aide}</p>
+          {(etat === "ecoute" || etat === "lecture") && (
+            <span className="live-barres" aria-hidden="true">
+              {BARRES.map((k, i) => <i key={i} style={{ "--k": k, "--i": i } as CSSProperties} />)}
+            </span>
+          )}
+          {(etat === "transcription" || etat === "reflexion") && <span className="live-points" aria-hidden="true"><i /><i /><i /></span>}
+        </div>
+
         {message && <p className="live-souci" role="alert">{message}</p>}
-        {etat === "attente" && <button ref={principal} type="button" className="live-parler" onClick={() => void rec.demarrer("")}>Parler</button>}
-        {etat === "ecoute" && <button ref={principal} type="button" className="live-parler" onClick={rec.arreter}>J&apos;ai fini</button>}
-        {etat === "lecture" && <button ref={principal} type="button" className="live-parler" onClick={lecture.arreter}>Interrompre</button>}
-        <button ref={ferme} type="button" className="live-couper" onClick={onCouper}>
-          {etat === "indisponible" || etat === "verification" ? "Fermer" : "Couper le Live"}
-        </button>
+
+        {etat !== "indisponible" && etat !== "verification" && (dit || affichee) && (
+          <div ref={fil} className="live-fil">
+            {dit && <p className={`live-vous${affichee && etat !== "reflexion" ? " court" : ""}`}><small>Vous</small>{dit}</p>}
+            {affichee && etat !== "reflexion" && <p className="live-libra-dit"><small>Libra</small>{affichee}</p>}
+          </div>
+        )}
       </div>
+
+      <footer className="live-bas">
+        {etat === "attente" && <button ref={principal} type="button" className="live-main" onClick={parler} aria-label="Parler"><IcMicro /></button>}
+        {etat === "ecoute" && <button ref={principal} type="button" className="live-main actif" onClick={rec.arreter} aria-label="J'ai fini"><IcCoche /></button>}
+        {etat === "lecture" && <button ref={principal} type="button" className="live-main" onClick={lecture.arreter} aria-label="Interrompre"><IcStop /></button>}
+        {occupe && <span className="live-main attend" role="status" aria-label="En cours"><i className="tourne" /></span>}
+        {etat === "attente" && <span className="live-main-nom">Parler</span>}
+        {etat === "ecoute" && <span className="live-main-nom">J&apos;ai fini</span>}
+        {etat === "lecture" && <span className="live-main-nom">Interrompre</span>}
+        {occupe && <span className="live-main-nom">Un instant…</span>}
+        {etat === "ecoute" && <button type="button" className="live-lien" onClick={rec.annuler}>Annuler</button>}
+        <button type="button" className="live-couper-bas" onClick={onCouper}>{etat === "indisponible" || etat === "verification" ? "Fermer" : "Couper le Live"}</button>
+      </footer>
     </div>
   );
 }
