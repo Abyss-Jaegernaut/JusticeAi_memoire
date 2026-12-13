@@ -2,6 +2,7 @@
 import base64
 import io
 import wave
+import tempfile
 from unittest import mock
 
 from django.core.cache import cache
@@ -34,6 +35,11 @@ def _audio(pcm):
 class VoixTests(SimpleTestCase):
     def setUp(self):
         cache.clear()
+        dossier = tempfile.TemporaryDirectory()
+        self.addCleanup(dossier.cleanup)
+        reglage = override_settings(VOIX_CACHE_DIR=dossier.name)
+        reglage.enable()
+        self.addCleanup(reglage.disable)
         p = mock.patch.object(voix, 'appel_autorise', return_value=True)
         p.start()
         self.addCleanup(p.stop)
@@ -144,3 +150,12 @@ class VoixTests(SimpleTestCase):
         with mock.patch.object(voix, '_poster', side_effect=voix.ErreurVoix('code HTTP 500')):
             r = self.lire('Bonjour tout le monde')
         self.assertEqual(r.status_code, 502)
+
+    def test_lecture_rejouee_depuis_le_disque(self):
+        with mock.patch.object(voix, '_poster', return_value=_audio(b'\x01\x00' * 2400)) as p:
+            premiere = self.lire('Bonjour, je suis Libra.')
+            seconde = self.lire('Bonjour, je suis Libra.')
+        self.assertEqual(premiere.status_code, 200)
+        self.assertEqual(seconde.status_code, 200)
+        self.assertEqual(premiere.content, seconde.content)
+        self.assertEqual(p.call_count, 1)  # la seconde lecture n'a pas appelé Gemini
