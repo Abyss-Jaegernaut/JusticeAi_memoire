@@ -1,0 +1,1732 @@
+{
+ "resume": [
+  "Mode : moteur  |  50 questions, dont 50 avec au moins un article attendu",
+  "hit@1  :  44.0 %",
+  "hit@3  :  72.0 %",
+  "hit@5  :  76.0 %",
+  "hit@10 :  86.0 %",
+  "hit@14 :  86.0 %",
+  "MRR   : 0.593",
+  "  affaires  hit@5  60.0 %  (10 questions)",
+  "  civil     hit@5 100.0 %  (1 questions)",
+  "  famille   hit@5  66.7 %  (6 questions)",
+  "  foncier   hit@5  80.0 %  (5 questions)",
+  "  penal     hit@5  62.5 %  (8 questions)",
+  "  travail   hit@5  90.0 %  (20 questions)",
+  "Manqués au rang 5 : 12",
+  "  - [travail] Ai-je droit à une prime à la fin de mon CDD ? -> rang None ; premiers : Article 53 Code du travail ivoiri | Article 6 Code du travail ivoiri | Article 840 Acte uniforme revise r",
+  "  - [travail] Mon employeur doit-il me déclarer à la CNPS ? -> rang 52 ; premiers : Article 9 Decret-2012-1123-appli | Article 2 DELIBERATION-N°-004-FI | Article 78 Code du travail ivoiri",
+  "  - [affaires] Quel est le capital minimum pour créer une SARL ? -> rang 8 ; premiers : Article 5 Décret n°2018-397 reva | Article 368 Acte uniforme revise r | Article 387 Acte uniforme revise r",
+  "  - [affaires] Comment récupérer rapidement une créance impayée ? -> rang 41 ; premiers : Article 91 Acte uniforme portant  | Article 134 Acte uniforme portant  | Article 69 Acte uniforme portant ",
+  "  - [affaires] Comment dissoudre une société ? -> rang 15 ; premiers : Article 179 Acte uniforme relatif  | Article 366 Acte uniforme relatif  | Article 178 Acte uniforme relatif ",
+  "  - [affaires] Mon entreprise ne peut plus payer ses dettes, que faire ? -> rang 52 ; premiers : Article 30 Acte uniforme portant  | Article 23 Acte uniforme portant  | Article 611 Code civil, tome II (2",
+  "  - [foncier] Un étranger peut-il acheter une terre au village ? -> rang 50 ; premiers : Article 12 Loi n 98-750 du 23 dec | Article 6 Decret n 99-595 du 13  | Article 56 Code civil, tome I (20",
+  "  - [famille] Mon mari est décédé, qui hérite de ses biens ? -> rang 8 ; premiers : Article 21 Protocole de Maputo —  | Article 539 Code civil, tome II (2 | Article 28 Loi n° 2019-573 du 26 ",
+  "  - [famille] Le père n'a pas reconnu mon enfant, que faire ? -> rang 7 ; premiers : Article 10 Code civil, tome I (20 | Article 6 Code civil, tome I (20 | Article 3 Code civil, tome I (20",
+  "  - [penal] Mon mari me frappe, que dit la loi ? -> rang None ; premiers : Article 383 Code pénal ivoirien (é | Article 55 Loi n 2019-570 relativ | Article 256 LOI INSTITUANT CODE UR",
+  "  - [penal] Quelle est la peine pour un vol ? -> rang 6 ; premiers : Article 459 Nouveau Code penal (20 | Article 478 Nouveau Code penal (20 | Article 123 Nouveau Code penal (20",
+  "  - [penal] Que risque quelqu'un qui m'insulte ou me diffame sur Faceboo -> rang 6 ; premiers : Article 60 nouveau Loi n° 2013-451 modifi | Article 183 nouveau Nouveau Code penal (20 | Articles 1er et 2 Arrêté n° 0075/MEN/DEL"
+ ],
+ "cas": [
+  {
+   "domaine": "travail",
+   "question": "Mon patron m'a licencié sans préavis après 5 ans de travail, ai-je droit à des indemnités ?",
+   "attendus": 39,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-code-travail-2025#b26-article-39",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 39"
+    },
+    {
+     "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-39",
+     "loi": "Convention-Collective-Interprofessionnelle-1977",
+     "ref": "Article 39"
+    },
+    {
+     "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-87",
+     "loi": "Convention-Collective-Interprofessionnelle-1977",
+     "ref": "Article 87"
+    },
+    {
+     "id": "ci-code-travail-2025#article-18.5",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 18.5"
+    },
+    {
+     "id": "ci-code-travail-2025#b26-article-35",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 35"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Combien de jours de congés payés ai-je par an ?",
+   "attendus": 3,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-code-travail-2025#b26-article-69",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 69"
+    },
+    {
+     "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-69",
+     "loi": "Convention-Collective-Interprofessionnelle-1977",
+     "ref": "Article 69"
+    },
+    {
+     "id": "ci-code-travail-2025#article-25.2-nouveau",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 25.2 nouveau"
+    },
+    {
+     "id": "ci-code-travail-2025#b20-article-10",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 10"
+    },
+    {
+     "id": "ci-code-travail-2025#article-25.10",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 25.10"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Quelle est la durée légale du travail par semaine ?",
+   "attendus": 10,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "pc-rci-decret-1996-203-duree-du-travail-8f70cf#article-5",
+     "loi": "Decret-1996-203-duree-du-travail",
+     "ref": "Article 5"
+    },
+    {
+     "id": "pc-rci-decret-1996-203-duree-du-travail-8f70cf#article-11",
+     "loi": "Decret-1996-203-duree-du-travail",
+     "ref": "Article 11"
+    },
+    {
+     "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-69",
+     "loi": "Convention-Collective-Interprofessionnelle-1977",
+     "ref": "Article 69"
+    },
+    {
+     "id": "pc-rci-decret-1996-203-duree-du-travail-8f70cf#article-1",
+     "loi": "Decret-1996-203-duree-du-travail",
+     "ref": "Article 1"
+    },
+    {
+     "id": "pc-rci-decret-1996-202-travail-temps-partiel-536a4a#article-1",
+     "loi": "Decret-1996-202-travail-temps-partiel",
+     "ref": "Article 1"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Ai-je droit à une prime à la fin de mon CDD ?",
+   "attendus": 1,
+   "rang": null,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-code-travail-2025#b26-article-53",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 53"
+    },
+    {
+     "id": "ci-code-travail-2025#b27-article-6",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 6"
+    },
+    {
+     "id": "ohada-auscgie-2014#article-840",
+     "loi": "Acte uniforme revise relatif au droit des societes",
+     "ref": "Article 840"
+    },
+    {
+     "id": "ci-code-penal-2025#b5-article-11",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 11"
+    },
+    {
+     "id": "ohada-auscgie-2014#article-563",
+     "loi": "Acte uniforme revise relatif au droit des societes",
+     "ref": "Article 563"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Mon employeur peut-il me renvoyer parce que je suis enceinte ?",
+   "attendus": 3,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci_travail_art23_4",
+     "loi": "Code du travail ivoirien (éd. 2025 consolidée)",
+     "ref": "Article 23.4"
+    },
+    {
+     "id": "pc-decret-n2021-919-du-22-decembre-2021-relatif-a-la-prote-180aea#b1-article-4",
+     "loi": "Décret n°2021-919 du 22 décembre 2021 relatif à la",
+     "ref": "Article 4"
+    },
+    {
+     "id": "ci-code-travail-2025#article-23.3",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 23.3"
+    },
+    {
+     "id": "ci_arrete254_art3",
+     "loi": "Arrêté n° 254/MENA/DELC du 12 août 2024 (Report de",
+     "ref": "Article 3"
+    },
+    {
+     "id": "ci-code-travail-2025#article-81.22",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 81.22"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Combien de semaines dure le congé de maternité ?",
+   "attendus": 6,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci_travail_art23_6",
+     "loi": "Code du travail ivoirien (éd. 2025 consolidée)",
+     "ref": "Article 23.6"
+    },
+    {
+     "id": "ci-code-travail-2025#article-23.6",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 23.6"
+    },
+    {
+     "id": "ci-code-travail-2025#article-23.10",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 23.10"
+    },
+    {
+     "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-30",
+     "loi": "Convention-Collective-Interprofessionnelle-1977",
+     "ref": "Article 30"
+    },
+    {
+     "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-69",
+     "loi": "Convention-Collective-Interprofessionnelle-1977",
+     "ref": "Article 69"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Quelle est la durée maximale de la période d'essai ?",
+   "attendus": 30,
+   "rang": 2,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-14",
+     "loi": "Convention-Collective-Interprofessionnelle-1977",
+     "ref": "Article 14"
+    },
+    {
+     "id": "pc-rci-decret-1996-195-periode-d-essai-a838ec#article-3",
+     "loi": "Decret-1996-195-periode-d-essai",
+     "ref": "Article 3"
+    },
+    {
+     "id": "pc-rci-decret-1996-195-periode-d-essai-a838ec#article-2",
+     "loi": "Decret-1996-195-periode-d-essai",
+     "ref": "Article 2"
+    },
+    {
+     "id": "pc-rci-decret-1996-195-periode-d-essai-a838ec#article-4",
+     "loi": "Decret-1996-195-periode-d-essai",
+     "ref": "Article 4"
+    },
+    {
+     "id": "pc-rci-decret-1996-195-periode-d-essai-a838ec#article-5",
+     "loi": "Decret-1996-195-periode-d-essai",
+     "ref": "Article 5"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Mon employeur ne me paie plus mon salaire, que puis-je faire ?",
+   "attendus": 15,
+   "rang": 2,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-46",
+     "loi": "Convention-Collective-Interprofessionnelle-1977",
+     "ref": "Article 46"
+    },
+    {
+     "id": "ci-code-travail-2025#b26-article-46",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 46"
+    },
+    {
+     "id": "ci-code-travail-2025#article-32.5",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 32.5"
+    },
+    {
+     "id": "ci-code-travail-2025#article-31.6",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 31.6"
+    },
+    {
+     "id": "pc-le-code-de-prevoyance-social-ivoirien-2018-1b897b#article-21",
+     "loi": "LE-CODE-DE-PREVOYANCE-SOCIAL-IVOIRIEN-2018",
+     "ref": "Article 21"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Mon patron peut-il me faire travailler la nuit ?",
+   "attendus": 30,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "pc-rci-decret-1996-204-travail-de-nuit-d2a2bf#article-7",
+     "loi": "Decret-1996-204-travail-de-nuit",
+     "ref": "Article 7"
+    },
+    {
+     "id": "pc-rci-decret-1996-204-travail-de-nuit-d2a2bf#article-9",
+     "loi": "Decret-1996-204-travail-de-nuit",
+     "ref": "Article 9"
+    },
+    {
+     "id": "pc-rci-decret-1996-204-travail-de-nuit-d2a2bf#article-6",
+     "loi": "Decret-1996-204-travail-de-nuit",
+     "ref": "Article 6"
+    },
+    {
+     "id": "pc-rci-decret-1996-204-travail-de-nuit-d2a2bf#article-5",
+     "loi": "Decret-1996-204-travail-de-nuit",
+     "ref": "Article 5"
+    },
+    {
+     "id": "pc-rci-decret-1996-204-travail-de-nuit-d2a2bf#article-1",
+     "loi": "Decret-1996-204-travail-de-nuit",
+     "ref": "Article 1"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Quels sont les jours fériés payés ?",
+   "attendus": 31,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-code-travail-2025#b26-article-64",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 64"
+    },
+    {
+     "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-64",
+     "loi": "Convention-Collective-Interprofessionnelle-1977",
+     "ref": "Article 64"
+    },
+    {
+     "id": "pc-rci-decret-1996-205-jours-feries1-284c18#article-3",
+     "loi": "Decret-1996-205-jours-feries1",
+     "ref": "Article 3"
+    },
+    {
+     "id": "pc-rci-decret-1996-205-jours-feries1-284c18#article-1",
+     "loi": "Decret-1996-205-jours-feries1",
+     "ref": "Article 1"
+    },
+    {
+     "id": "ci-code-travail-2025#article-24.2",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 24.2"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Puis-je faire grève dans mon entreprise ?",
+   "attendus": 4,
+   "rang": 3,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-code-travail-2025#article-82.5",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 82.5"
+    },
+    {
+     "id": "ci-code-travail-2025#b5-article-29",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 29"
+    },
+    {
+     "id": "pc-rci-decret-2018-483-greve-secteur-prive-dd6be5#article-5",
+     "loi": "Decret-2018-483-greve-secteur-prive",
+     "ref": "Article 5"
+    },
+    {
+     "id": "ci-code-travail-2025#article-82.2",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 82.2"
+    },
+    {
+     "id": "ci-code-travail-2025#article-82.3",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 82.3"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Comment déclarer un accident du travail ?",
+   "attendus": 3,
+   "rang": 2,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "pc-le-code-de-prevoyance-social-ivoirien-2018-1b897b#article-66",
+     "loi": "LE-CODE-DE-PREVOYANCE-SOCIAL-IVOIRIEN-2018",
+     "ref": "Article 66"
+    },
+    {
+     "id": "pc-le-code-de-prevoyance-social-ivoirien-2018-1b897b#article-72",
+     "loi": "LE-CODE-DE-PREVOYANCE-SOCIAL-IVOIRIEN-2018",
+     "ref": "Article 72"
+    },
+    {
+     "id": "pc-le-code-de-prevoyance-social-ivoirien-2018-1b897b#article-71",
+     "loi": "LE-CODE-DE-PREVOYANCE-SOCIAL-IVOIRIEN-2018",
+     "ref": "Article 71"
+    },
+    {
+     "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-21",
+     "loi": "Convention-Collective-Interprofessionnelle-1977",
+     "ref": "Article 21"
+    },
+    {
+     "id": "ci-code-travail-2025#b26-article-21",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 21"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "À quel âge puis-je prendre ma retraite ?",
+   "attendus": 66,
+   "rang": 2,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-40",
+     "loi": "Convention-Collective-Interprofessionnelle-1977",
+     "ref": "Article 40"
+    },
+    {
+     "id": "pc-le-code-de-prevoyance-social-ivoirien-2018-1b897b#article-150",
+     "loi": "LE-CODE-DE-PREVOYANCE-SOCIAL-IVOIRIEN-2018",
+     "ref": "Article 150"
+    },
+    {
+     "id": "pc-deliberation-n-001-fixant-les-modalites-pratiques-de-li-ec8128#article-8.2",
+     "loi": "DELIBERATION-N°-001-FIXANT-LES-MODALITES-PRATIQUES",
+     "ref": "Article 8.2"
+    },
+    {
+     "id": "pc-le-code-de-prevoyance-social-ivoirien-2018-1b897b#article-161",
+     "loi": "LE-CODE-DE-PREVOYANCE-SOCIAL-IVOIRIEN-2018",
+     "ref": "Article 161"
+    },
+    {
+     "id": "pc-deliberation-n-001-fixant-les-modalites-pratiques-de-li-ec8128#article-9.5",
+     "loi": "DELIBERATION-N°-001-FIXANT-LES-MODALITES-PRATIQUES",
+     "ref": "Article 9.5"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Mon employeur doit-il me déclarer à la CNPS ?",
+   "attendus": 13,
+   "rang": 52,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "pc-rci-decret-2012-1123-application-code-investissements-b3a893#article-9",
+     "loi": "Decret-2012-1123-application-code-investissements",
+     "ref": "Article 9"
+    },
+    {
+     "id": "pc-deliberation-n-004-fixant-les-modalites-pratiques-de-de-8106f5#article-2",
+     "loi": "DELIBERATION-N°-004-FIXANT-LES-MODALITES-PRATIQUES",
+     "ref": "Article 2"
+    },
+    {
+     "id": "ci-code-travail-2025#b26-article-78",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 78"
+    },
+    {
+     "id": "pc-deliberation-n-004-fixant-les-modalites-pratiques-de-de-8106f5#article-5",
+     "loi": "DELIBERATION-N°-004-FIXANT-LES-MODALITES-PRATIQUES",
+     "ref": "Article 5"
+    },
+    {
+     "id": "ci-code-travail-2025#article-11.1",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 11.1"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Quelles sont les règles du télétravail ?",
+   "attendus": 3,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "pc-decret-n2022-31-du-12-janvier-2022-fixant-les-modalites-6636c7#b1-article-7",
+     "loi": "Décret n°2022-31 du 12 janvier 2022 fixant les mod",
+     "ref": "Article 7"
+    },
+    {
+     "id": "pc-decret-n2022-31-du-12-janvier-2022-fixant-les-modalites-6636c7#b1-article-9",
+     "loi": "Décret n°2022-31 du 12 janvier 2022 fixant les mod",
+     "ref": "Article 9"
+    },
+    {
+     "id": "pc-decret-n2022-31-du-12-janvier-2022-fixant-les-modalites-6636c7#article-11",
+     "loi": "Décret n°2022-31 du 12 janvier 2022 fixant les mod",
+     "ref": "Article 11"
+    },
+    {
+     "id": "pc-decret-n2022-31-du-12-janvier-2022-fixant-les-modalites-6636c7#article-22",
+     "loi": "Décret n°2022-31 du 12 janvier 2022 fixant les mod",
+     "ref": "Article 22"
+    },
+    {
+     "id": "pc-decret-n2022-31-du-12-janvier-2022-fixant-les-modalites-6636c7#b1-article-6-nouveau",
+     "loi": "Décret n°2022-31 du 12 janvier 2022 fixant les mod",
+     "ref": "Article 6 nouveau"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Comment fonctionne le travail temporaire par une agence d'intérim ?",
+   "attendus": 47,
+   "rang": 4,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-code-travail-2025#b26-article-19",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 19"
+    },
+    {
+     "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-19",
+     "loi": "Convention-Collective-Interprofessionnelle-1977",
+     "ref": "Article 19"
+    },
+    {
+     "id": "pc-decret-n-2020-308-du-4-mars-2020-fixant-les-modalites-d-c4a41b#article-18",
+     "loi": "Decret-n-¦2020-308-du-4-mars-2020-fixant-les-modal",
+     "ref": "Article 18"
+    },
+    {
+     "id": "pc-rci-decret-1996-194-travail-temporaire-a7eb42#article-11",
+     "loi": "Decret-1996-194-travail-temporaire",
+     "ref": "Article 11"
+    },
+    {
+     "id": "pc-rci-decret-1996-194-travail-temporaire-a7eb42#article-20",
+     "loi": "Decret-1996-194-travail-temporaire",
+     "ref": "Article 20"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Est-ce qu'un stagiaire doit être rémunéré ?",
+   "attendus": 6,
+   "rang": 2,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-50",
+     "loi": "Convention-Collective-Interprofessionnelle-1977",
+     "ref": "Article 50"
+    },
+    {
+     "id": "ci-code-travail-2025#article-13.12",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 13.12"
+    },
+    {
+     "id": "ci-code-travail-2025#article-13.19",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 13.19"
+    },
+    {
+     "id": "ci-code-travail-2025#article-13.14",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 13.14"
+    },
+    {
+     "id": "ci-code-travail-2025#article-31.5",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 31.5"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Combien de délégués du personnel dans mon entreprise ?",
+   "attendus": 75,
+   "rang": 2,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "pc-rci-decret-1996-207-delegues-personnels-delegues-syndic-3e4484#article-30",
+     "loi": "Decret-1996-207-delegues-personnels-delegues-syndi",
+     "ref": "Article 30"
+    },
+    {
+     "id": "pc-rci-decret-1996-207-delegues-personnels-delegues-syndic-3e4484#article-20",
+     "loi": "Decret-1996-207-delegues-personnels-delegues-syndi",
+     "ref": "Article 20"
+    },
+    {
+     "id": "ci-code-travail-2025#article-61.13",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 61.13"
+    },
+    {
+     "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-89",
+     "loi": "Convention-Collective-Interprofessionnelle-1977",
+     "ref": "Article 89"
+    },
+    {
+     "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-84",
+     "loi": "Convention-Collective-Interprofessionnelle-1977",
+     "ref": "Article 84"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Mon contrat est-il suspendu si je suis malade ?",
+   "attendus": 20,
+   "rang": 3,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "pc-rci-decret-1996-198-suspension-contrat-maladie-travaill-5e3f0c#article-1",
+     "loi": "Decret-1996-198-suspension-contrat-maladie-travail",
+     "ref": "Article 1"
+    },
+    {
+     "id": "pc-rci-decret-1996-198-suspension-contrat-maladie-travaill-5e3f0c#article-3",
+     "loi": "Decret-1996-198-suspension-contrat-maladie-travail",
+     "ref": "Article 3"
+    },
+    {
+     "id": "pc-rci-decret-1996-198-suspension-contrat-maladie-travaill-5e3f0c#article-13",
+     "loi": "Decret-1996-198-suspension-contrat-maladie-travail",
+     "ref": "Article 13"
+    },
+    {
+     "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-37",
+     "loi": "Convention-Collective-Interprofessionnelle-1977",
+     "ref": "Article 37"
+    },
+    {
+     "id": "ci-code-travail-2025#b8-article-1",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 1"
+    }
+   ]
+  },
+  {
+   "domaine": "travail",
+   "question": "Mon entreprise doit-elle avoir un règlement intérieur ?",
+   "attendus": 44,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "pc-rci-decret-1996-197-reglement-interieur-entreprises-520da2#article-16",
+     "loi": "Decret-1996-197-reglement-interieur-entreprises",
+     "ref": "Article 16"
+    },
+    {
+     "id": "pc-rci-decret-1996-197-reglement-interieur-entreprises-520da2#article-10",
+     "loi": "Decret-1996-197-reglement-interieur-entreprises",
+     "ref": "Article 10"
+    },
+    {
+     "id": "pc-rci-decret-1996-197-reglement-interieur-entreprises-520da2#article-9",
+     "loi": "Decret-1996-197-reglement-interieur-entreprises",
+     "ref": "Article 9"
+    },
+    {
+     "id": "ci-code-travail-2025#article-16.1",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 16.1"
+    },
+    {
+     "id": "pc-rci-decret-1996-197-reglement-interieur-entreprises-520da2#article-15",
+     "loi": "Decret-1996-197-reglement-interieur-entreprises",
+     "ref": "Article 15"
+    }
+   ]
+  },
+  {
+   "domaine": "affaires",
+   "question": "Quel est le capital minimum pour créer une SARL ?",
+   "attendus": 1,
+   "rang": 8,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "pc-decret-n2018-397-revalorisation-rentes-et-allocations-31dece#article-5",
+     "loi": "Décret n°2018-397 revalorisation rentes et allocat",
+     "ref": "Article 5"
+    },
+    {
+     "id": "ohada-auscgie-2014#article-368",
+     "loi": "Acte uniforme revise relatif au droit des societes",
+     "ref": "Article 368"
+    },
+    {
+     "id": "ohada-auscgie-2014#article-387",
+     "loi": "Acte uniforme revise relatif au droit des societes",
+     "ref": "Article 387"
+    },
+    {
+     "id": "ohada-auscgie-2014#article-824",
+     "loi": "Acte uniforme revise relatif au droit des societes",
+     "ref": "Article 824"
+    },
+    {
+     "id": "ohada-auscgie-2014#article-66",
+     "loi": "Acte uniforme revise relatif au droit des societes",
+     "ref": "Article 66"
+    }
+   ]
+  },
+  {
+   "domaine": "affaires",
+   "question": "Comment immatriculer mon entreprise au registre du commerce ?",
+   "attendus": 40,
+   "rang": 3,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ohada-auscgie-2014#article-16",
+     "loi": "Acte uniforme revise relatif au droit des societes",
+     "ref": "Article 16"
+    },
+    {
+     "id": "ohada-auscgie-2014#article-398",
+     "loi": "Acte uniforme revise relatif au droit des societes",
+     "ref": "Article 398"
+    },
+    {
+     "id": "ohada-audcg-2010#article-64",
+     "loi": "Acte uniforme portant sur le droit commercial gene",
+     "ref": "Article 64"
+    },
+    {
+     "id": "ohada-audcg-2010#article-60",
+     "loi": "Acte uniforme portant sur le droit commercial gene",
+     "ref": "Article 60"
+    },
+    {
+     "id": "ohada-aus-suretes#article-52",
+     "loi": "Acte uniforme portant organisation des suretes (15",
+     "ref": "Article 52"
+    }
+   ]
+  },
+  {
+   "domaine": "affaires",
+   "question": "Qui est considéré comme commerçant ?",
+   "attendus": 24,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ohada-audcg-2010#article-7",
+     "loi": "Acte uniforme portant sur le droit commercial gene",
+     "ref": "Article 7"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b12-article-159",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 159"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b11-article-8",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 8"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b4-article-5",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 5"
+    },
+    {
+     "id": "ci-code-penal-2025#b1-article-68",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 68"
+    }
+   ]
+  },
+  {
+   "domaine": "affaires",
+   "question": "Comment récupérer rapidement une créance impayée ?",
+   "attendus": 17,
+   "rang": 41,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ohada-aus-suretes#article-91",
+     "loi": "Acte uniforme portant organisation des suretes (15",
+     "ref": "Article 91"
+    },
+    {
+     "id": "ohada-aus-suretes#article-134",
+     "loi": "Acte uniforme portant organisation des suretes (15",
+     "ref": "Article 134"
+    },
+    {
+     "id": "ohada-aus-suretes#article-69",
+     "loi": "Acte uniforme portant organisation des suretes (15",
+     "ref": "Article 69"
+    },
+    {
+     "id": "ohada-aus-suretes#article-86",
+     "loi": "Acte uniforme portant organisation des suretes (15",
+     "ref": "Article 86"
+    },
+    {
+     "id": "ci_cp_art453",
+     "loi": "Code pénal ivoirien (éd. 2025 consolidée)",
+     "ref": "Article 453"
+    }
+   ]
+  },
+  {
+   "domaine": "affaires",
+   "question": "Que risque la personne qui se porte caution d'un prêt ?",
+   "attendus": 11,
+   "rang": 5,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci_cp_art391",
+     "loi": "Code pénal ivoirien (éd. 2025 consolidée)",
+     "ref": "Article 391"
+    },
+    {
+     "id": "ci-code-penal-2025#article-391",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 391"
+    },
+    {
+     "id": "ohada-aus-suretes#article-37",
+     "loi": "Acte uniforme portant organisation des suretes (15",
+     "ref": "Article 37"
+    },
+    {
+     "id": "ci_cp_art439",
+     "loi": "Code pénal ivoirien (éd. 2025 consolidée)",
+     "ref": "Article 439"
+    },
+    {
+     "id": "ohada-aus-suretes#article-17",
+     "loi": "Acte uniforme portant organisation des suretes (15",
+     "ref": "Article 17"
+    }
+   ]
+  },
+  {
+   "domaine": "affaires",
+   "question": "Quels sont mes droits de locataire dans un bail commercial ?",
+   "attendus": 49,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ohada-audcg-2010#article-130",
+     "loi": "Acte uniforme portant sur le droit commercial gene",
+     "ref": "Article 130"
+    },
+    {
+     "id": "ohada-audcg-2010#article-140",
+     "loi": "Acte uniforme portant sur le droit commercial gene",
+     "ref": "Article 140"
+    },
+    {
+     "id": "ohada-audcg-2010#article-139",
+     "loi": "Acte uniforme portant sur le droit commercial gene",
+     "ref": "Article 139"
+    },
+    {
+     "id": "ohada-audcg-2010#article-128",
+     "loi": "Acte uniforme portant sur le droit commercial gene",
+     "ref": "Article 128"
+    },
+    {
+     "id": "ohada-audcg-2010#article-126",
+     "loi": "Acte uniforme portant sur le droit commercial gene",
+     "ref": "Article 126"
+    }
+   ]
+  },
+  {
+   "domaine": "affaires",
+   "question": "Comment dissoudre une société ?",
+   "attendus": 42,
+   "rang": 15,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ohada-ausc-cooperatives#article-179",
+     "loi": "Acte uniforme relatif au droit des societes cooper",
+     "ref": "Article 179"
+    },
+    {
+     "id": "ohada-ausc-cooperatives#article-366",
+     "loi": "Acte uniforme relatif au droit des societes cooper",
+     "ref": "Article 366"
+    },
+    {
+     "id": "ohada-ausc-cooperatives#article-178",
+     "loi": "Acte uniforme relatif au droit des societes cooper",
+     "ref": "Article 178"
+    },
+    {
+     "id": "ohada-auscgie-2014#article-551",
+     "loi": "Acte uniforme revise relatif au droit des societes",
+     "ref": "Article 551"
+    },
+    {
+     "id": "pc-loi-sode-n-2020-626-du-14-aout-2020-pd-9e4856#article-69",
+     "loi": "Loi-SODE N°-2020-626-du-14-aout-2020.pd",
+     "ref": "Article 69"
+    }
+   ]
+  },
+  {
+   "domaine": "affaires",
+   "question": "Mon entreprise ne peut plus payer ses dettes, que faire ?",
+   "attendus": 33,
+   "rang": 52,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ohada-aus-suretes#article-30",
+     "loi": "Acte uniforme portant organisation des suretes (15",
+     "ref": "Article 30"
+    },
+    {
+     "id": "ohada-aus-suretes#article-23",
+     "loi": "Acte uniforme portant organisation des suretes (15",
+     "ref": "Article 23"
+    },
+    {
+     "id": "ci-code-civil-2-2023#article-611",
+     "loi": "Code civil, tome II (2023)",
+     "ref": "Article 611"
+    },
+    {
+     "id": "ci-code-civil-2-2023#article-612",
+     "loi": "Code civil, tome II (2023)",
+     "ref": "Article 612"
+    },
+    {
+     "id": "ohada-auprsrve#article-92",
+     "loi": "Acte uniforme revise portant organisation des proc",
+     "ref": "Article 92"
+    }
+   ]
+  },
+  {
+   "domaine": "affaires",
+   "question": "Quelles sont les obligations du vendeur dans une vente commerciale ?",
+   "attendus": 6,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ohada-audcg-2010#article-281",
+     "loi": "Acte uniforme portant sur le droit commercial gene",
+     "ref": "Article 281"
+    },
+    {
+     "id": "ohada-audcg-2010#article-286",
+     "loi": "Acte uniforme portant sur le droit commercial gene",
+     "ref": "Article 286"
+    },
+    {
+     "id": "ohada-audcg-2010#article-287",
+     "loi": "Acte uniforme portant sur le droit commercial gene",
+     "ref": "Article 287"
+    },
+    {
+     "id": "ohada-audcg-2010#article-291",
+     "loi": "Acte uniforme portant sur le droit commercial gene",
+     "ref": "Article 291"
+    },
+    {
+     "id": "ohada-audcg-2010#article-261",
+     "loi": "Acte uniforme portant sur le droit commercial gene",
+     "ref": "Article 261"
+    }
+   ]
+  },
+  {
+   "domaine": "affaires",
+   "question": "Comment se passe une médiation pour régler un litige commercial ?",
+   "attendus": 17,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "pc-ohada-acte-uniforme-2017-mediation-32bce6#article-1",
+     "loi": "OHADA-Acte-Uniforme-2017-mediation",
+     "ref": "Article 1"
+    },
+    {
+     "id": "pc-ohada-acte-uniforme-2017-mediation-32bce6#article-7",
+     "loi": "OHADA-Acte-Uniforme-2017-mediation",
+     "ref": "Article 7"
+    },
+    {
+     "id": "ohada-audcg-2010#article-21",
+     "loi": "Acte uniforme portant sur le droit commercial gene",
+     "ref": "Article 21"
+    },
+    {
+     "id": "pc-ohada-acte-uniforme-2017-mediation-32bce6#article-2",
+     "loi": "OHADA-Acte-Uniforme-2017-mediation",
+     "ref": "Article 2"
+    },
+    {
+     "id": "pc-ohada-acte-uniforme-2017-mediation-32bce6#article-13",
+     "loi": "OHADA-Acte-Uniforme-2017-mediation",
+     "ref": "Article 13"
+    }
+   ]
+  },
+  {
+   "domaine": "foncier",
+   "question": "Comment obtenir un certificat foncier pour mon terrain au village ?",
+   "attendus": 17,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-loi-2019-868-foncier-rural-an#b1-article-8-bis",
+     "loi": "Loi modificative du domaine foncier rural (2019-86",
+     "ref": "Article 8 bis"
+    },
+    {
+     "id": "pc-decret-droit-foncier-2023-238-2067a5#article-30",
+     "loi": "decret droit foncier 2023-238",
+     "ref": "Article 30"
+    },
+    {
+     "id": "pc-decret-droit-foncier-2023-238-2067a5#article-31",
+     "loi": "decret droit foncier 2023-238",
+     "ref": "Article 31"
+    },
+    {
+     "id": "ci-loi-98-750-foncier-rural#article-4",
+     "loi": "Loi n 98-750 du 23 decembre 1998 relative au domai",
+     "ref": "Article 4"
+    },
+    {
+     "id": "ci-decret-99-595-consolidation-concessions#article-11",
+     "loi": "Decret n 99-595 du 13 octobre 1999 fixant la proce",
+     "ref": "Article 11"
+    }
+   ]
+  },
+  {
+   "domaine": "foncier",
+   "question": "C'est quoi un arrêté de concession définitive ?",
+   "attendus": 29,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "pc-2021-12-08-d2021-785-procedure-acd-d19fbf#article-23",
+     "loi": "2021-12-08 D2021-785 Procedure ACD",
+     "ref": "Article 23"
+    },
+    {
+     "id": "pc-loi-instituant-code-urbanisme-et-domaine-foncier-urbain-693b40#article-224",
+     "loi": "LOI INSTITUANT CODE URBANISME ET DOMAINE FONCIER U",
+     "ref": "Article 224"
+    },
+    {
+     "id": "pc-2021-12-08-d2021-785-procedure-acd-d19fbf#article-13",
+     "loi": "2021-12-08 D2021-785 Procedure ACD",
+     "ref": "Article 13"
+    },
+    {
+     "id": "pc-2021-12-08-d2021-785-procedure-acd-d19fbf#article-7",
+     "loi": "2021-12-08 D2021-785 Procedure ACD",
+     "ref": "Article 7"
+    },
+    {
+     "id": "pc-2021-12-08-d2021-785-procedure-acd-d19fbf#article-20",
+     "loi": "2021-12-08 D2021-785 Procedure ACD",
+     "ref": "Article 20"
+    }
+   ]
+  },
+  {
+   "domaine": "foncier",
+   "question": "Un étranger peut-il acheter une terre au village ?",
+   "attendus": 1,
+   "rang": 50,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-loi-98-750-foncier-rural#article-12",
+     "loi": "Loi n 98-750 du 23 decembre 1998 relative au domai",
+     "ref": "Article 12"
+    },
+    {
+     "id": "ci-decret-99-595-consolidation-concessions#article-6",
+     "loi": "Decret n 99-595 du 13 octobre 1999 fixant la proce",
+     "ref": "Article 6"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b3-article-56",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 56"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b3-article-45",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 45"
+    },
+    {
+     "id": "pc-rci-decret-1999-594-application-domaine-foncier-rural-d53f2c#b1-article-8",
+     "loi": "Decret-1999-594-application-domaine-foncier-rural",
+     "ref": "Article 8"
+    }
+   ]
+  },
+  {
+   "domaine": "foncier",
+   "question": "Comment obtenir un permis de construire ?",
+   "attendus": 3,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "pc-loi-instituant-code-urbanisme-et-domaine-foncier-urbain-693b40#article-47",
+     "loi": "LOI INSTITUANT CODE URBANISME ET DOMAINE FONCIER U",
+     "ref": "Article 47"
+    },
+    {
+     "id": "ci-code-penal-2025#b2-article-41",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 41"
+    },
+    {
+     "id": "pc-loi-instituant-code-urbanisme-et-domaine-foncier-urbain-693b40#article-90",
+     "loi": "LOI INSTITUANT CODE URBANISME ET DOMAINE FONCIER U",
+     "ref": "Article 90"
+    },
+    {
+     "id": "ci-code-penal-2025#b2-article-30",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 30"
+    },
+    {
+     "id": "ohada-aus-suretes#article-212",
+     "loi": "Acte uniforme portant organisation des suretes (15",
+     "ref": "Article 212"
+    }
+   ]
+  },
+  {
+   "domaine": "foncier",
+   "question": "Que sont les droits coutumiers sur la terre ?",
+   "attendus": 9,
+   "rang": 2,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "pc-loi-instituant-code-urbanisme-et-domaine-foncier-urbain-693b40#article-272",
+     "loi": "LOI INSTITUANT CODE URBANISME ET DOMAINE FONCIER U",
+     "ref": "Article 272"
+    },
+    {
+     "id": "ci-loi-98-750-foncier-rural#article-8",
+     "loi": "Loi n 98-750 du 23 decembre 1998 relative au domai",
+     "ref": "Article 8"
+    },
+    {
+     "id": "pc-rci-code-2019-forestier-a277db#article-25",
+     "loi": "Code-2019-forestier",
+     "ref": "Article 25"
+    },
+    {
+     "id": "ci-loi-98-750-foncier-rural#article-3",
+     "loi": "Loi n 98-750 du 23 decembre 1998 relative au domai",
+     "ref": "Article 3"
+    },
+    {
+     "id": "pc-loi-instituant-code-urbanisme-et-domaine-foncier-urbain-693b40#article-167",
+     "loi": "LOI INSTITUANT CODE URBANISME ET DOMAINE FONCIER U",
+     "ref": "Article 167"
+    }
+   ]
+  },
+  {
+   "domaine": "famille",
+   "question": "À quel âge peut-on se marier ?",
+   "attendus": 2,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci_mariage_art2",
+     "loi": "Loi n° 2019-570 du 26 juin 2019 relative au mariag",
+     "ref": "Article 2"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b8-article-3",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 3"
+    },
+    {
+     "id": "ci_cedef_art16",
+     "loi": "Convention sur l'élimination de toutes les formes ",
+     "ref": "Article 16"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b8-article-18",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 18"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b2-article-7",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 7"
+    }
+   ]
+  },
+  {
+   "domaine": "famille",
+   "question": "Comment divorcer d'un commun accord ?",
+   "attendus": 9,
+   "rang": 2,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-code-civil-1-2023#b1-article-4",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 4"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b6-article-4",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 4"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b6-article-24",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 24"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b6-article-10",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 10"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b6-article-14",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 14"
+    }
+   ]
+  },
+  {
+   "domaine": "famille",
+   "question": "Mon mari est décédé, qui hérite de ses biens ?",
+   "attendus": 17,
+   "rang": 8,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci_maputo_art21",
+     "loi": "Protocole de Maputo — Protocole à la Charte africa",
+     "ref": "Article 21"
+    },
+    {
+     "id": "ci-code-civil-2-2023#article-539",
+     "loi": "Code civil, tome II (2023)",
+     "ref": "Article 539"
+    },
+    {
+     "id": "ci_succ_art28",
+     "loi": "Loi n° 2019-573 du 26 juin 2019 relative aux succe",
+     "ref": "Article 28"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b10-article-76",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 76"
+    },
+    {
+     "id": "ci-loi-2019-570-mariage#b1-article-8",
+     "loi": "Loi n 2019-570 relative au mariage",
+     "ref": "Article 8"
+    }
+   ]
+  },
+  {
+   "domaine": "famille",
+   "question": "Dans quel délai déclarer la naissance d'un enfant ?",
+   "attendus": 15,
+   "rang": 3,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-code-civil-1-2023#b3-article-41",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 41"
+    },
+    {
+     "id": "ci_etatcivil_art83",
+     "loi": "Loi n° 2018-862 relative à l'état civil modifiée p",
+     "ref": "Article 83 nouveau"
+    },
+    {
+     "id": "ci-loi-2018-862-etat-civil#article-41",
+     "loi": "Loi n 2018-862 relative a l'etat civil",
+     "ref": "Article 41"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b3-article-46",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 46"
+    },
+    {
+     "id": "ci-loi-2018-862-etat-civil#article-46",
+     "loi": "Loi n 2018-862 relative a l'etat civil",
+     "ref": "Article 46"
+    }
+   ]
+  },
+  {
+   "domaine": "famille",
+   "question": "Mon ex refuse de payer la pension alimentaire des enfants",
+   "attendus": 10,
+   "rang": 2,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci_cp_art453",
+     "loi": "Code pénal ivoirien (éd. 2025 consolidée)",
+     "ref": "Article 453"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b6-article-42",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 42"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b6-article-51",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 51"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b12-article-23",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 23"
+    },
+    {
+     "id": "ci_cp_art452",
+     "loi": "Code pénal ivoirien (éd. 2025 consolidée)",
+     "ref": "Article 452"
+    }
+   ]
+  },
+  {
+   "domaine": "famille",
+   "question": "Le père n'a pas reconnu mon enfant, que faire ?",
+   "attendus": 4,
+   "rang": 7,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-code-civil-1-2023#b7-article-10",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 10"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b2-article-6",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 6"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b2-article-3",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 3"
+    },
+    {
+     "id": "ci_cp_art432",
+     "loi": "Code pénal ivoirien (éd. 2025 consolidée)",
+     "ref": "Article 432"
+    },
+    {
+     "id": "ci_filiation_art26",
+     "loi": "Loi n° 2019-571 du 26 juin 2019 relative à la fili",
+     "ref": "Article 26"
+    }
+   ]
+  },
+  {
+   "domaine": "civil",
+   "question": "Quelles conditions pour qu'un contrat soit valable ?",
+   "attendus": 1,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-code-civil-2-2023#article-717",
+     "loi": "Code civil, tome II (2023)",
+     "ref": "Article 717"
+    },
+    {
+     "id": "ohada-aus-suretes#article-82",
+     "loi": "Acte uniforme portant organisation des suretes (15",
+     "ref": "Article 82"
+    },
+    {
+     "id": "pc-rci-decret-1996-198-suspension-contrat-maladie-travaill-5e3f0c#article-1",
+     "loi": "Decret-1996-198-suspension-contrat-maladie-travail",
+     "ref": "Article 1"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b12-article-37",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 37"
+    },
+    {
+     "id": "ci-code-travail-2025#b8-article-1",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 1"
+    }
+   ]
+  },
+  {
+   "domaine": "penal",
+   "question": "Quelqu'un me menace de mort, que dit la loi ?",
+   "attendus": 45,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci_cp_art444",
+     "loi": "Code pénal ivoirien (éd. 2025 consolidée)",
+     "ref": "Article 444"
+    },
+    {
+     "id": "ci-code-penal-2025#article-444-nouveau",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 444 nouveau"
+    },
+    {
+     "id": "ci-code-penal-2025#article-281",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 281"
+    },
+    {
+     "id": "ci-code-penal-2025#article-445-nouveau",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 445 nouveau"
+    },
+    {
+     "id": "ci-code-penal-2025#article-403-nouveau",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 403 nouveau"
+    }
+   ]
+  },
+  {
+   "domaine": "penal",
+   "question": "Mon mari me frappe, que dit la loi ?",
+   "attendus": 3,
+   "rang": null,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci_cp_art383",
+     "loi": "Code pénal ivoirien (éd. 2025 consolidée)",
+     "ref": "Article 383"
+    },
+    {
+     "id": "ci-loi-2019-570-mariage#article-55",
+     "loi": "Loi n 2019-570 relative au mariage",
+     "ref": "Article 55"
+    },
+    {
+     "id": "pc-loi-instituant-code-urbanisme-et-domaine-foncier-urbain-693b40#article-256",
+     "loi": "LOI INSTITUANT CODE URBANISME ET DOMAINE FONCIER U",
+     "ref": "Article 256"
+    },
+    {
+     "id": "ci-loi-2019-570-mariage#b1-article-2",
+     "loi": "Loi n 2019-570 relative au mariage",
+     "ref": "Article 2"
+    },
+    {
+     "id": "ci-loi-2019-570-mariage#b1-article-7",
+     "loi": "Loi n 2019-570 relative au mariage",
+     "ref": "Article 7"
+    }
+   ]
+  },
+  {
+   "domaine": "penal",
+   "question": "Quelle est la peine pour un vol ?",
+   "attendus": 2,
+   "rang": 6,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-code-penal-2025#article-459",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 459"
+    },
+    {
+     "id": "ci-code-penal-2025#article-478",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 478"
+    },
+    {
+     "id": "ci-code-penal-2025#article-123",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 123"
+    },
+    {
+     "id": "ci-code-penal-2025#b2-article-42",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 42"
+    },
+    {
+     "id": "ci-code-penal-2025#article-9",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 9"
+    }
+   ]
+  },
+  {
+   "domaine": "penal",
+   "question": "Que risque quelqu'un qui m'insulte ou me diffame sur Facebook ?",
+   "attendus": 3,
+   "rang": 6,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci_cyber_art60",
+     "loi": "Loi n° 2013-451 modifiée par Loi n° 2023-593 (Cybe",
+     "ref": "Article 60 nouveau"
+    },
+    {
+     "id": "ci-code-penal-2025#article-183-nouveau",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 183 nouveau"
+    },
+    {
+     "id": "ci_arrete0075_art1_2",
+     "loi": "Arrêté n° 0075/MEN/DELC du 28 septembre 2009 (Inte",
+     "ref": "Articles 1er et 2"
+    },
+    {
+     "id": "ci-code-penal-2025#b9-article-15",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 15"
+    },
+    {
+     "id": "ci-code-penal-2025#b9-article-11",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 11"
+    }
+   ]
+  },
+  {
+   "domaine": "penal",
+   "question": "Quelle est la peine pour un viol ?",
+   "attendus": 10,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci_cp_art403",
+     "loi": "Code pénal ivoirien (éd. 2025 consolidée)",
+     "ref": "Article 403"
+    },
+    {
+     "id": "ci-code-penal-2025#article-403-nouveau",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 403 nouveau"
+    },
+    {
+     "id": "ci_cp_art404",
+     "loi": "Code pénal ivoirien (éd. 2025 consolidée)",
+     "ref": "Article 404"
+    },
+    {
+     "id": "ci-code-penal-2025#article-404",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 404"
+    },
+    {
+     "id": "ci-code-penal-2025#b4-article-15",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 15"
+    }
+   ]
+  },
+  {
+   "domaine": "penal",
+   "question": "Qu'est-ce que la traite des personnes ?",
+   "attendus": 10,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-loi-2016-111-traite#article-3",
+     "loi": "Loi n 2016-111 relative a la lutte contre la trait",
+     "ref": "Article 3"
+    },
+    {
+     "id": "ci-loi-2016-111-traite#article-4",
+     "loi": "Loi n 2016-111 relative a la lutte contre la trait",
+     "ref": "Article 4"
+    },
+    {
+     "id": "ci-loi-2016-111-traite#article-19",
+     "loi": "Loi n 2016-111 relative a la lutte contre la trait",
+     "ref": "Article 19"
+    },
+    {
+     "id": "ci-loi-2016-111-traite#article-1",
+     "loi": "Loi n 2016-111 relative a la lutte contre la trait",
+     "ref": "Article 1"
+    },
+    {
+     "id": "ci_cnltp_art3",
+     "loi": "Décret n° 2017-227 du 13 avril 2017 (Comité Nation",
+     "ref": "Article 3"
+    }
+   ]
+  },
+  {
+   "domaine": "penal",
+   "question": "Je suis harcelée sexuellement par mon chef au travail",
+   "attendus": 5,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci_travail_art5",
+     "loi": "Code du travail ivoirien (éd. 2025 consolidée)",
+     "ref": "Article 5"
+    },
+    {
+     "id": "ci-code-travail-2025#article-5",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 5"
+    },
+    {
+     "id": "ci-code-penal-2025#article-418",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 418"
+    },
+    {
+     "id": "ci_cp_art418",
+     "loi": "Code pénal ivoirien (éd. 2025 consolidée)",
+     "ref": "Article 418"
+    },
+    {
+     "id": "ci_cp_art419_1",
+     "loi": "Code pénal ivoirien (éd. 2025 consolidée)",
+     "ref": "Article 419-1"
+    }
+   ]
+  },
+  {
+   "domaine": "penal",
+   "question": "Peut-on se défendre si on est attaqué ?",
+   "attendus": 5,
+   "rang": 2,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-code-penal-2025#article-97",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 97"
+    },
+    {
+     "id": "ci-code-penal-2025#b1-article-64",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 64"
+    },
+    {
+     "id": "ci-code-penal-2025#article-522",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 522"
+    },
+    {
+     "id": "ci-code-penal-2025#article-170",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 170"
+    },
+    {
+     "id": "ci-code-penal-2025#article-541",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 541"
+    }
+   ]
+  }
+ ]
+}
