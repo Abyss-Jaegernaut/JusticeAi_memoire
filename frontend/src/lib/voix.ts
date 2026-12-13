@@ -337,7 +337,7 @@ export function useLecture() {
       const synthese = window.speechSynthesis;
       const voix = synthese.getVoices().find((v) => /^fr/i.test(v.lang));
       let parle = false;
-      const minuteur = window.setInterval(() => { niveauVoix.valeur = parle && !synthese.paused ? 0.22 + Math.random() * 0.5 : 0; }, 90);
+      const minuteur = window.setInterval(() => { niveauVoix.valeur = parle && !synthese.paused ? 0.3 + 0.22 * Math.abs(Math.sin(Date.now() / 170)) * (0.65 + 0.35 * Math.sin(Date.now() / 560)) : 0; }, 60);
       finNiveau.current?.();
       finNiveau.current = () => { window.clearInterval(minuteur); niveauVoix.valeur = 0; };
       let k = 0;

@@ -661,6 +661,7 @@ mark { background: rgba(255, 213, 79, .35); color: inherit; border-radius: 3px; 
 .live-ecran[data-etat="reflexion"] .live-halo, .live-ecran[data-etat="transcription"] .live-halo { background: radial-gradient(circle, rgba(150, 140, 255, .5), rgba(150, 140, 255, 0) 66%); box-shadow: 0 0 0 1px rgba(160, 150, 255, .3), 0 0 46px rgba(140, 130, 255, .4); }
 .live-ecran[data-etat="reflexion"] .live-halo, .live-ecran[data-etat="transcription"] .live-halo { animation: live-respire 1.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .live-balayage, .live-orbite b, .live-orbite i { animation: none !important; } }
+.live-halo { transform: scale(calc(1 + var(--n) * .12)); transition: opacity .5s, transform .12s ease-out; will-change: transform; }
 .live-onde:nth-of-type(3) { animation-delay: .8s !important; }
 .live-onde:nth-of-type(4) { animation-delay: 1.6s !important; }
 @keyframes live-onde { 0% { transform: scale(.75); opacity: .75; } 100% { transform: scale(1.5); opacity: 0; } }

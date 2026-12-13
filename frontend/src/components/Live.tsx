@@ -170,8 +170,12 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
   // Le niveau sonore (micro ou voix de Libra) pilote les ondes, le halo et les barres via la variable CSS --n.
   useEffect(() => {
     let id = 0;
+    let lisse = 0;
     const boucle = () => {
-      racine.current?.style.setProperty("--n", niveauVoix.valeur.toFixed(3));
+      // Lissé : le halo suit la voix sans trembler.
+      const cible = niveauVoix.valeur;
+      lisse += (cible - lisse) * (cible > lisse ? 0.28 : 0.06);
+      racine.current?.style.setProperty("--n", lisse.toFixed(3));
       id = requestAnimationFrame(boucle);
     };
     id = requestAnimationFrame(boucle);
