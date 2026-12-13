@@ -1,0 +1,39 @@
+{
+  "neutre": [
+    "D'accord, je regarde ça.",
+    "Très bien, je vérifie dans les textes.",
+    "Bien reçu, je cherche tout de suite.",
+    "Entendu, une seconde, je consulte les lois.",
+    "D'accord, je cherche ce que dit la loi."
+  ],
+  "agacement": [
+    "Je comprends que ce soit agaçant. Je regarde ça tout de suite.",
+    "Je sens que cette situation vous pèse. Je cherche ce que dit la loi.",
+    "Cette situation est agaçante, je comprends. Je regarde les textes."
+  ],
+  "urgent": [
+    "Je comprends, c'est important. Je cherche ça tout de suite.",
+    "D'accord, c'est sérieux. Je regarde ce que dit la loi.",
+    "Je vous écoute, c'est important. Je consulte les textes."
+  ],
+  "famille": [
+    "D'accord, c'est un sujet délicat. Je regarde ce que dit la loi.",
+    "Je comprends, une question de famille. Je consulte les textes."
+  ],
+  "travail": [
+    "Je vois, une question de travail. Je regarde le code du travail.",
+    "D'accord, un sujet de droit du travail. Je vérifie les textes."
+  ],
+  "logement": [
+    "D'accord, une question de logement ou de terrain. Je regarde les textes.",
+    "Je vois. Je cherche ce que dit la loi sur ce point."
+  ],
+  "entreprise": [
+    "Très bien, une question d'entreprise. Je consulte les actes OHADA.",
+    "D'accord, un sujet de droit des affaires. Je vérifie les textes."
+  ],
+  "merci": [
+    "Avec plaisir, c'est fait pour ça.",
+    "Avec plaisir. N'hésitez pas si vous avez une autre question."
+  ]
+}

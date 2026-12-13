@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { niveauVoix, transcrire, useLecture, voixDisponible } from "@/lib/voix";
 import { useEcouteContinue } from "@/lib/ecouteLive";
+import { choisirReaction, estRemerciement, PREFIXE_REACTION } from "@/lib/reactions";
 import { IcCoche, IcFermer, IcMicro, IcStop } from "./Icones";
 import Mascotte, { type EtatMascotte } from "./Mascotte";
 
@@ -61,6 +62,7 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
   const enonce = useRef(0);
   const salue = useRef(false);
   const libraParle = useRef(false);
+  const derniere = useRef("");
   const fil = useRef<HTMLDivElement>(null);
   const lecture = useLecture();
   // À l'écran, on retire les renvois [1] [2] des articles : ils gênent la lecture et sont déjà absents de la voix.
@@ -84,10 +86,32 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     setSouci("");
     setComprend(true);
     window.setTimeout(() => { if (actuelle()) setComprend(false); }, 2200);
+    const reaction = choisirReaction(t, derniere.current);
+    derniere.current = reaction.phrase;
+    // Un simple « merci » : Libra répond d'un mot, sans lancer de recherche.
+    if (estRemerciement(t)) {
+      await lecture.lire(reaction.cle, reaction.phrase);
+      return;
+    }
     setReflechit(true);
-    void lecture.lire(CLE_ATTENTE, PHRASE_ATTENTE); // Libra prévient qu'elle réfléchit ; la vraie réponse la remplacera
+    // Libra réagit à voix haute tout de suite (phrase préenregistrée) pendant que la réponse se prépare en parallèle.
+    const finReaction = lecture.lire(reaction.cle, reaction.phrase);
+    let prete = false;
+    const question = onQuestion(t);
+    question.then(() => { prete = true; }, () => { prete = true; });
     try {
-      const texte = await onQuestion(t);
+      await finReaction;
+      if (!actuelle()) return;
+      if (!prete) {
+        // La réponse tarde : un court délai, puis seulement « Attends, je réfléchis ».
+        await Promise.race([question.catch(() => undefined), new Promise<void>((fini) => window.setTimeout(fini, 1200))]);
+        if (!actuelle()) return;
+        if (!prete) {
+          await lecture.lire(CLE_ATTENTE, PHRASE_ATTENTE);
+          if (!actuelle()) return;
+        }
+      }
+      const texte = await question;
       if (texte && actuelle()) { setReponse(texte); setReflechit(false); await lecture.lire("live", texte); }
     } catch {
       if (actuelle()) setSouci("Je n'ai pas pu répondre. Réessayez.");
@@ -198,7 +222,9 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
   const [titre, aide] = etat === "ecoute" && micro.parle ? ["Je vous entends", "Faites une pause et je cherche la réponse."] : TEXTES[etat];
   const rang = RANG[etat] ?? -1;
   const libraDit = lecture.courant?.etat === "lecture" && lecture.courant.cle !== CLE_ATTENTE;
-  const mascotte: EtatMascotte = etat === "ecoute" ? "ecoute"
+  const reactionJoue = !micro.parle && lecture.courant?.etat === "lecture" && lecture.courant.cle.startsWith(PREFIXE_REACTION);
+  const mascotte: EtatMascotte = reactionJoue ? "parole"
+    : etat === "ecoute" ? "ecoute"
     : etat === "comprend" ? "compris"
     : etat === "transcription" || etat === "reflexion" ? "reflexion"
     : etat === "lecture" || (etat === "accueil" && libraDit) ? "parole"
