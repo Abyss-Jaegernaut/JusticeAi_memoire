@@ -121,10 +121,19 @@ class FournisseurChaine:
         self.delai_total = delai_total
         self.nom = '+'.join(dict.fromkeys(f.nom for f in self.fournisseurs))
 
+    @staticmethod
+    def _service_en_cause(erreur):
+        # Délai dépassé, serveur en panne ou injoignable : toutes les clés de ce service sont touchées (une 429 ne vise qu'une clé).
+        e = str(erreur)
+        return e in ('TimeoutError', 'URLError', 'ConnectionError') or e.startswith('code HTTP 5')
+
     def analyser(self, consignes, demande, schema):
         fin = time.monotonic() + self.delai_total
         erreurs = []
+        en_panne = set()
         for f in list(self.fournisseurs):
+            if f.nom in en_panne:
+                continue  # inutile d'essayer les autres clés d'un service en panne : on passe au suivant, sans perdre de temps
             reste = fin - time.monotonic()
             if reste < self.DELAI_MINIMAL:
                 break
@@ -134,6 +143,8 @@ class FournisseurChaine:
                 return copie.analyser(consignes, demande, schema)
             except ErreurIA as e:
                 erreurs.append('%s : %s' % (f.nom, e))
+                if self._service_en_cause(e):
+                    en_panne.add(f.nom)
                 if f in self.fournisseurs:
                     self.fournisseurs.remove(f)
                     self.fournisseurs.append(f)

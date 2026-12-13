@@ -159,6 +159,20 @@ class ChaineTests(SimpleTestCase):
         self.assertEqual(chaine.analyser('c', 'd', {}), {'ok': 1})
         self.assertEqual([f.nom for f in chaine.fournisseurs], ['b', 'a'])
 
+    def test_service_en_panne_passe_au_secours_sans_essayer_ses_autres_cles(self):
+        a1 = self.Faux('gemini', ErreurIA('TimeoutError'))
+        a2 = self.Faux('gemini', {'ok': 0})
+        secours = self.Faux('secours', {'ok': 1})
+        chaine = FournisseurChaine([a1, a2, secours], 8)
+        self.assertEqual(chaine.analyser('c', 'd', {}), {'ok': 1})
+        self.assertEqual(a2.appels, [])
+
+    def test_quota_d_une_cle_essaie_la_cle_suivante_du_meme_service(self):
+        a1 = self.Faux('gemini', ErreurIA('code HTTP 429'))
+        a2 = self.Faux('gemini', {'ok': 2})
+        chaine = FournisseurChaine([a1, a2, self.Faux('secours', {'ok': 1})], 8)
+        self.assertEqual(chaine.analyser('c', 'd', {}), {'ok': 2})
+
     def test_tout_echoue(self):
         chaine = FournisseurChaine([self.Faux('a', ErreurIA('x')), self.Faux('b', ErreurIA('y'))], 8)
         with self.assertRaises(ErreurIA):
