@@ -8,6 +8,75 @@ import type { Reponse } from "./types";
 // Rien n'est garde : l'enregistrement part au serveur puis disparait, le son de la lecture n'est pas stocke.
 export const SECONDES_MAX = 55;
 
+// Niveau sonore du moment (0 à 1), micro ou lecture : la mascotte s'en sert pour sa bouche et son antenne.
+export const niveauVoix = { valeur: 0 };
+let ctxAudio: AudioContext | null = null;
+
+export function debloquerAudio() {
+  try {
+    const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    ctxAudio ??= new AC();
+    if (ctxAudio.state !== "running") void ctxAudio.resume();
+  } catch { /* pas de WebAudio : la mascotte bougera sans suivre le son */ }
+}
+
+// Le son ne peut démarrer qu'après un geste de la personne : on prépare l'audio dès son premier toucher.
+export function amorcerAudio() {
+  window.addEventListener("pointerdown", debloquerAudio, { once: true });
+  window.addEventListener("keydown", debloquerAudio, { once: true });
+}
+
+function boucleNiveau(analyseur: AnalyserNode): () => void {
+  const donnees = new Uint8Array(analyseur.fftSize);
+  let vivant = true;
+  const tour = () => {
+    if (!vivant) return;
+    analyseur.getByteTimeDomainData(donnees);
+    let somme = 0;
+    for (let i = 0; i < donnees.length; i++) { const x = (donnees[i] - 128) / 128; somme += x * x; }
+    niveauVoix.valeur += (Math.min(1, Math.sqrt(somme / donnees.length) * 5) - niveauVoix.valeur) * 0.5;
+    requestAnimationFrame(tour);
+  };
+  requestAnimationFrame(tour);
+  return () => { vivant = false; niveauVoix.valeur = 0; };
+}
+
+function mesurerFlux(flux: MediaStream): () => void {
+  try {
+    debloquerAudio();
+    if (!ctxAudio) return () => undefined;
+    const an = ctxAudio.createAnalyser();
+    an.fftSize = 512;
+    const src = ctxAudio.createMediaStreamSource(flux);
+    src.connect(an);
+    const arret = boucleNiveau(an);
+    return () => { arret(); src.disconnect(); };
+  } catch { return () => undefined; }
+}
+
+function mesurerAudio(a: HTMLAudioElement): () => void {
+  try {
+    debloquerAudio();
+    if (ctxAudio && ctxAudio.state === "running") {
+      const an = ctxAudio.createAnalyser();
+      an.fftSize = 512;
+      const src = ctxAudio.createMediaElementSource(a);
+      src.connect(an);
+      an.connect(ctxAudio.destination);
+      return boucleNiveau(an);
+    }
+  } catch { /* on simule ci-dessous */ }
+  // Audio bloqué par le navigateur : la bouche bouge au rythme de la lecture, sans suivre le son.
+  let vivant = true;
+  const tour = (t: number) => {
+    if (!vivant) return;
+    niveauVoix.valeur = a.paused || a.ended ? 0 : 0.3 + 0.25 * Math.abs(Math.sin(t / 110));
+    requestAnimationFrame(tour);
+  };
+  requestAnimationFrame(tour);
+  return () => { vivant = false; niveauVoix.valeur = 0; };
+}
+
 export async function voixDisponible(): Promise<boolean> {
   try {
     const r = await fetch("/api/v1/sante", { cache: "no-store" });
@@ -136,11 +205,13 @@ export function useEnregistrement(onTexte: (texte: string) => void, actif: boole
       return;
     }
     const r = new MediaRecorder(flux);
+    const finNiveau = mesurerFlux(flux);
     const morceaux: Blob[] = [];
     annule.current = false;
     r.ondataavailable = (ev) => { if (ev.data.size) morceaux.push(ev.data); };
     r.onstop = async () => {
       flux.getTracks().forEach((t) => t.stop());
+      finNiveau();
       window.clearTimeout(minuteur.current);
       rec.current = null;
       setEcoute(false);
@@ -177,11 +248,14 @@ export function useLecture() {
   const jeton = useRef(0);
   const fin = useRef<(() => void) | null>(null);
   const cleCourante = useRef<string | null>(null);
+  const finNiveau = useRef<(() => void) | null>(null);
 
   const arreter = useCallback(() => {
     jeton.current++;
     audio.current?.pause();
     audio.current = null;
+    finNiveau.current?.();
+    finNiveau.current = null;
     if (adresse.current) { URL.revokeObjectURL(adresse.current); adresse.current = ""; }
     cleCourante.current = null;
     setCourant(null);
@@ -204,6 +278,7 @@ export function useLecture() {
     const demander = (i: number) => (demandes[i] ??= lireVoix(parties[i]));
     const a = new Audio(); // un seul lecteur pour tous les morceaux
     audio.current = a;
+    finNiveau.current = mesurerAudio(a);
     const jouer = async (i: number) => {
       if (jeton.current !== mon) return;
       if (i >= parties.length) { arreter(); return; }
