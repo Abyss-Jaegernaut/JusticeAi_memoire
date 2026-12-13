@@ -2,6 +2,9 @@
 
     python tools/evaluer_recherche.py            moteur seul (sans IA)
     python tools/evaluer_recherche.py --pipeline avec la reformulation par l'IA et la fusion utilisée par le chat
+    --regler NOM=VALEUR   essaie un réglage de apps.llm.explicatif (ex. PROF_REQ=6), sans rien modifier
+    --diag MOT            détaille les questions dont le texte contient MOT (articles attendus et trouvés)
+    --sans-cache          rappelle l'IA au lieu de relire evaluation/requetes.json
 
 Écrit le détail dans evaluation/recherche_<mode>.json et un résumé lisible.
 """
@@ -51,24 +54,36 @@ def classement_moteur(s, question):
     return [s.cerveau.articles[i]['id'] for _, i in articles[:60]]
 
 
-def classement_pipeline(s, question):
-    requetes = explicatif.reformuler(s, question)
+def classement_pipeline(s, question, cache, sans_cache):
+    if question in cache and not sans_cache:
+        requetes = cache[question]
+    else:
+        requetes = explicatif.reformuler(s, question)
+        cache[question] = requetes
     return list(explicatif.candidats(s, question, requetes, [])) + ['<fin>'], requetes
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--pipeline', action='store_true')
+    p.add_argument('--regler', action='append', default=[])
+    p.add_argument('--diag', default='')
+    p.add_argument('--sans-cache', action='store_true')
     args = p.parse_args()
+    for r in args.regler:
+        nom, valeur = r.split('=')
+        setattr(explicatif, nom, type(getattr(explicatif, nom))(valeur))
     s = service()
     c = s.cerveau
+    fichier_cache = RACINE / 'evaluation' / 'requetes.json'
+    cache = json.loads(fichier_cache.read_text(encoding='utf-8')) if fichier_cache.exists() else {}
     mode = 'pipeline' if args.pipeline else 'moteur'
     rangs, detail = [], []
     for domaine, question, lois, motifs in CAS:
         cibles = attendus(c, lois, motifs)
         requetes = []
         if args.pipeline:
-            ordre, requetes = classement_pipeline(s, question)
+            ordre, requetes = classement_pipeline(s, question, cache, args.sans_cache)
             ordre = [i for i in ordre if i != '<fin>']
         else:
             ordre = classement_moteur(s, question)
@@ -82,6 +97,12 @@ def main():
             uniques.append(i)
         rang = next((n for n, i in enumerate(uniques, 1) if i in cibles), None)
         rangs.append((domaine, rang, len(cibles)))
+        if args.diag and args.diag.lower() in question.lower():
+            print('  requetes :', requetes)
+            for n, i in enumerate(uniques[:14], 1):
+                print('   %2d %s %s %s | %s' % (n, '*' if i in cibles else ' ', c.article[i]['reference'], c.article[i]['loi'][:30], ' '.join(c.article[i]['texte'].split())[:110]))
+            for i in list(cibles)[:4]:
+                print('   attendu :', c.article[i]['reference'], c.article[i]['loi'][:30], '|', ' '.join(c.article[i]['texte'].split())[:140])
         detail.append({'domaine': domaine, 'question': question, 'attendus': len(cibles), 'rang': rang,
                        'requetes': requetes,
                        'premiers': [{'id': i, 'loi': c.article[i]['loi'][:50], 'ref': c.article[i]['reference']} for i in uniques[:5]]})
@@ -106,9 +127,14 @@ def main():
         lignes.append('  - [%s] %s -> rang %s ; premiers : %s' % (d['domaine'], d['question'][:60], d['rang'],
                                                                ' | '.join('%s %s' % (x['ref'], x['loi'][:22]) for x in d['premiers'][:3])))
     resume = '\n'.join(lignes)
+    if args.pipeline and not args.regler:
+        fichier_cache.parent.mkdir(exist_ok=True)
+        fichier_cache.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding='utf-8')
     print('\n' + resume)
     dossier = RACINE / 'evaluation'
     dossier.mkdir(exist_ok=True)
+    if args.regler:
+        return
     (dossier / ('recherche_%s.json' % mode)).write_text(json.dumps({'resume': lignes, 'cas': detail}, ensure_ascii=False, indent=1), encoding='utf-8')
     (dossier / ('recherche_%s.txt' % mode)).write_text(resume + '\n', encoding='utf-8')
 

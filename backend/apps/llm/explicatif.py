@@ -24,6 +24,15 @@ from .fournisseur import ErreurIA
 journal = logging.getLogger('monjuriste')
 
 CANDIDATS_MAX = 14
+# Réglages de la fusion des candidats (mesurés par tools/evaluer_recherche.py)
+PROF_TEXTE = 6      # articles gardés de la recherche sur le texte tel quel
+PROF_CLAUSE = 3     # ... pour chaque clause d'un long texte
+PROF_REQ = 8        # ... pour chaque reformulation
+PROF_MOTS = 4       # ... pour la recherche par mots rares
+POIDS_TEXTE = 1.0   # poids du texte de la personne dans la fusion
+POIDS_REQ = 2.0     # poids des reformulations
+POIDS_MOTS = 1.0    # poids de la recherche par mots rares
+K_FUSION = 60
 EXTRAIT_ARTICLE = 900
 POINTS_MAX = 6
 MOTS_RESUME = 130
@@ -214,21 +223,22 @@ def reformuler(service, texte):
 
 
 def candidats(service, texte, requetes, deja):
-    """Articles proposés à l'IA : ceux du moteur, puis ceux de chaque clause et de chaque reformulation."""
+    """Articles proposés à l'IA : ceux du moteur, puis ceux de chaque clause et de chaque reformulation.
+    Les listes sont fusionnées par rang réciproque pondéré : un article cité par plusieurs recherches monte."""
     moteur = service.moteur
-    listes = [list(deja)]
+    listes = [(list(deja), POIDS_TEXTE)]
     parts = morceaux(texte)
     if len(parts) > 1:
-        listes.append(_classement(moteur, texte, 4))
-        listes += [_classement(moteur, p, 3) for p in parts]
+        listes.append((_classement(moteur, texte, PROF_TEXTE), POIDS_TEXTE))
+        listes += [(_classement(moteur, p, PROF_CLAUSE), POIDS_TEXTE) for p in parts]
     else:
-        listes.append(_classement(moteur, texte, 6))
-    listes += [_classement(moteur, q, 4) for q in requetes]
-    listes += [_classement_mots(service, q, 4) for q in [texte] + list(requetes)]
+        listes.append((_classement(moteur, texte, PROF_TEXTE), POIDS_TEXTE))
+    listes += [(_classement(moteur, q, PROF_REQ), POIDS_REQ) for q in requetes]
+    listes += [(_classement_mots(service, q, PROF_MOTS), POIDS_MOTS) for q in [texte] + list(requetes)]
     score = {}
-    for liste in listes:
+    for liste, poids in listes:
         for rang, i in enumerate(liste):
-            score[i] = score.get(i, 0) + 1 / (60 + rang)
+            score[i] = score.get(i, 0) + poids / (K_FUSION + rang)
     ordre = sorted(score, key=lambda i: -score[i])
     vus, sortie = set(), []
     for i in ordre:
