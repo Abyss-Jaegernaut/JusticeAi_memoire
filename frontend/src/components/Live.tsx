@@ -34,6 +34,14 @@ const SALUT = "Bonjour, je suis Libra. Je réponds à vos questions sur le droit
 const CLE_SALUT = "live-salut";
 const PHRASE_ATTENTE = "Attends, je réfléchis.";
 const CLE_ATTENTE = "live-attente";
+const PHRASE_STOP = "D'accord, j'arrête. De quoi voulez-vous parler maintenant ?";
+const CLE_STOP = "live-stop";
+
+// « Stop », « arrête », « ça suffit »… : Libra se tait et relance la conversation sur un autre sujet.
+function estStop(texte: string) {
+  const t = texte.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim();
+  return /^((non|ok|bon|alors|libra|euh|oh) )*(stop|arrete( toi| de parler| ca)?|tais toi|ca suffit|assez|chut|silence|termine)( (s il te plait|svp|libra|merci|la|maintenant))*$/.test(t);
+}
 
 const BARRES = [0.5, 0.8, 1, 0.7, 1.1, 0.75, 0.9, 0.6, 0.45];
 
@@ -89,18 +97,27 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
   }
 
   async function recevoir(wav: Blob) {
-    annulerEnCours();
-    const mon = enonce.current;
+    const mon = ++enonce.current;
     setTranscrit(true);
     setSouci("");
     try {
       const t = await transcrire(wav);
       if (!vivant.current || enonce.current !== mon) return;
       setTranscrit(false);
+      if (estStop(t)) {
+        annulerEnCours();
+        setDit("");
+        setReponse("");
+        void lecture.lire(CLE_STOP, PHRASE_STOP);
+        return;
+      }
+      annulerEnCours();
       void traiter(t);
     } catch (e) {
       if (!vivant.current || enonce.current !== mon) return;
       setTranscrit(false);
+      // Ce n'était qu'un bruit qui a coupé Libra : elle reprend où elle en était, sans rien dire.
+      if (lecture.reprendre()) return;
       setSouci(e instanceof Error ? e.message : "Je n'ai pas bien entendu. Pouvez-vous répéter ?");
     }
   }
@@ -115,7 +132,8 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
 
   const micro = useEcouteContinue(dispo === true, {
     libraParle: () => libraParle.current,
-    surDebutParole: (interruption) => { if (interruption) lecture.arreter(); },
+    surSoupcon: (actif) => lecture.attenuer(actif),
+    surDebutParole: (interruption) => { if (interruption) lecture.mettreEnPause(); },
     surEnonce: (wav) => { void recevoir(wav); },
   });
   useEffect(() => { libraParle.current = lecture.courant?.etat === "lecture"; });
