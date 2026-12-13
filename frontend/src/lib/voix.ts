@@ -7,6 +7,9 @@ import type { Reponse } from "./types";
 // Voix : le micro enregistre, le serveur transcrit ; une reponse se lit a voix haute par le serveur.
 // Rien n'est garde : l'enregistrement part au serveur puis disparait, le son de la lecture n'est pas stocke.
 export const SECONDES_MAX = 55;
+// Écoute automatique (Live) : on s'arrête après ce silence suivant la parole, ou si personne ne parle du tout.
+export const SILENCE_MS = 2000;
+export const ATTENTE_MAX_MS = 20000;
 
 // Niveau sonore du moment (0 à 1), micro ou lecture : la mascotte s'en sert pour sa bouche et son antenne.
 export const niveauVoix = { valeur: 0 };
@@ -174,6 +177,7 @@ export function useEnregistrement(onTexte: (texte: string) => void, actif: boole
   const [dispo, setDispo] = useState(false);
   const [ecoute, setEcoute] = useState(false);
   const [traitement, setTraitement] = useState(false);
+  const [entendu, setEntendu] = useState(false);
   const [erreur, setErreur] = useState("");
   const rec = useRef<MediaRecorder | null>(null);
   const occupe = useRef(false);
@@ -192,7 +196,7 @@ export function useEnregistrement(onTexte: (texte: string) => void, actif: boole
     if (rec.current?.state === "recording") rec.current.stop();
   }, []);
 
-  const demarrer = useCallback(async (base: string) => {
+  const demarrer = useCallback(async (base: string, auto = false) => {
     if (occupe.current) return;
     occupe.current = true;
     setErreur("");
@@ -215,6 +219,7 @@ export function useEnregistrement(onTexte: (texte: string) => void, actif: boole
       window.clearTimeout(minuteur.current);
       rec.current = null;
       setEcoute(false);
+      setEntendu(false);
       if (annule.current || !morceaux.length) { occupe.current = false; return; }
       setTraitement(true);
       try {
@@ -228,15 +233,49 @@ export function useEnregistrement(onTexte: (texte: string) => void, actif: boole
       }
     };
     rec.current = r;
-    r.start();
+    try { r.start(); }
+    catch {
+      flux.getTracks().forEach((piste) => piste.stop());
+      finNiveau();
+      rec.current = null;
+      occupe.current = false;
+      setErreur("Le micro n'a pas pu démarrer. Touchez le micro pour réessayer.");
+      return;
+    }
     setEcoute(true);
+    if (auto) {
+      // Détection de fin de parole : on mesure le niveau du micro ; après la parole, un silence suffisant déclenche la réponse.
+      const debut = Date.now();
+      let parle = false;
+      let dernier = debut;
+      let bruit = 0;
+      const veille = window.setInterval(() => {
+        if (r.state !== "recording") { window.clearInterval(veille); return; }
+        const maintenant = Date.now();
+        const v = niveauVoix.valeur;
+        if (maintenant - debut < 500) { bruit = Math.max(bruit, v); return; } // calibrage du bruit ambiant
+        const seuil = Math.min(0.25, Math.max(0.1, bruit * 2.2));
+        if (v > seuil) {
+          if (!parle) { parle = true; setEntendu(true); }
+          dernier = maintenant;
+        } else if (parle && maintenant - dernier > SILENCE_MS) {
+          window.clearInterval(veille);
+          r.stop();
+        } else if (!parle && maintenant - debut > ATTENTE_MAX_MS) {
+          window.clearInterval(veille);
+          annule.current = true; // personne n'a parlé : on arrête l'écoute sans rien envoyer
+          r.stop();
+        }
+      }, 60);
+      r.addEventListener("stop", () => window.clearInterval(veille));
+    }
     minuteur.current = window.setTimeout(() => { if (r.state === "recording") r.stop(); }, SECONDES_MAX * 1000);
   }, []);
 
   const arreter = useCallback(() => { if (rec.current?.state === "recording") rec.current.stop(); }, []);
   const annuler = useCallback(() => { annule.current = true; if (rec.current?.state === "recording") rec.current.stop(); }, []);
 
-  return { dispo, ecoute, traitement, erreur, demarrer, arreter, annuler };
+  return { dispo, ecoute, entendu, traitement, erreur, demarrer, arreter, annuler };
 }
 
 // Lecture a voix haute : une seule a la fois. `lire` rend une promesse qui se termine quand le son s'arrete.
