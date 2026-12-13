@@ -588,3 +588,18 @@ mark { background: rgba(255, 213, 79, .35); color: inherit; border-radius: 3px; 
 .sources-direct li > .ref { margin: 12px 0 0; vertical-align: baseline; }
 .sources-direct .source { margin-top: 0; }
 .note-chiffres { margin: 0; font-size: 13px; color: var(--texte-3); }
+
+/* Voix : écouter une réponse, mode Live */
+.ecouter { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid var(--bord); background: var(--verre); color: var(--texte-2); font-size: 13.5px; }
+.ecouter:hover { background: var(--verre-fort); border-color: var(--bord-fort); color: var(--texte); }
+.ecouter svg { width: 18px; height: 18px; }
+.ecouter[aria-pressed="true"] { border-color: var(--accent); color: var(--texte); }
+.ecouter .tourne { width: 16px; height: 16px; }
+.orbe.ecoute { animation: respire 1.1s ease-in-out infinite; }
+.live-parler { min-height: 46px; padding: 0 28px; border-radius: 999px; border: 0; font-weight: 600; color: #0c1016; background: var(--accent); }
+.live-parler:hover { filter: brightness(1.06); }
+.live-dit { font-style: italic; color: var(--texte-3) !important; font-size: 13.5px !important; }
+.live-souci { color: #e57373 !important; }
+
+/* La carte Live reste lisible : fond opaque (Canvas suit le thème clair ou sombre) sous le verre. */
+.live-carte { background: linear-gradient(var(--verre-menu), var(--verre-menu)), Canvas; }
