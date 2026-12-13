@@ -606,7 +606,7 @@ mark { background: rgba(255, 213, 79, .35); color: inherit; border-radius: 3px; 
 
 /* Mascotte 3D */
 .mascotte { position: relative; aspect-ratio: 1; flex: none; }
-.mascotte canvas { display: block; width: 100%; height: 100%; }
+.mascotte canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .mascotte.accueil { width: 150px; }
 .mascotte.grande { width: 200px; margin-top: -8px; }
 .mascotte .orbe { width: 100%; height: 100%; }

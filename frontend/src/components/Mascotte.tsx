@@ -164,14 +164,17 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
 
     const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const amp = calme ? 0.25 : 1;
-    const horloge = new THREE.Clock();
+    const debut = performance.now();
+    let dernier = debut;
     const s = { tilt: 0, lx: 0, ly: 0, yeux: 1, lueur: 0.6, penche: 0, niveau: 0 };
     let prochainClin = 2.5;
     let debutClin = -1;
 
     renderer.setAnimationLoop(() => {
-      const dt = Math.min(horloge.getDelta(), 0.05);
-      const t = horloge.elapsedTime;
+      const maintenant = performance.now();
+      const dt = Math.min((maintenant - dernier) / 1000, 0.05);
+      dernier = maintenant;
+      const t = (maintenant - debut) / 1000;
       const e = etatRef.current;
       const k = dt * 6;
 
