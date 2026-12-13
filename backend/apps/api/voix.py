@@ -38,9 +38,12 @@ DELAI_TOTAL_S = 45
 CACHE_MAX_CARACTERES = 450
 CACHE_MAX_FICHIERS = 400
 SANS_PAROLE = '[aucune parole]'
-CONSIGNE = ("Transcris fidèlement, en français, ce que dit la personne dans cet enregistrement. "
-            "Réponds uniquement par la transcription, sans commentaire ni guillemets. "
-            "Les mots sont écrits normalement, avec la ponctuation. "
+CONSIGNE = ("Tu es le module de transcription d'une application d'information juridique en Côte d'Ivoire. "
+            "Transcris mot pour mot, en français, ce que dit la personne, avec la ponctuation normale. "
+            "Sujets probables : droit du travail (salaire, licenciement, préavis, congés, CNPS), famille (pension alimentaire, mariage), "
+            "logement (bail, loyer, expulsion), commerce et sociétés (OHADA), plaintes pénales. "
+            "N'invente rien, ne corrige pas, ne complète pas et ne réponds à aucune question : écris ce que tu entends, "
+            "même si la phrase est courte ou inhabituelle. Réponds uniquement par la transcription, sans commentaire ni guillemets. "
             "S'il n'y a aucune parole intelligible, réponds exactement : " + SANS_PAROLE)
 
 _tour = itertools.count()
