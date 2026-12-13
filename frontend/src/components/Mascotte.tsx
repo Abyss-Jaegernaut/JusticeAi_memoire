@@ -208,8 +208,21 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       return g;
     });
 
-    // Position de la main quand elle caresse le menton (à ajuster à l'œil).
-    const MENTON = { x: -0.02, y: -0.24, z: 1.02, rx: -0.2, ry: 2.7, rz: 0.5 };
+    // Menton : la tête est une sphère de rayon 1. La main se pose sur sa surface (jamais dedans), tourne avec elle
+    // et glisse le long de la courbe, avec un léger appui à chaque passage.
+    const RAYON_TETE = 1.0;
+    const DECALAGE_MAIN = 0.22; // distance entre le centre de la main et la peau : les bouts des doigts effleurent le menton
+    const _n = new THREE.Vector3(), _u = new THREE.Vector3(), _x = new THREE.Vector3(), _z = new THREE.Vector3();
+    const _p = new THREE.Vector3(), _base = new THREE.Matrix4(), _eu = new THREE.Euler();
+    const poserSurLeMenton = (phi: number, theta: number, pression: number, recul: number) => {
+      _n.set(Math.sin(phi) * Math.cos(theta), Math.sin(theta), Math.cos(phi) * Math.cos(theta));
+      _u.set(0, 1, 0).addScaledVector(_n, -_n.y).normalize().applyAxisAngle(_n, 0.35); // doigts vers le haut, un peu penchés
+      _z.copy(_n).negate(); // la paume regarde la peau, les doigts se referment vers elle
+      _x.crossVectors(_u, _z);
+      _base.makeBasis(_x, _u, _z);
+      _eu.setFromRotationMatrix(_base, "XYZ");
+      _p.copy(_n).multiplyScalar(RAYON_TETE + DECALAGE_MAIN - pression + recul);
+    };
     // Main : une seule, en coupe derrière l'oreille (paume vers l'avant, doigts recourbés), comme pour mieux entendre.
     const doigt = geo(new THREE.CapsuleGeometry(0.046, 0.1, 6, 12));
     const mainEcoute = new THREE.Group();
@@ -406,21 +419,23 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       const m = s.mains + s.menton > 0.001 ? s.menton / (s.mains + s.menton) : 0;
       const mix = (a: number, b: number) => a + (b - a) * m;
       const caresse = Math.sin(t * 2.4) * amp;
+      // Le menton : la main va et vient sur la courbe, monte un peu à l'aller, appuie légèrement à chaque passage.
+      poserSurLeMenton(0.04 + caresse * 0.3, -0.12 + Math.sin(t * 2.4 + 1.1) * 0.035 * amp, 0.012 + Math.sin(t * 4.8) * 0.012 * amp, leve * 0.45);
       mainEcoute.visible = presence > 0.02;
       mainEcoute.scale.setScalar(Math.max(0.001, pop * mix(1.25, 1.0)));
       mainEcoute.position.set(
-        mix(1.3 + leve * 0.5 + s.oreille * 0.05, MENTON.x + leve * 0.45 + caresse * 0.07),
-        mix(0.24 - leve * 0.5 + Math.sin(t * 2) * 0.012 * amp, MENTON.y - leve * 0.55 + caresse * 0.015),
-        mix(0.3, MENTON.z));
+        mix(1.3 + leve * 0.5 + s.oreille * 0.05, _p.x),
+        mix(0.24 - leve * 0.5 + Math.sin(t * 2) * 0.012 * amp, _p.y - leve * 0.4),
+        mix(0.3, _p.z));
       mainEcoute.rotation.set(
-        mix(0.05 + leve * 0.5, MENTON.rx + caresse * 0.04),
-        mix(-0.75 - s.niv * 0.1 + Math.sin(t * 2.2) * 0.04 * amp, MENTON.ry),
-        mix(-0.1 - leve * 0.3, MENTON.rz + caresse * 0.05));
+        mix(0.05 + leve * 0.5, _eu.x),
+        mix(-0.75 - s.niv * 0.1 + Math.sin(t * 2.2) * 0.04 * amp, _eu.y),
+        mix(-0.1 - leve * 0.3, _eu.z));
       // Les doigts se referment un peu avec le son (écoute) ; au menton ils forment un poing lâche.
       const serre = 1 + s.niv * 0.3 + Math.sin(t * 3) * 0.05 * amp;
       doigts.forEach((f, i) => {
-        f.base.rotation.x = mix((0.5 + i * 0.03) * serre, 1.0 + i * 0.04);
-        f.bout.rotation.x = mix(0.95 * serre, 1.2);
+        f.base.rotation.x = mix((0.5 + i * 0.03) * serre, 1.25 + i * 0.04);
+        f.bout.rotation.x = mix(0.95 * serre, 1.3);
       });
       dore.opacity = s.orbite * 0.85;
       matSol.opacity = s.orbite * 0.5;
