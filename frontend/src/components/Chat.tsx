@@ -85,11 +85,11 @@ export default function Chat() {
     return () => { document.removeEventListener("mousedown", hors); document.removeEventListener("keydown", touche); };
   }, [menuPlus]);
 
-  async function interroger(discussionId: number, e: Echange, situationId: string | null, reponses: Record<string, string>, refus = false): Promise<Reponse | null> {
+  async function interroger(discussionId: number, e: Echange, situationId: string | null, reponses: Record<string, string>, refus = false, vocal = false): Promise<Reponse | null> {
     maj(discussionId, e.id, { occupe: true, erreur: "" });
     try {
       const debut = performance.now();
-      const r = await analyser(e.texte, e.pour, { situation_id: situationId, reponses, refus }, e.document, historiqueDe(fil, e.id));
+      const r = await analyser(e.texte, e.pour, { situation_id: situationId, reponses, refus }, e.document, historiqueDe(fil, e.id), vocal);
       noterUsage(performance.now() - debut, Boolean((r as { ia_utilisee?: boolean }).ia_utilisee));
       maj(discussionId, e.id, { reponse: r, reponses, occupe: false });
       return r;
@@ -102,7 +102,7 @@ export default function Chat() {
   // Question dite dans la fenêtre Live : elle rejoint la discussion, et on rend le texte de la réponse pour le lire.
   async function poserLive(texte: string): Promise<string> {
     const { discussionId, echange } = ajouter(texte, pour);
-    const r = await interroger(discussionId, echange, null, {});
+    const r = await interroger(discussionId, echange, null, {}, false, true); // vocal : réponse courte, lue à voix haute
     return r ? texteLisible(r) : "";
   }
 

@@ -9,3 +9,10 @@ application = get_wsgi_application()
 from apps.api.services import service  # noqa: E402
 
 service()
+
+# Recherche et voix locale se préparent en arrière-plan pendant que le serveur démarre.
+import threading  # noqa: E402
+
+from apps.api.services import prechauffer  # noqa: E402
+
+threading.Thread(target=prechauffer, daemon=True).start()

@@ -23,6 +23,7 @@ class Requete(Schema):
     pour: Literal['moi', 'proche'] = 'moi'
     contexte: Contexte = Contexte()
     historique: List[Message] = []  # messages précédents de la discussion (la question peut en être la suite)
+    vocal: bool = False  # réponse lue à voix haute (Live) : courte, et sans appel préalable à l'IA pour reformuler
 
 
 class DemandeDetails(Schema):

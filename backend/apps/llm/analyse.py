@@ -15,10 +15,10 @@ from .validation import valider_reponse_ia
 journal = logging.getLogger('monjuriste')
 
 
-def enrichir(service, texte, pour, contexte, base, historique=()):
+def enrichir(service, texte, pour, contexte, base, historique=(), vocal=False):
     # La personne n'a pas confirmé de fiche : l'assistant répond directement, en s'appuyant sur les articles retrouvés.
     if not contexte.situation_id and not contexte.refus:
-        r = repondre_direct(service, texte, pour, base, historique)
+        r = repondre_direct(service, texte, pour, base, historique, vocal)
         if r is not None:
             return r
     # Sans fiche relue : l'IA explique ce que disent les textes, chaque point renvoyant a son article.

@@ -57,7 +57,7 @@ def analyser(request, requete: Requete):
     base['source'] = 'en_ligne'
     if s.ia is None or s.cerveau.regles.est_politesse(question):
         return base
-    return enrichir(s, texte, requete.pour, contexte, base, requete.historique[-8:])
+    return enrichir(s, texte, requete.pour, contexte, base, requete.historique[-8:], requete.vocal)
 
 
 MAX_DETAILS = 20

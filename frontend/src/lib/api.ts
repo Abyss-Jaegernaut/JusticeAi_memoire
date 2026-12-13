@@ -16,8 +16,8 @@ export async function versionCerveau(): Promise<string> {
 
 export interface MessageAnterieur { role: "moi" | "ia"; texte: string }
 
-export async function analyser(texte: string, pour: "moi" | "proche", contexte: Contexte, document = "", historique: MessageAnterieur[] = []): Promise<Reponse> {
-  const corps = { cerveau_version: await versionCerveau(), texte, pour, contexte, ...(document ? { document } : {}), ...(historique.length ? { historique } : {}) };
+export async function analyser(texte: string, pour: "moi" | "proche", contexte: Contexte, document = "", historique: MessageAnterieur[] = [], vocal = false): Promise<Reponse> {
+  const corps = { cerveau_version: await versionCerveau(), texte, pour, contexte, ...(document ? { document } : {}), ...(historique.length ? { historique } : {}), ...(vocal ? { vocal } : {}) };
   const r = await fetch("/api/v1/analyser", {
     method: "POST",
     headers: { "content-type": "application/json" },

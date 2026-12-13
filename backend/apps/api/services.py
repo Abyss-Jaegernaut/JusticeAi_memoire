@@ -34,3 +34,15 @@ def service():
         settings.IA_DELAI_S)
     journal.info('cerveau %s, sens %s, ia %s', cerveau.version, bool(encodeur), ia.nom if ia else 'aucune')
     return Service(cerveau, Moteur(cerveau, encodeur), ia)
+
+
+def prechauffer():
+    """Premier passage à vide (recherche, voix locale) : la première question ne paie pas le chargement des modèles."""
+    try:
+        s = service()
+        s.moteur.analyser('licenciement abusif préavis indemnités', pour='moi', situation_id=None, reponses={}, refus=False)
+        if getattr(settings, 'VOIX_PIPER_MODELE', ''):
+            from . import voix
+            voix._piper('Bonjour.')
+    except Exception as e:  # le préchauffage n'est qu'une aide
+        journal.info('préchauffage ignoré : %s', type(e).__name__)

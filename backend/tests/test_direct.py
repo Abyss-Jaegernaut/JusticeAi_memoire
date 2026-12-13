@@ -44,8 +44,10 @@ class ReponseDirecteTests(SimpleTestCase):
         service.cache_clear()
         self.version = service().cerveau.version
 
-    def poser(self, comportement, texte=QUESTION, historique=None):
+    def poser(self, comportement, texte=QUESTION, historique=None, vocal=False):
         corps = {'cerveau_version': self.version, 'texte': texte}
+        if vocal:
+            corps['vocal'] = True
         if historique:
             corps['historique'] = historique
         with mock.patch.object(FournisseurFactice, 'analyser', side_effect=comportement):
@@ -135,6 +137,16 @@ class ReponseDirecteTests(SimpleTestCase):
         self.assertIn('Rappel', appels[1])
         self.assertEqual(len(r['direct']['sources']), 1)
 
+    def test_mode_vocal_reponse_courte_sans_reformulation(self):
+        appels = []
+
+        def appeler(consignes, demande, schema):
+            appels.append((consignes, tuple(schema['properties'])))
+            return fabrique()(consignes, demande, schema)
+        r = self.poser(appeler, vocal=True)
+        self.assertFalse(any('requetes' in props for _, props in appels))
+        self.assertTrue(appels and all(direct.CONSIGNE_VOCALE in c for c, _ in appels))
+        self.assertIn('Oui, vous pourriez', r['direct']['texte'])
 
 
 class OutilsDirectTests(SimpleTestCase):
