@@ -603,3 +603,11 @@ mark { background: rgba(255, 213, 79, .35); color: inherit; border-radius: 3px; 
 
 /* La carte Live reste lisible : fond opaque (Canvas suit le thème clair ou sombre) sous le verre. */
 .live-carte { background: linear-gradient(var(--verre-menu), var(--verre-menu)), Canvas; }
+
+/* Mascotte 3D */
+.mascotte { position: relative; aspect-ratio: 1; flex: none; }
+.mascotte canvas { display: block; width: 100%; height: 100%; }
+.mascotte.accueil { width: 150px; }
+.mascotte.grande { width: 200px; margin-top: -8px; }
+.mascotte .orbe { width: 100%; height: 100%; }
+@media (max-height: 640px) { .mascotte.accueil { width: 110px; } .mascotte.grande { width: 150px; } }

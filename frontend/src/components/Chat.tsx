@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { analyser, ErreurApi, lireDocument } from "@/lib/api";
 import { useDictee } from "@/lib/dictee";
 import type { Reponse } from "@/lib/types";
-import { texteLisible, useEnregistrement, useLecture, voixDisponible } from "@/lib/voix";
+import { amorcerAudio, texteLisible, useEnregistrement, useLecture, voixDisponible } from "@/lib/voix";
 import { garderDocument, lireDocumentStocke } from "@/lib/documents";
 import { useSession, type Echange, type Pour } from "@/lib/session";
 import { CARTES } from "@/config/accueil";
@@ -12,6 +12,7 @@ import { noterUsage } from "@/lib/reglages";
 import { Logo } from "./Coque";
 import { IcAppareil, IcCoche, IcEnvoyer, IcFermer, IcFichier, IcHautParleur, IcMicro, IcOndes, IcPlus, IcStop } from "./Icones";
 import Live from "./Live";
+import Mascotte from "./Mascotte";
 import Resultat from "./Resultat";
 
 const HAUTEUR_MAX = 176;
@@ -47,7 +48,7 @@ export default function Chat() {
   const fil = actif?.fil ?? [];
   const vide = fil.length === 0;
   const [voixOk, setVoixOk] = useState(false);
-  useEffect(() => { void voixDisponible().then(setVoixOk); }, []);
+  useEffect(() => { void voixDisponible().then(setVoixOk); amorcerAudio(); }, []);
   const surTexte = (t: string) => { setBrouillon(t); requestAnimationFrame(() => { if (champ.current) ajuster(champ.current); }); };
   // Si le serveur a la voix, le micro enregistre et le serveur transcrit (tous navigateurs) ; sinon, dictée du navigateur.
   const enreg = useEnregistrement(surTexte, voixOk);
@@ -195,7 +196,7 @@ export default function Chat() {
     <div className={`chat${vide ? " vide" : ""}`}>
       {vide ? (
         <div className="accueil-centre">
-          <Logo className="logo-grand" />
+          <Mascotte className="accueil" etat={traitement || occupe ? "reflexion" : dictee.ecoute ? "ecoute" : lecture.courant?.etat === "lecture" ? "parole" : "repos"} />
           <h1>{salut}, comment puis-je vous aider ?</h1>
           {saisie}
           <div className="puces" role="group" aria-label="Exemples de questions">

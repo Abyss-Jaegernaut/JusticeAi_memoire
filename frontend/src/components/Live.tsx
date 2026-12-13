@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useEnregistrement, useLecture, voixDisponible } from "@/lib/voix";
+import Mascotte from "./Mascotte";
 
 // Fenetre « Live » : on parle, Justice AI repond a voix haute. Un toucher pour parler, un autre pour finir ; on la coupe
 // a tout moment (bouton, Echap ou clic a cote). Elle ne s'ouvre pour de bon que si le serveur a la voix (/sante : voix).
@@ -57,7 +58,7 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
   return (
     <div className="live-fenetre" role="dialog" aria-modal="true" aria-labelledby="live-titre" onClick={(e) => { if (e.target === e.currentTarget) onCouper(); }}>
       <div className="live-carte">
-        <div className={`orbe${etat === "verification" || etat === "indisponible" ? " eteint" : ""}${etat === "ecoute" ? " ecoute" : ""}`} aria-hidden="true" />
+        <Mascotte className="grande" etat={etat === "ecoute" ? "ecoute" : etat === "transcription" || etat === "reflexion" ? "reflexion" : etat === "lecture" ? "parole" : "repos"} />
         <h2 id="live-titre">Live</h2>
         {etat === "verification" && <p role="status">Vérification du serveur…</p>}
         {etat === "indisponible" && <p role="status">La voix n&apos;est pas disponible ici (serveur sans voix, micro absent ou page non sécurisée). La voix en dioula, baoulé et agni est en préparation. En attendant, écrivez votre question.</p>}
