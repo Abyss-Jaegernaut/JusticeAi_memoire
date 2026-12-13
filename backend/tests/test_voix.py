@@ -122,7 +122,7 @@ class VoixTests(SimpleTestCase):
         self.assertEqual(r['Content-Type'], 'audio/wav')
         with wave.open(io.BytesIO(r.content)) as w:
             self.assertEqual(w.getframerate(), 24000)
-            self.assertEqual(w.getnframes(), 2400)
+            self.assertEqual(w.getnframes(), 2400 + 1440)  # 60 ms de silence ajoutés pour finir proprement
         self.assertEqual(p.call_args[0][2]['generationConfig']['responseModalities'], ['AUDIO'])
 
     def test_lecture_ne_lit_ni_mise_en_forme_ni_identifiants(self):
@@ -159,3 +159,18 @@ class VoixTests(SimpleTestCase):
         self.assertEqual(seconde.status_code, 200)
         self.assertEqual(premiere.content, seconde.content)
         self.assertEqual(p.call_count, 1)  # la seconde lecture n'a pas appelé Gemini
+
+    def test_rafale_de_bruit_de_fin_retiree(self):
+        import array
+        import math
+        cadence = 24000
+        parole = array.array('h', (int(4000 * math.sin(2 * math.pi * 200 * i / cadence)) + 300 for i in range(cadence)))
+        calme = array.array('h', [20] * (cadence // 20))
+        rafale = array.array('h', ([28000, 25000] * (cadence // 12)) + [0] * 720 + ([27000, 26000] * (cadence // 20)))
+        propre = voix._nettoyer_pcm((parole + calme + rafale).tobytes(), cadence)
+        x = array.array('h')
+        x.frombytes(propre)
+        self.assertLess(len(x), len(parole) + len(calme) + cadence // 10 + cadence // 15)
+        fin = x[-cadence // 10:]
+        self.assertLess(max(abs(v) for v in fin), 500)  # la rafale (~25000) a disparu
+        self.assertLess(abs(sum(x[:cadence // 2]) // (cadence // 2)), 200)  # décalage continu retiré
