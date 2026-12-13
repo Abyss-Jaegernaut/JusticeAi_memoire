@@ -18,8 +18,8 @@ const RANG: Partial<Record<Etat, number>> = { ecoute: 0, transcription: 0, compr
 const TEXTES: Record<Etat, [string, string]> = {
   verification: ["Un instant…", "Je vérifie que la voix est prête."],
   indisponible: ["La voix n'est pas disponible", "Le serveur n'a pas la voix, le micro est absent ou la page n'est pas sécurisée. La voix en dioula, baoulé et agni est en préparation. En attendant, écrivez votre question."],
-  accueil: ["Bonjour, je suis Libra", "Je réponds à vos questions sur le droit ivoirien. Touchez le micro pour me parler."],
-  attente: ["Posez votre question", "Touchez le micro, parlez, puis « J'ai fini »."],
+  accueil: ["Bonjour, je suis Libra", "Je réponds à vos questions sur le droit ivoirien. Je vous écoute juste après."],
+  attente: ["Posez votre question", "Touchez le micro quand vous voulez parler."],
   ecoute: ["Je vous écoute", "Parlez naturellement, je suis là."],
   transcription: ["Je note ce que vous dites", "Quelques secondes."],
   comprend: ["J'ai compris", "Voici votre question. Si ce n'est pas ça, je recommence."],
@@ -27,7 +27,7 @@ const TEXTES: Record<Etat, [string, string]> = {
   lecture: ["Voici ma réponse", "Je vous la lis. Touchez pour m'interrompre."],
 };
 
-const SALUT = "Bonjour, je suis Libra. Je réponds à vos questions sur le droit ivoirien. Quand vous voulez, touchez le micro et posez-moi votre question.";
+const SALUT = "Bonjour, je suis Libra. Je réponds à vos questions sur le droit ivoirien. Je vous écoute, posez-moi votre question.";
 const CLE_SALUT = "live-salut";
 const PHRASE_ATTENTE = "Attends, je réfléchis.";
 const CLE_ATTENTE = "live-attente";
@@ -47,12 +47,21 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
   const vivant = useRef(true);
   const manche = useRef(0);
   const salue = useRef(false);
+  const vides = useRef(0);
   const fil = useRef<HTMLDivElement>(null);
   const lecture = useLecture();
   // À l'écran, on retire les renvois [1] [2] des articles : ils gênent la lecture et sont déjà absents de la voix.
   const affichee = useMemo(() => reponse.replace(/\s*\[\d+(?:[\s,;-]*\d+)*\]/g, "").replace(/\s+([.,;:!?])/g, "$1").replace(/\s+-\s+(?=[A-ZÀ-Ý])/g, "\n• ").trim(), [reponse]);
 
+  // Écoute automatique : le micro s'ouvre tout seul, et se referme après une pause dans la parole.
+  const ouvrirMicro = useRef<() => void>(() => undefined);
+  function ecouter() {
+    window.setTimeout(() => { if (vivant.current) ouvrirMicro.current(); }, 250);
+  }
+
   async function traiter(t: string) {
+    if (!t.trim()) { setSouci("Je n'ai rien entendu. Parlez quand vous voulez, je vous écoute."); ecouter(); return; }
+    vides.current = 0;
     const num = ++manche.current;
     const actuelle = () => vivant.current && manche.current === num;
     setDit(t);
@@ -64,7 +73,7 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     void lecture.lire(CLE_ATTENTE, PHRASE_ATTENTE); // Libra prévient qu'elle réfléchit ; la vraie réponse la remplacera
     try {
       const texte = await onQuestion(t);
-      if (texte && actuelle()) { setReponse(texte); setReflechit(false); await lecture.lire("live", texte); }
+      if (texte && actuelle()) { setReponse(texte); setReflechit(false); await lecture.lire("live", texte); if (actuelle()) ecouter(); }
     } catch {
       if (actuelle()) setSouci("Je n'ai pas pu répondre. Réessayez.");
     } finally {
@@ -81,9 +90,16 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     setReponse("");
     setSouci("");
     lecture.arreter();
+    ecouter();
   }
 
   const rec = useEnregistrement((t) => { void traiter(t); }, dispo === true);
+  const { demarrer } = rec;
+  useEffect(() => { ouvrirMicro.current = () => { void demarrer("", true); }; }, [demarrer]);
+  // Bruit sans parole reconnue : on rouvre l'écoute (trois fois au plus de suite), au lieu de laisser la personne relancer.
+  useEffect(() => {
+    if (rec.erreur && /rien entendu/i.test(rec.erreur) && vides.current < 3) { vides.current += 1; ecouter(); }
+  }, [rec.erreur]);
 
   useEffect(() => {
     vivant.current = true;
@@ -96,7 +112,7 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
   useEffect(() => {
     if (dispo === true && rec.dispo && !salue.current) {
       salue.current = true;
-      void lire(CLE_SALUT, SALUT);
+      void lire(CLE_SALUT, SALUT).then(() => { if (vivant.current && manche.current === 0) ecouter(); });
     }
   }, [dispo, rec.dispo, lire]);
 
@@ -134,8 +150,8 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     : reflechit || lecture.courant?.etat === "chargement" ? "reflexion"
     : lecture.courant && lecture.courant.cle !== CLE_ATTENTE ? "lecture"
     : "attente";
-  const message = souci || rec.erreur || (etat === "reflexion" || (salue.current && lecture.courant?.cle === CLE_SALUT) ? "" : lecture.erreur);
-  const [titre, aide] = TEXTES[etat];
+  const message = souci || rec.erreur || (etat === "reflexion" || etat === "accueil" ? "" : lecture.erreur);
+  const [titre, aide] = etat === "ecoute" && rec.entendu ? ["Je vous entends", "Faites une pause et je cherche la réponse."] : TEXTES[etat];
   const rang = RANG[etat] ?? -1;
   const mascotte: EtatMascotte = etat === "ecoute" ? "ecoute"
     : etat === "comprend" ? "compris"
@@ -150,7 +166,7 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     setDit("");
     setReponse("");
     setSouci("");
-    void rec.demarrer("");
+    void rec.demarrer("", true);
   }
 
   return (
