@@ -50,7 +50,7 @@ class FournisseurGemini:
             'input': demande,
             'store': False,
             'response_format': {'type': 'text', 'mime_type': 'application/json', 'schema': schema},
-            'generation_config': {'max_output_tokens': 1024, 'thinking_level': 'minimal'},
+            'generation_config': {'max_output_tokens': 2048, 'thinking_level': 'low'},
         }
 
     def analyser(self, consignes, demande, schema):
@@ -75,7 +75,7 @@ class FournisseurOpenAICompatible:
         corps = {
             'model': self.modele,
             'temperature': 0.1,
-            'max_tokens': 1024,
+            'max_tokens': 2048,
             'response_format': {'type': 'json_object'},
             'messages': [
                 {'role': 'system', 'content': consignes + '\nRéponds en JSON conforme à ce schéma : '

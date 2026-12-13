@@ -6,6 +6,7 @@ import logging
 from apps.rag import composeur
 
 from .consignes import CONSIGNES, SCHEMA, rediger_demande
+from .direct import repondre_direct
 from .domaine import enrichir_domaine
 from .explicatif import repondre
 from .fournisseur import ErreurIA
@@ -14,7 +15,12 @@ from .validation import valider_reponse_ia
 journal = logging.getLogger('monjuriste')
 
 
-def enrichir(service, texte, pour, contexte, base):
+def enrichir(service, texte, pour, contexte, base, historique=()):
+    # La personne n'a pas confirmé de fiche : l'assistant répond directement, en s'appuyant sur les articles retrouvés.
+    if not contexte.situation_id and not contexte.refus:
+        r = repondre_direct(service, texte, pour, base, historique)
+        if r is not None:
+            return r
     # Sans fiche relue : l'IA explique ce que disent les textes, chaque point renvoyant a son article.
     if base['statut'] == 'hors_champ' and not contexte.situation_id:
         r = repondre(service, texte, pour, base)

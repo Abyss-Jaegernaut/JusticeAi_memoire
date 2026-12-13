@@ -1,6 +1,6 @@
 from typing import Dict, List, Literal, Optional
 
-from ninja import Schema
+from ninja import Field, Schema
 
 
 class Contexte(Schema):
@@ -11,12 +11,18 @@ class Contexte(Schema):
     refus: bool = False
 
 
+class Message(Schema):
+    role: Literal['moi', 'ia']
+    texte: str = Field('', max_length=4000)
+
+
 class Requete(Schema):
     cerveau_version: str
     texte: str
     document: str = ''  # texte d'un document joint, déjà lu par /document
     pour: Literal['moi', 'proche'] = 'moi'
     contexte: Contexte = Contexte()
+    historique: List[Message] = []  # messages précédents de la discussion (la question peut en être la suite)
 
 
 class DemandeDetails(Schema):
