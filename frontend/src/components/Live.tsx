@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { niveauVoix, transcrire, useLecture, voixDisponible } from "@/lib/voix";
 import { useEcouteContinue } from "@/lib/ecouteLive";
 import { choisirReaction, estRemerciement, estSalutation, formule, ouverture, PREFIXE_REACTION, reponseSalutation } from "@/lib/reactions";
-import { IcCoche, IcFermer, IcMicro, IcStop } from "./Icones";
+import { IcCoche, IcFermer, IcMicro, IcMicroCoupe, IcRaccrocher, IcStop } from "./Icones";
 import Mascotte, { type EtatMascotte } from "./Mascotte";
 
 // Mode « Live » : un écran dédié à la conversation à voix haute avec Libra, mains libres.
@@ -241,6 +241,8 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     : "repos";
   const occupe = etat === "transcription" || etat === "comprend" || etat === "reflexion";
   const interrompre = etat === "lecture" || (etat === "accueil" && libraDit);
+  const commandes = etat !== "indisponible" && etat !== "verification";
+  const boutonCentre = micro.parle || interrompre;
 
   return (
     <div ref={racine} className="live-ecran" role="dialog" aria-modal="true" aria-labelledby="live-titre" data-etat={etat} data-fil={dit || affichee ? "oui" : "non"}>
@@ -291,18 +293,31 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
       </div>
 
       <footer className="live-bas">
-        {micro.parle && <button ref={principal} type="button" className="live-main actif" onClick={micro.terminer} aria-label="J'ai fini"><IcCoche /></button>}
-        {!micro.parle && interrompre && <button ref={principal} type="button" className="live-main" onClick={lecture.arreter} aria-label="Interrompre"><IcStop /></button>}
-        {!micro.parle && occupe && <span className="live-main attend" role="status" aria-label="En cours"><i className="tourne" /></span>}
-        {!micro.parle && !interrompre && !occupe && etat !== "indisponible" && etat !== "verification" && (
-          <button ref={principal} type="button" className={`live-main${micro.muet ? " coupe" : ""}`} onClick={micro.basculerMuet} aria-pressed={micro.muet} aria-label={micro.muet ? "Réactiver le micro" : "Couper le micro"}><IcMicro /></button>
-        )}
-        {micro.parle && <span className="live-main-nom">J&apos;ai fini</span>}
-        {!micro.parle && interrompre && <span className="live-main-nom">Interrompre</span>}
-        {!micro.parle && occupe && <span className="live-main-nom">Un instant…</span>}
-        {!micro.parle && !interrompre && !occupe && etat !== "indisponible" && etat !== "verification" && <span className="live-main-nom">{micro.muet ? "Micro coupé" : "Micro actif"}</span>}
         {(etat === "comprend" || etat === "reflexion") && <button type="button" className="live-lien" onClick={refaire}>Ce n&apos;est pas ça</button>}
-        <button type="button" className="live-couper-bas" onClick={onCouper}>{etat === "indisponible" || etat === "verification" ? "Fermer" : "Couper le Live"}</button>
+        <div className="live-dock">
+          <div className="live-slot">
+            {commandes && (
+              <>
+                <button ref={boutonCentre ? undefined : principal} type="button" className={`live-rond${micro.muet ? " coupe" : ""}`} onClick={micro.basculerMuet} aria-pressed={micro.muet} aria-label={micro.muet ? "Réactiver le micro" : "Couper le micro"}>{micro.muet ? <IcMicroCoupe /> : <IcMicro />}</button>
+                <span>{micro.muet ? "Activer" : "Micro"}</span>
+              </>
+            )}
+          </div>
+          <div className="live-slot centre">
+            {micro.parle && <button ref={principal} type="button" className="live-main actif" onClick={micro.terminer} aria-label="J'ai fini"><IcCoche /></button>}
+            {!micro.parle && interrompre && <button ref={principal} type="button" className="live-main" onClick={lecture.arreter} aria-label="Interrompre"><IcStop /></button>}
+            {!micro.parle && occupe && <span className="live-main attend" role="status" aria-label="En cours"><i className="tourne" /></span>}
+            {!micro.parle && !interrompre && !occupe && commandes && <span className="live-main veille" aria-hidden="true">{micro.muet ? <IcMicroCoupe /> : <IcMicro />}</span>}
+            {micro.parle && <span>J&apos;ai fini</span>}
+            {!micro.parle && interrompre && <span>Interrompre</span>}
+            {!micro.parle && occupe && <span>Un instant…</span>}
+            {!micro.parle && !interrompre && !occupe && commandes && <span>{micro.muet ? "Micro coupé" : "Je vous écoute"}</span>}
+          </div>
+          <div className="live-slot">
+            <button type="button" className="live-rond quitter" onClick={onCouper} aria-label={commandes ? "Couper le Live" : "Fermer"}><IcRaccrocher /></button>
+            <span>{commandes ? "Quitter" : "Fermer"}</span>
+          </div>
+        </div>
       </footer>
     </div>
   );

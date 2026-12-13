@@ -28,6 +28,8 @@ export const IcEpingle = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M
 
 export const IcMicro = (p: SVGProps<SVGSVGElement>) => <Base {...p}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></Base>;
 
+export const IcMicroCoupe = (p: SVGProps<SVGSVGElement>) => <Base {...p}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3M3.5 3.5l17 17" /></Base>;
+export const IcRaccrocher = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M3 14.2c5-4.4 13-4.4 18 0l-1.7 2.7a1.2 1.2 0 0 1-1.4.5l-2.7-1a1.2 1.2 0 0 1-.8-1.3l.2-1.6c-2.2-.7-4.6-.7-6.8 0l.2 1.6a1.2 1.2 0 0 1-.8 1.3l-2.7 1a1.2 1.2 0 0 1-1.4-.5z" /></Base>;
 export const IcCoche = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="m5 12.5 4.5 4.5L19 7.5" /></Base>;
 export const IcFichier = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></Base>;
 export const IcAppareil = (p: SVGProps<SVGSVGElement>) => <Base {...p}><path d="M4 8h3l1.5-2h7L17 8h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></Base>;

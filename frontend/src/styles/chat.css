@@ -6,7 +6,7 @@
 @font-face { font-family: 'NotoSerif'; font-weight: 400; font-display: swap; src: url('/fonts/NotoSerif-Regular.ttf') format('truetype'); }
 @font-face { font-family: 'NotoSerif'; font-weight: 600; font-display: swap; src: url('/fonts/NotoSerif-SemiBold.ttf') format('truetype'); }
 
-:root, [data-theme="dark"], .live-ecran {
+:root, [data-theme="dark"] {
   /* Eau de nuit : voile et verre calibres comme dans VBG, pour que le texte reste lisible sur la video. */
   --voile: linear-gradient(180deg, rgba(14, 18, 23, .50) 0%, rgba(14, 18, 23, .30) 35%, rgba(14, 18, 23, .30) 65%, rgba(14, 18, 23, .55) 100%);
   --verre: rgba(16, 22, 31, .69);
@@ -612,7 +612,7 @@ mark { background: rgba(255, 213, 79, .35); color: inherit; border-radius: 3px; 
   background: radial-gradient(110% 70% at 50% 36%, rgba(240, 176, 48, .16), transparent 62%),
     radial-gradient(60% 45% at 14% 12%, rgba(98, 84, 214, .22), transparent 70%),
     radial-gradient(55% 40% at 88% 78%, rgba(36, 112, 206, .18), transparent 70%),
-    linear-gradient(180deg, #040712 0%, #0a1230 58%, #17163a 100%); color-scheme: dark; }
+    linear-gradient(180deg, #040712 0%, #0a1230 58%, #17163a 100%); }
 
 /* Ciel étoilé : trois couches d'étoiles qui scintillent à des rythmes différents, et une étoile filante de temps en temps. */
 .live-ciel { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
@@ -633,6 +633,22 @@ mark { background: rgba(255, 213, 79, .35); color: inherit; border-radius: 3px; 
   background-size: 470px 470px; animation: ciel-scintille 10s ease-in-out -5s infinite; }
 .live-ciel i { position: absolute; top: 12%; left: 70%; width: 120px; height: 1.5px; border-radius: 2px; opacity: 0; transform: rotate(-32deg);
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .95)); animation: ciel-filante 13s ease-in 3s infinite; }
+[data-theme="light"] .live-ecran { background: radial-gradient(70% 50% at 50% 34%, rgba(255, 214, 140, .6), transparent 72%),
+    radial-gradient(60% 40% at 12% 10%, rgba(255, 196, 170, .5), transparent 70%), radial-gradient(60% 45% at 90% 85%, rgba(150, 200, 255, .42), transparent 70%),
+    linear-gradient(180deg, #e8f2ff 0%, #fdf2e4 55%, #ffe2c0 100%); }
+[data-theme="light"] .live-ciel { background-image:
+    radial-gradient(2px 2px at 40px 60px, rgba(255, 186, 80, .95) 40%, transparent), radial-gradient(1.6px 1.6px at 150px 140px, rgba(255, 205, 120, .9) 40%, transparent),
+    radial-gradient(2.2px 2.2px at 220px 30px, rgba(255, 172, 66, .85) 40%, transparent), radial-gradient(1.5px 1.5px at 90px 210px, rgba(255, 215, 140, .9) 40%, transparent);
+  background-size: 260px 260px; animation: ciel-scintille 6s ease-in-out infinite; }
+[data-theme="light"] .live-ciel::before { background-image:
+    radial-gradient(ellipse 150px 46px at 18% 16%, rgba(255, 255, 255, .9), transparent 72%), radial-gradient(ellipse 190px 56px at 82% 26%, rgba(255, 255, 255, .8), transparent 72%),
+    radial-gradient(ellipse 170px 50px at 30% 76%, rgba(255, 255, 255, .7), transparent 72%), radial-gradient(ellipse 210px 60px at 90% 88%, rgba(255, 255, 255, .75), transparent 72%);
+  background-size: 100% 100%; filter: blur(6px); animation: ciel-nuages 38s ease-in-out infinite alternate; }
+[data-theme="light"] .live-ciel::after { inset: -30%; background: repeating-conic-gradient(from 0deg at 50% 38%, rgba(255, 214, 140, .26) 0deg 6deg, transparent 6deg 24deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 38%, #000 0, transparent 62%); mask-image: radial-gradient(circle at 50% 38%, #000 0, transparent 62%); animation: ciel-rayons 120s linear infinite; }
+[data-theme="light"] .live-ciel i { display: none; }
+@keyframes ciel-nuages { from { transform: translateX(-28px); } to { transform: translateX(28px); } }
+@keyframes ciel-rayons { to { transform: rotate(360deg); } }
 @keyframes ciel-scintille { 0%, 100% { opacity: .95; } 50% { opacity: .35; } }
 @keyframes ciel-filante { 0%, 88% { opacity: 0; transform: translate(0, 0) rotate(-32deg); } 90% { opacity: 1; } 100% { opacity: 0; transform: translate(-260px, 165px) rotate(-32deg); } }
 @media (prefers-reduced-motion: reduce) { .live-ciel, .live-ciel::before, .live-ciel::after, .live-ciel i { animation: none !important; } .live-ciel i { display: none; } }
@@ -656,7 +672,7 @@ mark { background: rgba(255, 213, 79, .35); color: inherit; border-radius: 3px; 
 .live-centre { flex: 1; min-height: 0; width: 100%; max-width: 620px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
 .live-scene { position: relative; width: clamp(170px, 31vh, 280px); aspect-ratio: 1; flex: none; display: grid; place-items: center; }
 .mascotte.live-libra { width: 100%; }
-.live-halo { position: absolute; inset: -4%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 201, 77, .62), rgba(255, 201, 77, .18) 52%, rgba(255, 201, 77, 0) 68%); box-shadow: 0 0 0 1px rgba(240, 176, 48, .28), 0 0 46px rgba(240, 176, 48, .35); opacity: .75; transform: scale(calc(1 + var(--n) * .3)); transition: opacity .5s; animation: live-respire 4s ease-in-out infinite; }
+.live-halo { position: absolute; inset: -4%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 201, 77, .5), rgba(255, 201, 77, .14) 52%, rgba(255, 201, 77, 0) 68%); box-shadow: 0 0 70px rgba(240, 176, 48, .2); opacity: .6; transform: scale(calc(1 + var(--n) * .3)); transition: opacity .5s; animation: live-respire 6s ease-in-out infinite; }
 @keyframes live-respire { 50% { opacity: 1; } }
 .live-ecran[data-etat="ecoute"] .live-halo { opacity: 1; background: radial-gradient(circle, rgba(255, 146, 84, .5), rgba(255, 146, 84, 0) 64%); animation: none; }
 .live-ecran[data-etat="lecture"] .live-halo { opacity: .95; animation: none; }
@@ -664,13 +680,13 @@ mark { background: rgba(255, 213, 79, .35); color: inherit; border-radius: 3px; 
 @keyframes live-eclat { 0% { opacity: .4; } 40% { opacity: 1; transform: scale(1.18); } 100% { opacity: .6; } }
 .live-ecran[data-etat="reflexion"] .live-halo, .live-ecran[data-etat="transcription"] .live-halo { animation: live-respire 1.6s ease-in-out infinite; }
 
-.live-onde { position: absolute; inset: 14%; border-radius: 50%; border: 2px solid rgba(240, 176, 48, .6); opacity: 0; pointer-events: none; }
+.live-onde { position: absolute; inset: 14%; border-radius: 50%; border: 2px solid rgba(240, 176, 48, .3); opacity: 0; pointer-events: none; }
 .live-ecran[data-etat="ecoute"] .live-onde { animation: live-onde 2.4s ease-out infinite; }
-.live-ecran[data-etat="lecture"] .live-onde { border-color: rgba(255, 201, 77, .5); animation: live-onde 3s ease-out infinite; }
+.live-ecran[data-etat="lecture"] .live-onde { border-color: rgba(255, 201, 77, .28); animation: live-onde 3s ease-out infinite; }
 /* Trois ambiances distinctes. Écoute : des ondes orange qui se resserrent vers Libra, au rythme de la voix.
    Réflexion : un halo violet, un arc lumineux qui tourne et trois étincelles en orbite. Réponse : des ondes dorées qui s'élargissent. */
-.live-ecran[data-etat="ecoute"] .live-onde { border-color: rgba(255, 146, 84, .75); border-width: calc(2px + var(--n) * 4px); animation: live-onde-entrante 2.2s ease-in infinite; }
-.live-ecran[data-etat="lecture"] .live-onde { border-width: 3px; box-shadow: 0 0 22px rgba(255, 201, 77, .35), inset 0 0 18px rgba(255, 201, 77, .18); animation: live-onde 2.4s ease-out infinite; }
+.live-ecran[data-etat="ecoute"] .live-onde { border-color: rgba(255, 146, 84, .4); border-width: calc(2px + var(--n) * 4px); animation: live-onde-entrante 2.2s ease-in infinite; }
+.live-ecran[data-etat="lecture"] .live-onde { border-width: 3px; box-shadow: 0 0 22px rgba(255, 201, 77, .18), inset 0 0 18px rgba(255, 201, 77, .08); animation: live-onde 2.4s ease-out infinite; }
 @keyframes live-onde-entrante { 0% { transform: scale(1.65); opacity: 0; } 30% { opacity: .8; } 100% { transform: scale(.82); opacity: 0; } }
 .live-balayage { position: absolute; inset: 1%; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .3s;
   background: conic-gradient(rgba(150, 140, 255, 0) 0deg, rgba(150, 140, 255, 0) 190deg, rgba(160, 150, 255, .7) 320deg, rgba(235, 231, 255, 1) 360deg);
@@ -685,7 +701,7 @@ mark { background: rgba(255, 213, 79, .35); color: inherit; border-radius: 3px; 
 @keyframes live-tourne { to { transform: rotate(360deg); } }
 .live-ecran[data-etat="reflexion"] .live-balayage, .live-ecran[data-etat="transcription"] .live-balayage { opacity: 1; animation: live-tourne 1.5s linear infinite; }
 .live-ecran[data-etat="reflexion"] .live-orbite, .live-ecran[data-etat="transcription"] .live-orbite { opacity: 1; }
-.live-ecran[data-etat="reflexion"] .live-halo, .live-ecran[data-etat="transcription"] .live-halo { background: radial-gradient(circle, rgba(150, 140, 255, .5), rgba(150, 140, 255, 0) 66%); box-shadow: 0 0 0 1px rgba(160, 150, 255, .3), 0 0 46px rgba(140, 130, 255, .4); }
+.live-ecran[data-etat="reflexion"] .live-halo, .live-ecran[data-etat="transcription"] .live-halo { background: radial-gradient(circle, rgba(150, 140, 255, .5), rgba(150, 140, 255, 0) 66%); box-shadow: 0 0 60px rgba(140, 130, 255, .24); }
 .live-ecran[data-etat="reflexion"] .live-halo, .live-ecran[data-etat="transcription"] .live-halo { animation: live-respire 1.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .live-balayage, .live-orbite b, .live-orbite i { animation: none !important; } }
 .live-halo { transform: scale(calc(1 + var(--n) * .12)); transition: opacity .5s, transform .12s ease-out; will-change: transform; }
@@ -726,7 +742,23 @@ mark { background: rgba(255, 213, 79, .35); color: inherit; border-radius: 3px; 
 .live-libra-dit small { display: flex; align-items: center; gap: 8px; color: var(--or); }
 .live-libra-dit small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--or); box-shadow: 0 0 10px var(--or); }
 
-.live-bas { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 10px; }
+.live-bas { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 6px; }
+.live-dock { width: min(100%, 380px); display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 10px; padding: 14px 18px 11px; border-radius: 36px; background: var(--verre); border: 1px solid var(--bord); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.live-slot { display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 64px; padding-top: 12px; }
+.live-slot.centre { padding-top: 0; min-width: 96px; }
+.live-slot > span { font-size: 12.5px; font-weight: 600; color: var(--texte-2); text-align: center; }
+.live-slot.centre > span { font-size: 13.5px; color: var(--texte); }
+.live-rond { position: relative; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--bord-fort); background: var(--verre-fort); color: var(--texte); display: grid; place-items: center; transition: transform .15s, background .2s; }
+.live-rond svg { width: 22px; height: 22px; }
+.live-rond:hover { transform: scale(1.06); }
+.live-rond:active { transform: scale(.95); }
+.live-rond.coupe { color: #ff8f86; border-color: rgba(224, 82, 74, .55); }
+.live-rond.quitter { background: #d6453d; border-color: transparent; color: #fff; box-shadow: 0 8px 22px rgba(214, 69, 61, .38); }
+.live-rond.quitter:hover { background: #bf3730; }
+.live-main.veille { background: var(--verre-fort); color: var(--or); box-shadow: none; border: 1px solid var(--bord); animation: live-veille 2.8s ease-in-out infinite; }
+@keyframes live-veille { 50% { box-shadow: 0 0 0 10px rgba(240, 176, 48, .12); } }
+.live-lien { display: inline-flex; align-items: center; min-height: 38px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--bord); background: var(--verre); color: var(--texte-2); font-size: 13.5px; font-weight: 600; }
+.live-lien:hover { background: var(--verre-fort); color: var(--texte); }
 .live-main { position: relative; width: 76px; height: 76px; border-radius: 50%; border: 0; display: grid; place-items: center; color: #1b1405; background: linear-gradient(135deg, #ffd479, #f0a83a); box-shadow: 0 10px 32px rgba(240, 168, 58, .45), inset 0 1px 0 rgba(255, 255, 255, .55); transition: transform .15s; }
 .live-main:hover:not(.attend) { transform: scale(1.04); }
 .live-main:active:not(.attend) { transform: scale(.96); }
@@ -734,12 +766,6 @@ mark { background: rgba(255, 213, 79, .35); color: inherit; border-radius: 3px; 
 .live-main.actif::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgba(240, 176, 48, .7); transform: scale(calc(1 + var(--n) * .45)); transition: transform .07s linear; }
 .live-main.attend { background: var(--verre-fort); color: var(--texte); box-shadow: none; border: 1px solid var(--bord); }
 .live-main.attend .tourne { width: 30px; height: 30px; }
-.live-main.coupe { background: var(--verre-fort); color: var(--texte-2); box-shadow: none; border: 1px solid var(--bord); }
-.live-main.coupe::after { content: ""; position: absolute; width: 46px; height: 3px; border-radius: 2px; background: #d6453d; transform: rotate(-45deg); }
-.live-main-nom { font-size: 13.5px; font-weight: 600; color: var(--texte-2); }
-.live-lien { background: none; border: 0; color: var(--texte-3); font-size: 13px; text-decoration: underline; padding: 4px 8px; }
-.live-couper-bas { min-height: 42px; padding: 0 24px; border-radius: 999px; border: 0; font-weight: 600; font-size: 14px; color: #fff; background: #d6453d; }
-.live-couper-bas:hover { background: #bf3730; }
 .live-ecran button:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 
 @media (max-width: 640px) {
@@ -749,7 +775,7 @@ mark { background: rgba(255, 213, 79, .35); color: inherit; border-radius: 3px; 
   .live-scene { width: clamp(170px, 29vh, 250px); }
   .live-ecran[data-fil="oui"] .live-scene { width: clamp(130px, 19vh, 175px); }
 }
-@media (max-height: 640px) { .live-scene { width: clamp(110px, 24vh, 170px); } .live-ecran[data-fil="oui"] .live-scene { width: clamp(84px, 15vh, 120px); } .live-fil { max-height: 22vh; } .live-main { width: 68px; height: 68px; } }
+@media (max-height: 640px) { .live-scene { width: clamp(110px, 24vh, 170px); } .live-ecran[data-fil="oui"] .live-scene { width: clamp(84px, 15vh, 120px); } .live-fil { max-height: 22vh; } .live-main { width: 68px; height: 68px; } .live-rond { width: 46px; height: 46px; } .live-dock { padding: 10px 14px 8px; } }
 @media (prefers-reduced-motion: reduce) {
   .live-halo, .live-onde, .live-traits i, .live-pense i, .live-badge i, .live-etapes li i { animation: none !important; }
   .live-ecran[data-etat="comprend"] .live-traits i { opacity: .9; transform: rotate(var(--a)) translateY(-210%) scaleY(1); }
