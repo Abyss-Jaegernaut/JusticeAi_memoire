@@ -82,6 +82,7 @@ def charger_articles_domaines():
         return []
     cfg = json.loads((RACINE / 'corpus/domaines.json').read_text(encoding='utf-8'))
     exacts = {e[1:] for e in cfg['exclus'] if e.startswith('=')}
+    blocs_exclus = {k: set(v) for k, v in cfg.get('exclus_blocs', {}).items() if isinstance(v, list)}
     prefixes = tuple(e for e in cfg['exclus'] if not e.startswith('='))
     with (RACINE / 'corpus/sources.csv').open(encoding='utf-8', newline='') as f:
         registre = {r['id']: r for r in csv.DictReader(f)}
@@ -97,7 +98,7 @@ def charger_articles_domaines():
             continue
         for ligne in chemin.read_text(encoding='utf-8').splitlines():
             a = json.loads(ligne)
-            if a['vide'] or len(a['texte']) < 60:
+            if a['vide'] or len(a['texte']) < 60 or a.get('bloc', 0) in blocs_exclus.get(tid, ()):
                 continue
             articles.append({
                 'id': a['id'], 'loi': src['titre'], 'reference': a['reference'], 'texte': a['texte'],

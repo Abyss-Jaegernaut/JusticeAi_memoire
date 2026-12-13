@@ -20,6 +20,10 @@
  "domaine_force": {
   "pc-rci-decret-2021-28-administration-gestion-societes-etat": "affaires"
  },
+ "exclus_blocs": {
+  "_commentaire": "Blocs d'un recueil deja repris, sous le nom de leur loi, par un texte du corpus : evite les doublons.",
+  "ci-code-civil-1-2023": [6]
+ },
  "exclus": [
   "pc-nouveau-code-penal-2025-nouveau",
   "ci-guide-etat-civil-mffe",
