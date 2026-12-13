@@ -19,6 +19,30 @@ const THEMES: [Categorie, RegExp][] = [
   ["entreprise", /\b(societe|sarl|entreprise|commerce|commercant|ohada|creance|faillite|associe|statuts|rccm)/],
 ];
 
+// Bonjour avant 18 h, bonsoir ensuite : Libra ne dit plus « bonjour » à toute heure.
+export function formule(date = new Date()) {
+  const h = date.getHours();
+  return h >= 5 && h < 18 ? "Bonjour" : "Bonsoir";
+}
+
+export function estSalutation(texte: string) {
+  return /^((ok|bon|alors|euh) )*(bonjour|bonsoir|salut|coucou|hello|hey|allo)( libra| tout le monde| a vous)*$/.test(normaliser(texte));
+}
+
+// La personne dit simplement bonjour : on répond à sa salutation, sans rien chercher.
+export function reponseSalutation(texte: string): { cle: string; phrase: string } {
+  const t = normaliser(texte);
+  const soir = t.includes("bonsoir") || (!t.includes("bonjour") && formule() === "Bonsoir");
+  const k = soir ? "bonsoir" : "bonjour";
+  return { cle: `${PREFIXE_REACTION}${k}-0`, phrase: phrases[k][0] };
+}
+
+// Phrase d'ouverture du Live : complète la première fois, courte quand Libra s'est déjà présentée dans cette session.
+export function ouverture(dejaPresentee: boolean): { cle: string; phrase: string } {
+  const k = dejaPresentee ? "ouverture_retour" : formule() === "Bonsoir" ? "ouverture_soir" : "ouverture_jour";
+  return { cle: `live-salut-${k.split("_")[1]}`, phrase: phrases[k][0] };
+}
+
 // « Merci », « super merci beaucoup »… : un simple remerciement, sans question à chercher.
 export function estRemerciement(texte: string) {
   return /^((ok|bon|alors|super|parfait|d accord|tres bien|genial|excellent) )*(merci|je vous remercie|je te remercie)( (beaucoup|bien|infiniment|mille fois|libra|pour tout|pour votre aide|c est gentil))*$/.test(normaliser(texte));

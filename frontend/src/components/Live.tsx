@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { niveauVoix, transcrire, useLecture, voixDisponible } from "@/lib/voix";
 import { useEcouteContinue } from "@/lib/ecouteLive";
-import { choisirReaction, estRemerciement, PREFIXE_REACTION } from "@/lib/reactions";
+import { choisirReaction, estRemerciement, estSalutation, formule, ouverture, PREFIXE_REACTION, reponseSalutation } from "@/lib/reactions";
 import { IcCoche, IcFermer, IcMicro, IcStop } from "./Icones";
 import Mascotte, { type EtatMascotte } from "./Mascotte";
 
@@ -31,8 +31,8 @@ const TEXTES: Record<Etat, [string, string]> = {
   lecture: ["Voici ma réponse", "Parlez pour m'interrompre."],
 };
 
-const SALUT = "Bonjour, je suis Libra. Je réponds à vos questions sur le droit ivoirien. Je vous écoute, posez-moi votre question.";
-const CLE_SALUT = "live-salut";
+const CLE_SALUT = "live-salut"; // « live-salut-jour », « -soir » ou « -retour »
+const DELAI_REACTION_MS = 800; // en dessous, la réponse arrive assez vite : pas de phrase d'attente
 const PHRASE_ATTENTE = "Attends, je réfléchis.";
 const CLE_ATTENTE = "live-attente";
 const PHRASE_STOP = "D'accord, j'arrête. De quoi voulez-vous parler maintenant ?";
@@ -63,6 +63,8 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
   const salue = useRef(false);
   const libraParle = useRef(false);
   const derniere = useRef("");
+  // Déjà présentée dans cette session : l'ouverture est plus courte, et on ne redit pas « bonjour » à chaque fois.
+  const retour = useMemo(() => { try { return sessionStorage.getItem("libra-presentee") === "1"; } catch { return false; } }, []);
   const fil = useRef<HTMLDivElement>(null);
   const lecture = useLecture();
   // À l'écran, on retire les renvois [1] [2] des articles : ils gênent la lecture et sont déjà absents de la voix.
@@ -86,29 +88,34 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     setSouci("");
     setComprend(true);
     window.setTimeout(() => { if (actuelle()) setComprend(false); }, 2200);
-    const reaction = choisirReaction(t, derniere.current);
-    derniere.current = reaction.phrase;
-    // Un simple « merci » : Libra répond d'un mot, sans lancer de recherche.
-    if (estRemerciement(t)) {
-      await lecture.lire(reaction.cle, reaction.phrase);
+    // Un simple « bonjour » ou « merci » : Libra répond d'un mot, sans lancer de recherche.
+    if (estSalutation(t) || estRemerciement(t)) {
+      const mot = estSalutation(t) ? reponseSalutation(t) : choisirReaction(t, derniere.current);
+      derniere.current = mot.phrase;
+      await lecture.lire(mot.cle, mot.phrase);
       return;
     }
     setReflechit(true);
-    // Libra réagit à voix haute tout de suite (phrase préenregistrée) pendant que la réponse se prépare en parallèle.
-    const finReaction = lecture.lire(reaction.cle, reaction.phrase);
     let prete = false;
-    const question = onQuestion(t);
+    const question = onQuestion(t); // la recherche part tout de suite
     question.then(() => { prete = true; }, () => { prete = true; });
+    const attendre = (ms: number) => Promise.race([question.catch(() => undefined), new Promise<void>((fini) => window.setTimeout(fini, ms))]);
     try {
-      await finReaction;
+      // Réponse rapide : aucune phrase. Sinon une courte réaction, et « Attends, je réfléchis » seulement si cela dure encore.
+      await attendre(DELAI_REACTION_MS);
       if (!actuelle()) return;
       if (!prete) {
-        // La réponse tarde : un court délai, puis seulement « Attends, je réfléchis ».
-        await Promise.race([question.catch(() => undefined), new Promise<void>((fini) => window.setTimeout(fini, 1200))]);
+        const reaction = choisirReaction(t, derniere.current);
+        derniere.current = reaction.phrase;
+        await lecture.lire(reaction.cle, reaction.phrase);
         if (!actuelle()) return;
         if (!prete) {
-          await lecture.lire(CLE_ATTENTE, PHRASE_ATTENTE);
+          await attendre(1500);
           if (!actuelle()) return;
+          if (!prete) {
+            await lecture.lire(CLE_ATTENTE, PHRASE_ATTENTE);
+            if (!actuelle()) return;
+          }
         }
       }
       const texte = await question;
@@ -173,9 +180,11 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
   useEffect(() => {
     if (dispo === true && !salue.current) {
       salue.current = true;
-      void lire(CLE_SALUT, SALUT);
+      const o = ouverture(retour);
+      void lire(o.cle, o.phrase);
+      try { sessionStorage.setItem("libra-presentee", "1"); } catch { /* stockage indisponible : pas grave */ }
     }
-  }, [dispo, lire]);
+  }, [dispo, lire, retour]);
 
   useEffect(() => {
     (principal.current ?? ferme.current)?.focus();
@@ -206,7 +215,7 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     return () => cancelAnimationFrame(id);
   }, []);
 
-  const salutEnCours = lecture.courant?.cle === CLE_SALUT;
+  const salutEnCours = !!lecture.courant?.cle.startsWith(CLE_SALUT);
   const etat: Etat = dispo === null ? "verification"
     : !dispo || !micro.supporte || micro.erreur ? "indisponible"
     : micro.parle ? "ecoute"
@@ -219,7 +228,8 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     : !micro.pret ? "attente"
     : "ecoute";
   const message = micro.parle ? "" : souci || micro.erreur || (etat === "reflexion" || etat === "accueil" ? "" : lecture.erreur);
-  const [titre, aide] = etat === "ecoute" && micro.parle ? ["Je vous entends", "Faites une pause et je cherche la réponse."] : TEXTES[etat];
+  const [titre, aide] = etat === "ecoute" && micro.parle ? ["Je vous entends", "Faites une pause et je cherche la réponse."]
+    : etat === "accueil" ? [retour ? "Je vous écoute" : `${formule()}, je suis Libra`, TEXTES.accueil[1]] : TEXTES[etat];
   const rang = RANG[etat] ?? -1;
   const libraDit = lecture.courant?.etat === "lecture" && lecture.courant.cle !== CLE_ATTENTE;
   const reactionJoue = !micro.parle && lecture.courant?.etat === "lecture" && lecture.courant.cle.startsWith(PREFIXE_REACTION);

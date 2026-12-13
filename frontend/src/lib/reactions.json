@@ -35,5 +35,20 @@
   "merci": [
     "Avec plaisir, c'est fait pour ça.",
     "Avec plaisir. N'hésitez pas si vous avez une autre question."
+  ],
+  "bonjour": [
+    "Bonjour, je vous écoute. Quelle est votre question ?"
+  ],
+  "bonsoir": [
+    "Bonsoir, je vous écoute. Quelle est votre question ?"
+  ],
+  "ouverture_jour": [
+    "Bonjour, je suis Libra. Je réponds à vos questions sur le droit ivoirien. Je vous écoute, posez-moi votre question."
+  ],
+  "ouverture_soir": [
+    "Bonsoir, je suis Libra. Je réponds à vos questions sur le droit ivoirien. Je vous écoute, posez-moi votre question."
+  ],
+  "ouverture_retour": [
+    "Je vous écoute, posez-moi votre question."
   ]
 }
