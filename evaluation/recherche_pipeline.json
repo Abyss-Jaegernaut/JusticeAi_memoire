@@ -2,11 +2,11 @@
  "resume": [
   "Mode : pipeline  |  56 questions, dont 56 avec au moins un article attendu",
   "hit@1  :  66.1 %",
-  "hit@3  :  89.3 %",
+  "hit@3  :  91.1 %",
   "hit@5  :  96.4 %",
   "hit@10 :  98.2 %",
   "hit@14 :  98.2 %",
-  "MRR   : 0.785",
+  "MRR   : 0.790",
   "  affaires  hit@5  90.0 %  (10 questions)",
   "  civil     hit@5 100.0 %  (1 questions)",
   "  famille   hit@5 100.0 %  (9 questions)",
@@ -15,7 +15,7 @@
   "  travail   hit@5 100.0 %  (20 questions)",
   "Manqués au rang 5 : 2",
   "  - [affaires] Comment dissoudre une société ? -> rang 8 ; premiers : Article 179 Acte uniforme relatif  | Article 51 Acte uniforme relatif  | Article 51 Loi-1997-519-societes-",
-  "  - [foncier] Un étranger peut-il acheter une terre au village ? -> rang None ; premiers : Article 56 Code civil, tome I (20 | Article 45 Code civil, tome I (20 | Article 4 nouveau Loi modificative du do"
+  "  - [foncier] Un étranger peut-il acheter une terre au village ? -> rang None ; premiers : Article 56 Code civil, tome I (20 | Article 45 Code civil, tome I (20 | Article 4 Loi n 98-750 du 23 dec"
  ],
  "cas": [
   {
@@ -164,9 +164,9 @@
      "ref": "Article 228"
     },
     {
-     "id": "ci-code-travail-2025#article-15.1",
+     "id": "ci-code-travail-2025#article-25.8",
      "loi": "Code du travail ivoirien (version 2025)",
-     "ref": "Article 15.1"
+     "ref": "Article 25.8"
     }
    ]
   },
@@ -491,11 +491,6 @@
      "ref": "Article 9.5"
     },
     {
-     "id": "pc-le-code-de-prevoyance-social-ivoirien-2018-1b897b#article-152",
-     "loi": "LE-CODE-DE-PREVOYANCE-SOCIAL-IVOIRIEN-2018",
-     "ref": "Article 152"
-    },
-    {
      "id": "pc-decret-n-2020-308-du-4-mars-2020-fixant-les-modalites-d-c4a41b#article-45",
      "loi": "Decret-n-¦2020-308-du-4-mars-2020-fixant-les-modal",
      "ref": "Article 45"
@@ -509,6 +504,11 @@
      "id": "pc-le-code-de-prevoyance-social-ivoirien-2018-1b897b#article-168-ter",
      "loi": "LE-CODE-DE-PREVOYANCE-SOCIAL-IVOIRIEN-2018",
      "ref": "Article 168 ter"
+    },
+    {
+     "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-40",
+     "loi": "Convention-Collective-Interprofessionnelle-1977",
+     "ref": "Article 40"
     }
    ]
   },
@@ -643,14 +643,14 @@
      "ref": "Article 13.12"
     },
     {
-     "id": "ci-code-travail-2025#article-13.14",
-     "loi": "Code du travail ivoirien (version 2025)",
-     "ref": "Article 13.14"
-    },
-    {
      "id": "ci-code-travail-2025#article-13.11",
      "loi": "Code du travail ivoirien (version 2025)",
      "ref": "Article 13.11"
+    },
+    {
+     "id": "ci-code-travail-2025#article-13.14",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 13.14"
     },
     {
      "id": "pc-rci-convention-collective-interprofessionnelle-1977-e0bded#article-43",
@@ -772,9 +772,9 @@
      "ref": "Article 16.2"
     },
     {
-     "id": "pc-rci-decret-1996-197-reglement-interieur-entreprises-520da2#article-12",
+     "id": "pc-rci-decret-1996-197-reglement-interieur-entreprises-520da2#article-7",
      "loi": "Decret-1996-197-reglement-interieur-entreprises",
-     "ref": "Article 12"
+     "ref": "Article 7"
     }
    ]
   },
@@ -1175,14 +1175,14 @@
      "ref": "Article 4"
     },
     {
-     "id": "ci-loi-2019-868-foncier-rural-an#b1-article-8-bis",
-     "loi": "Loi modificative du domaine foncier rural (2019-86",
-     "ref": "Article 8 bis"
-    },
-    {
      "id": "pc-decret-droit-foncier-2023-238-2067a5#article-31",
      "loi": "decret droit foncier 2023-238",
      "ref": "Article 31"
+    },
+    {
+     "id": "ci-loi-2019-868-foncier-rural-an#b1-article-8-bis",
+     "loi": "Loi modificative du domaine foncier rural (2019-86",
+     "ref": "Article 8 bis"
     },
     {
      "id": "pc-rci-decret-1999-594-application-domaine-foncier-rural-d53f2c#b1-article-23",
@@ -1256,9 +1256,9 @@
      "ref": "Article 45"
     },
     {
-     "id": "ci-loi-2019-868-foncier-rural-an#article-4-nouveau",
-     "loi": "Loi modificative du domaine foncier rural (2019-86",
-     "ref": "Article 4 nouveau"
+     "id": "ci-loi-98-750-foncier-rural#article-4",
+     "loi": "Loi n 98-750 du 23 decembre 1998 relative au domai",
+     "ref": "Article 4"
     },
     {
      "id": "ci-loi-98-750-foncier-rural#article-26",
@@ -1717,14 +1717,14 @@
      "ref": "Article 458"
     },
     {
-     "id": "ohada-auprsrve#article-335",
-     "loi": "Acte uniforme revise portant organisation des proc",
-     "ref": "Article 335"
-    },
-    {
      "id": "ci-code-penal-2025#article-527",
      "loi": "Nouveau Code penal (2025)",
      "ref": "Article 527"
+    },
+    {
+     "id": "ci-code-penal-2025#b2-article-42",
+     "loi": "Nouveau Code penal (2025)",
+     "ref": "Article 42"
     }
    ]
   },
@@ -1874,9 +1874,9 @@
      "ref": "Article 419"
     },
     {
-     "id": "ci_cp_art419_2",
-     "loi": "Code pénal ivoirien (éd. 2025 consolidée)",
-     "ref": "Article 419-2"
+     "id": "ci-code-travail-2025#article-5",
+     "loi": "Code du travail ivoirien (version 2025)",
+     "ref": "Article 5"
     }
    ]
   },
@@ -1922,7 +1922,7 @@
    "domaine": "famille",
    "question": "Combien de temps faut-il être marié pour divorcer d'un commun accord ?",
    "attendus": 1,
-   "rang": 4,
+   "rang": 2,
    "requetes": [
     "divorce par consentement mutuel conditions de duree mariage",
     "delai exigé pour demande de divorce par commun accord",
@@ -1935,6 +1935,11 @@
      "ref": "Article 10"
     },
     {
+     "id": "ci-loi-2022-793-divorce#article-2",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 2"
+    },
+    {
      "id": "ci-loi-2022-793-divorce#article-4",
      "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
      "ref": "Article 4"
@@ -1943,11 +1948,6 @@
      "id": "ci-loi-2022-793-divorce#article-11",
      "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
      "ref": "Article 11"
-    },
-    {
-     "id": "ci-loi-2022-793-divorce#article-2",
-     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
-     "ref": "Article 2"
     },
     {
      "id": "ci-loi-2022-793-divorce#article-1",

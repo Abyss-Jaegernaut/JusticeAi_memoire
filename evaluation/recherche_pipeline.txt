@@ -1,10 +1,10 @@
 Mode : pipeline  |  56 questions, dont 56 avec au moins un article attendu
 hit@1  :  66.1 %
-hit@3  :  89.3 %
+hit@3  :  91.1 %
 hit@5  :  96.4 %
 hit@10 :  98.2 %
 hit@14 :  98.2 %
-MRR   : 0.785
+MRR   : 0.790
   affaires  hit@5  90.0 %  (10 questions)
   civil     hit@5 100.0 %  (1 questions)
   famille   hit@5 100.0 %  (9 questions)
@@ -13,4 +13,4 @@ MRR   : 0.785
   travail   hit@5 100.0 %  (20 questions)
 Manqués au rang 5 : 2
   - [affaires] Comment dissoudre une société ? -> rang 8 ; premiers : Article 179 Acte uniforme relatif  | Article 51 Acte uniforme relatif  | Article 51 Loi-1997-519-societes-
-  - [foncier] Un étranger peut-il acheter une terre au village ? -> rang None ; premiers : Article 56 Code civil, tome I (20 | Article 45 Code civil, tome I (20 | Article 4 nouveau Loi modificative du do
+  - [foncier] Un étranger peut-il acheter une terre au village ? -> rang None ; premiers : Article 56 Code civil, tome I (20 | Article 45 Code civil, tome I (20 | Article 4 Loi n 98-750 du 23 dec
