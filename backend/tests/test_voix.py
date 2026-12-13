@@ -31,9 +31,10 @@ def _audio(pcm):
         'mimeType': 'audio/L16;codec=pcm;rate=24000', 'data': base64.b64encode(pcm).decode()}}]}}]}
 
 
-@override_settings(VOIX_CLE='cle-a,cle-b', VOIX_LIMITE_PAR_JOUR=1000)
+@override_settings(VOIX_CLE='cle-a,cle-b', VOIX_LIMITE_PAR_JOUR=1000, VOIX_PIPER_MODELE='')
 class VoixTests(SimpleTestCase):
     def setUp(self):
+        voix._gemini_muet[0] = 0.0
         cache.clear()
         dossier = tempfile.TemporaryDirectory()
         self.addCleanup(dossier.cleanup)
@@ -150,6 +151,20 @@ class VoixTests(SimpleTestCase):
         with mock.patch.object(voix, '_poster', side_effect=voix.ErreurVoix('code HTTP 500')):
             r = self.lire('Bonjour tout le monde')
         self.assertEqual(r.status_code, 502)
+
+    def test_voix_locale_quand_gemini_refuse(self):
+        voix._gemini_muet[0] = 0.0
+        pcm = b'\x10\x00' * 4000
+        with mock.patch.object(voix, '_poster', side_effect=voix.ErreurVoix('code HTTP 429')), \
+                mock.patch.object(voix, '_piper', return_value=(pcm, 22050)) as piper:
+            r = self.lire('Voici la réponse.')
+            self.assertEqual(r.status_code, 200)
+            self.assertEqual(r['Content-Type'], 'audio/wav')
+            # Gemini est mis de côté : la lecture suivante ne le rappelle pas, et la voix locale rejouée vient du disque.
+            r2 = self.lire('Voici la réponse.')
+            self.assertEqual(r2.status_code, 200)
+            self.assertEqual(piper.call_count, 1)
+        voix._gemini_muet[0] = 0.0
 
     def test_lecture_rejouee_depuis_le_disque(self):
         with mock.patch.object(voix, '_poster', return_value=_audio(b'\x01\x00' * 2400)) as p:

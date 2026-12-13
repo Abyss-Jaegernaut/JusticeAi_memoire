@@ -14,6 +14,7 @@ import logging
 import math
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -103,13 +104,43 @@ def _appeler(modele, corps):
     raise ErreurVoix(derniere)
 
 
-def _fichier_cache(texte):
+def _fichier_cache(texte, local=False):
     """Fichier où garder la lecture d'un texte court (salutation, « Attends, je réfléchis », morceaux de réponse) : rejouée, elle ne coûte plus rien."""
     dossier = getattr(settings, 'VOIX_CACHE_DIR', '')
     if not dossier or len(texte) > CACHE_MAX_CARACTERES:
         return None
-    empreinte = hashlib.sha256(('v2|%s|%s|%s' % (settings.VOIX_MODELE_TTS, settings.VOIX_VOIX, texte)).encode()).hexdigest()[:32]
+    if local:
+        modele = Path(getattr(settings, 'VOIX_PIPER_MODELE', '') or 'piper').name
+        empreinte = hashlib.sha256(('p1|%s|%s' % (modele, texte)).encode()).hexdigest()[:32]
+    else:
+        empreinte = hashlib.sha256(('v2|%s|%s|%s' % (settings.VOIX_MODELE_TTS, settings.VOIX_VOIX, texte)).encode()).hexdigest()[:32]
     return Path(dossier) / (empreinte + '.wav')
+
+
+_piper_voix = None
+_piper_verrou = threading.Lock()
+_gemini_muet = [0.0]  # tant que Gemini refuse (quota atteint), on ne le réessaie pas pendant deux minutes
+
+
+def _piper(texte):
+    """Voix locale (Piper) quand Gemini est indisponible : (pcm, cadence), ou None si Piper n'est pas installé."""
+    global _piper_voix
+    chemin = getattr(settings, 'VOIX_PIPER_MODELE', '')
+    if not chemin or not Path(chemin).is_file():
+        return None
+    try:
+        with _piper_verrou:
+            if _piper_voix is None:
+                from piper import PiperVoice
+                _piper_voix = PiperVoice.load(chemin)
+            tampon = io.BytesIO()
+            with wave.open(tampon, 'wb') as w:
+                _piper_voix.synthesize_wav(texte, w)
+        with wave.open(io.BytesIO(tampon.getvalue())) as w:
+            return w.readframes(w.getnframes()), w.getframerate()
+    except Exception as e:  # une panne locale ne doit jamais casser la lecture
+        journal.warning('piper : %s', type(e).__name__)
+        return None
 
 
 def _plafond_du_jour():
@@ -262,21 +293,35 @@ def lire(request, demande: Lecture):
         reponse = HttpResponse(fichier.read_bytes(), content_type='audio/wav')
         reponse['Cache-Control'] = 'no-store'
         return reponse
-    if not _plafond_du_jour():
-        return erreur(429, "La lecture est très sollicitée aujourd'hui. Réessayez demain.")
-    corps = {'contents': [{'parts': [{'text': texte}]}],
-             'generationConfig': {'responseModalities': ['AUDIO'],
-                                  'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': settings.VOIX_VOIX}}}}}
     debut = time.monotonic()
-    try:
-        donnee = _appeler(settings.VOIX_MODELE_TTS, corps)['candidates'][0]['content']['parts'][0]['inlineData']
-        brut = base64.b64decode(donnee['data'])
-        trouve = re.search(r'rate=(\d+)', donnee.get('mimeType', ''))
-        cadence = int(trouve.group(1)) if trouve else 24000
-        pcm = _nettoyer_pcm(brut, cadence)
-    except (ErreurVoix, KeyError, IndexError, TypeError, ValueError) as e:
-        journal.warning('voix lire : %s', e if isinstance(e, ErreurVoix) else type(e).__name__)
-        return erreur(502, "La lecture n'a pas pu aboutir. Réessayez dans un instant.")
+    pcm = cadence = None
+    if time.monotonic() >= _gemini_muet[0] and _plafond_du_jour():
+        corps = {'contents': [{'parts': [{'text': texte}]}],
+                 'generationConfig': {'responseModalities': ['AUDIO'],
+                                      'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': settings.VOIX_VOIX}}}}}
+        try:
+            donnee = _appeler(settings.VOIX_MODELE_TTS, corps)['candidates'][0]['content']['parts'][0]['inlineData']
+            brut = base64.b64decode(donnee['data'])
+            trouve = re.search(r'rate=(\d+)', donnee.get('mimeType', ''))
+            cadence = int(trouve.group(1)) if trouve else 24000
+            pcm = _nettoyer_pcm(brut, cadence)
+        except (ErreurVoix, KeyError, IndexError, TypeError, ValueError) as e:
+            journal.warning('voix lire : %s', e if isinstance(e, ErreurVoix) else type(e).__name__)
+            pcm = None
+            if isinstance(e, ErreurVoix):
+                _gemini_muet[0] = time.monotonic() + 120
+    if pcm is None:
+        # Gemini est indisponible ou son quota est atteint : voix locale, rejouée depuis le disque si elle a déjà été faite.
+        fichier = _fichier_cache(texte, local=True)
+        if fichier is not None and fichier.is_file():
+            journal.info('voix lire : cache local')
+            reponse = HttpResponse(fichier.read_bytes(), content_type='audio/wav')
+            reponse['Cache-Control'] = 'no-store'
+            return reponse
+        local = _piper(texte)
+        if local is None:
+            return erreur(502, "La lecture n'a pas pu aboutir. Réessayez dans un instant.")
+        pcm, cadence = local
     journal.info('voix lire ok %.0f ms', (time.monotonic() - debut) * 1000)
     wav = _en_wav(pcm, cadence)
     if fichier is not None:

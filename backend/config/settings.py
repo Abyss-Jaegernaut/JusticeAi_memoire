@@ -76,6 +76,7 @@ VOIX_VOIX = os.environ.get('VOIX_VOIX', 'Kore')
 VOIX_DELAI_S = float(os.environ.get('VOIX_DELAI_S', '25'))
 VOIX_MAX_SECONDES = int(os.environ.get('VOIX_MAX_SECONDES', '60'))
 VOIX_LIMITE_PAR_JOUR = int(os.environ.get('VOIX_LIMITE_PAR_JOUR', '300'))
+VOIX_PIPER_MODELE = os.environ.get('VOIX_PIPER_MODELE', '')  # voix locale (Piper), prise quand Gemini est indisponible : chemin du fichier .onnx
 VOIX_CACHE_DIR = os.environ.get('VOIX_CACHE_DIR', str(BASE_DIR / 'cache' / 'voix'))  # lectures déjà faites, gardées sur le disque
 
 TAILLE_MAX_TEXTE = int(os.environ.get('TAILLE_MAX_TEXTE', '2000'))
