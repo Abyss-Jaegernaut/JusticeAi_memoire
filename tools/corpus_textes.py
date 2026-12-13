@@ -168,3 +168,11 @@ TEXTES += [
 ]
 _dl = {t[1] for t in TEXTES if t[0].startswith('07_Telecharges')}
 MANQUANTS[:] = [m for m in MANQUANTS if m[0] not in _dl and m[0] not in ('ohada-audcif', 'ohada-autmr')]
+
+# Loi sur la profession d'avocat (13/12/2026), loidici.biz : 10 pages du site assemblees, 129 articles.
+TEXTES.append(
+    ('07_Telecharges\\loidici-81-588-avocats', 'ci-loi-81-588-avocats', "Loi n 81-588 du 27 juillet 1981 reglementant la profession d'avocat", 'justice', REPRODUCTION, '1981',
+     "Relais non officiel : comparer avec le Journal officiel (JO n 52 du 10/12/1981 pour le rectificatif). Le texte du reglement UEMOA publie a la suite sur la derniere page n'est pas repris",
+     'https://loidici.biz/?p=3303', 'loidici.biz (relais non officiel), telechargement du 13/12/2026', '2026-12-13'))
+_dl = {t[1] for t in TEXTES if t[0].startswith('07_Telecharges')}
+MANQUANTS[:] = [m for m in MANQUANTS if m[0] not in _dl and m[0] not in ('ohada-audcif', 'ohada-autmr')]

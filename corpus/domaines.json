@@ -18,7 +18,8 @@
   "famille": "Famille, mariage et successions"
  },
  "domaine_force": {
-  "pc-rci-decret-2021-28-administration-gestion-societes-etat": "affaires"
+  "pc-rci-decret-2021-28-administration-gestion-societes-etat": "affaires",
+  "ci-loi-81-588-avocats": "civil"
  },
  "exclus_blocs": {
   "_commentaire": "Blocs d'un recueil deja repris, sous le nom de leur loi, par un texte du corpus : evite les doublons.",
