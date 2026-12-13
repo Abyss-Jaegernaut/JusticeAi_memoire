@@ -9,7 +9,8 @@ import { niveauVoix } from "@/lib/voix";
 // Quatre états : repos, écoute (il penche la tête, le niveau du micro fait vibrer sa plume et ses écouteurs),
 // réflexion (il regarde en l'air et pèse, le fléau oscille), parole (sa bouche suit le volume de la voix).
 // Dès qu'il travaille, un anneau doré tourne autour de lui.
-export type EtatMascotte = "repos" | "ecoute" | "reflexion" | "parole";
+// « compris » : un bref hochement de tête, les yeux plus ouverts, la balance se remet à l'équilibre.
+export type EtatMascotte = "repos" | "ecoute" | "compris" | "reflexion" | "parole";
 
 const PERLE = 0xfdfbf7;
 const NUIT = 0x0e141f;
@@ -291,6 +292,7 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       if (e === "ecoute") { tilt = 0.14; yeuxC = 1.15; lueurC = 0.8 + niveauVoix.valeur * 1.8; penche = 0.05; lx *= 0.3; ly *= 0.3; }
       else if (e === "reflexion") { tilt = -0.08; lx = 0.6 * Math.sin(t * 1.3); ly = 0.45; lueurC = 0.9 + 0.7 * Math.sin(t * 7); }
       else if (e === "parole") { lueurC = 0.7 + niveauVoix.valeur * 1.2; penche = 0.02; lx *= 0.4; ly *= 0.4; }
+      else if (e === "compris") { yeuxC = 1.2; lueurC = 1.8; lx *= 0.2; ly *= 0.2; }
       s.tilt = approcher(s.tilt, tilt, k);
       s.lx = approcher(s.lx, lx, k);
       s.ly = approcher(s.ly, ly, k);
@@ -304,6 +306,7 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       if (e === "ecoute") fleauC = 0.12 + niveauVoix.valeur * 0.3;
       else if (e === "reflexion") fleauC = Math.sin(t * 2.4) * 0.3 * amp;
       else if (e === "parole") fleauC = Math.sin(t * 3.2) * (0.05 + niveauVoix.valeur * 0.18) * amp;
+      else if (e === "compris") fleauC = 0;
       s.fleau = approcher(s.fleau, fleauC, dt * 10);
       fleau.rotation.z = s.fleau;
       for (const p of plateaux) p.rotation.z = -s.fleau;
@@ -311,7 +314,7 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       perso.position.y = Math.sin(t * 1.7) * 0.06 * amp;
       perso.rotation.z = s.tilt + Math.sin(t * 0.8) * 0.02 * amp;
       perso.rotation.y = s.lx * 0.35 + Math.sin(t * 0.5) * 0.08 * amp;
-      perso.rotation.x = -s.penche + s.ly * -0.12;
+      perso.rotation.x = -s.penche + s.ly * -0.12 + (e === "compris" ? Math.sin(t * 9) * 0.1 * amp : 0);
       ombre.scale.setScalar(1.1 - perso.position.y * 1.2);
 
       if (t > prochainClin && debutClin < 0) { debutClin = t; prochainClin = t + 2.5 + Math.random() * 3; }
