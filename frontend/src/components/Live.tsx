@@ -172,7 +172,7 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     : micro.muet ? "muet"
     : !micro.pret ? "attente"
     : "ecoute";
-  const message = souci || micro.erreur || (etat === "reflexion" || etat === "accueil" ? "" : lecture.erreur);
+  const message = micro.parle ? "" : souci || micro.erreur || (etat === "reflexion" || etat === "accueil" ? "" : lecture.erreur);
   const [titre, aide] = etat === "ecoute" && micro.parle ? ["Je vous entends", "Faites une pause et je cherche la réponse."] : TEXTES[etat];
   const rang = RANG[etat] ?? -1;
   const libraDit = lecture.courant?.etat === "lecture" && lecture.courant.cle !== CLE_ATTENTE;
