@@ -33,7 +33,7 @@
   --bord-fort: rgba(40, 48, 60, .26);
   --texte: #1c232e;
   --texte-2: rgba(28, 35, 46, .76);
-  --texte-3: rgba(28, 35, 46, .54);
+  --texte-3: rgba(28, 35, 46, .68);
   --accent: #b9722d;
   --accent-2: #d2562b;
   --lien: #1d5fc4;
@@ -186,6 +186,7 @@ a { color: var(--lien); }
 .envoyer { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 0; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--accent-2), #f3a35c); box-shadow: 0 4px 16px rgba(240, 138, 93, .4); }
 .envoyer:disabled { opacity: .4; box-shadow: none; cursor: not-allowed; }
 .envoyer svg { width: 19px; height: 19px; }
+.chargement-bib { color: var(--texte-2); font-size: 14px; margin: 16px 4px; }
 .mention { font-size: 12px; color: var(--texte-3); text-align: center; margin: 0; }
 
 /* ---- Live : voir plus bas (écran dédié) ---- */
@@ -243,8 +244,8 @@ a { color: var(--lien); }
 .bouton-plein { min-height: 46px; padding: 0 20px; border-radius: 16px; border: 0; font-weight: 600; background: var(--accent); color: #1b1710; }
 .bouton-plein:disabled { opacity: .6; }
 .titre-ligne { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.onglets { display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: var(--verre); border: 1px solid var(--bord); justify-self: start; flex-wrap: wrap; }
-.onglet { height: 34px; padding: 0 16px; border-radius: 999px; border: 0; background: none; font-size: 14px; }
+.onglets { display: flex; gap: 6px; padding: 4px; border-radius: 22px; background: var(--verre); border: 1px solid var(--bord); justify-self: start; flex-wrap: wrap; }
+.onglet { min-height: 34px; padding: 0 16px; border-radius: 999px; border: 0; background: none; font-size: 14px; flex: 1 1 auto; }
 .onglet[aria-selected="true"], .onglet[aria-checked="true"] { background: var(--verre-fort); color: var(--accent); font-weight: 600; }
 .grille-livres { list-style: none; padding: 0 !important; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); margin-top: 8px !important; }
 a.livre { text-decoration: none; color: inherit; transition: background .15s, border-color .15s, transform .15s; }
@@ -345,7 +346,7 @@ a.livre:hover, a.livre:focus-visible { background: var(--verre-fort); border-col
 .source-nom { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; font-size: 13px; color: var(--texte-2); }
 .source-nom b { color: var(--texte); font-size: 14px; }
 .source-nom b::before { content: "§ "; color: var(--accent); }
-.source-lien { font-size: 13px; color: var(--lien); white-space: nowrap; }
+.source-lien { font-size: 13px; color: var(--lien); white-space: nowrap; display: inline-block; padding: 7px 0; }
 .source .citation { margin: 0; font-size: 14px; }
 .source details summary { cursor: pointer; font-size: 13px; color: var(--lien); }
 .section-titre { margin: 14px 2px 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: var(--accent); }

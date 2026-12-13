@@ -78,6 +78,7 @@ function Contenu() {
           </div>
         )}
         {erreur && <p className="erreur-bib" role="alert">{erreur}</p>}
+        {vue === "textes" && !liste && !erreur && <p className="chargement-bib" role="status">Chargement des textes de loi…</p>}
 
         {resultats ? (
           <section aria-live="polite">
