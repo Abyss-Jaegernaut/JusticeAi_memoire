@@ -70,7 +70,7 @@ CONSIGNES_DIRECT = (
 CONSIGNE_VOCALE = (
     "\n8. MODE VOCAL (cette règle remplace la règle 6) : ta réponse sera LUE À VOIX HAUTE. 70 mots au plus, "
     "en 3 phrases courtes : la réponse d'abord, puis l'étape utile. Ni liste, ni gras, ni titre. "
-    "Les règles sur les sources restent valables.")
+    "Cite quand même l'article qui fonde ta réponse : marqueur [1] dans le texte et entrée dans « sources » (règle 2).")
 
 SCHEMA_DIRECT = {
     'type': 'object',
