@@ -136,6 +136,11 @@ class ControleTests(SimpleTestCase):
         self.assertFalse(valider_reponse_ia({'statut': 'autre'}, {}, set(), '')[0])
         self.assertFalse(valider_reponse_ia('texte', {}, set(), '')[0])
 
+    def test_corps_trop_gros_refuse_en_413(self):
+        corps = json.dumps({'cerveau_version': 'x', 'texte': 'x' * 120000})
+        r = self.client.post('/api/v1/analyser', data=corps, content_type='application/json')
+        self.assertEqual(r.status_code, 413)
+
     def test_gemini_demande_de_ne_rien_garder(self):
         corps = FournisseurGemini('gemini-3.5-flash-lite', 'cle-fictive', 8).corps('c', 'd', {})
         self.assertIs(corps['store'], False)
