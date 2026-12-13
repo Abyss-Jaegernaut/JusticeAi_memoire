@@ -5,20 +5,29 @@ import * as THREE from "three";
 import { niveauVoix } from "@/lib/voix";
 
 // Libra, l'assistant de Justice AI : un petit personnage 3D, dessiné ici même (aucun fichier de modèle).
-// Son emblème est la balance de la justice (Thémis, Astrée, Libra) et son antenne est la plume de Maât.
-// Quatre états : repos, écoute (il penche la tête, le niveau du micro fait vibrer sa plume),
+// Son emblème est la balance de la justice (Thémis, Astrée, Libra) et sa plume dorée est celle de Maât.
+// Quatre états : repos, écoute (il penche la tête, le niveau du micro fait vibrer sa plume et ses écouteurs),
 // réflexion (il regarde en l'air et pèse, le fléau oscille), parole (sa bouche suit le volume de la voix).
+// Dès qu'il travaille, un anneau doré tourne autour de lui.
 export type EtatMascotte = "repos" | "ecoute" | "reflexion" | "parole";
 
-const CREME = 0xf6f1e8;
-const NUIT = 0x101826;
-const ORANGE = 0xf08a5d;
-const OR = 0xe2b04a;
-const PLUME = 0xfff1dc;
-const LUEUR = 0xffe3bf;
+const PERLE = 0xfdfbf7;
+const NUIT = 0x0e141f;
+const OR = 0xf0b030;
+const LUEUR = 0xffeaa6;
+const JOUE = 0xe8845a;
+const FEUILLE = 0xffcf4a;
+const TIGE = 0x1a1f2b;
 
 function approcher(valeur: number, cible: number, k: number) {
   return valeur + (cible - valeur) * Math.min(1, k);
+}
+
+// Point à la surface du corps (longitude et latitude en degrés).
+function surface(lon: number, lat: number, r = 1.012) {
+  const a = (lon * Math.PI) / 180;
+  const b = (lat * Math.PI) / 180;
+  return new THREE.Vector3(r * Math.cos(b) * Math.sin(a), r * 1.02 * Math.sin(b), r * Math.cos(b) * Math.cos(a));
 }
 
 function textureOmbre() {
@@ -31,6 +40,30 @@ function textureOmbre() {
   g.fillStyle = d;
   g.fillRect(0, 0, 128, 128);
   return new THREE.CanvasTexture(c);
+}
+
+// Étoile à quatre branches, pour les scintillements.
+function formeEtoile() {
+  const s = new THREE.Shape();
+  for (let i = 0; i < 8; i++) {
+    const r = i % 2 === 0 ? 1 : 0.2;
+    const a = (i * Math.PI) / 4 + Math.PI / 2;
+    const x = Math.cos(a) * r;
+    const y = Math.sin(a) * r;
+    if (i === 0) s.moveTo(x, y);
+    else s.lineTo(x, y);
+  }
+  s.closePath();
+  return s;
+}
+
+// Feuille pointue, un peu courbée : la plume de Maât.
+function formeFeuille() {
+  const s = new THREE.Shape();
+  s.moveTo(0, 0);
+  s.bezierCurveTo(0.24, 0.08, 0.22, 0.42, 0.04, 0.66);
+  s.bezierCurveTo(-0.15, 0.44, -0.2, 0.1, 0, 0);
+  return s;
 }
 
 export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte; className?: string }) {
@@ -55,13 +88,13 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
-    camera.position.set(0, 0.2, 7.4);
-    camera.lookAt(0, 0.1, 0);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x8a93a6, 1.5));
-    const clef = new THREE.DirectionalLight(0xffffff, 2.4);
+    camera.position.set(0, 0.3, 7.6);
+    camera.lookAt(0, 0.22, 0);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa1b2, 1.6));
+    const clef = new THREE.DirectionalLight(0xffffff, 2.3);
     clef.position.set(2.5, 3.5, 4.5);
     scene.add(clef);
-    const contre = new THREE.DirectionalLight(0xffb98f, 1.6);
+    const contre = new THREE.DirectionalLight(0xffc995, 1.5);
     contre.position.set(-3, 1.5, -2.5);
     scene.add(contre);
 
@@ -72,111 +105,153 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
     const perso = new THREE.Group();
     scene.add(perso);
 
-    const peau = mat(new THREE.MeshPhysicalMaterial({ color: CREME, roughness: 0.4, clearcoat: 0.7, clearcoatRoughness: 0.25 }));
+    // Corps : une perle blanche et brillante.
+    const peau = mat(new THREE.MeshPhysicalMaterial({ color: PERLE, roughness: 0.32, clearcoat: 0.9, clearcoatRoughness: 0.18 }));
     const corps = new THREE.Mesh(geo(new THREE.SphereGeometry(1, 64, 48)), peau);
-    corps.scale.set(1, 1.1, 0.96);
+    corps.scale.set(1, 1.02, 1);
     perso.add(corps);
 
-    // Visage : une vitre sombre et brillante, légèrement bombée.
-    const verre = mat(new THREE.MeshPhysicalMaterial({ color: NUIT, roughness: 0.12, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05 }));
+    // Visage : une grande vitre sombre et brillante, légèrement bombée.
+    const verre = mat(new THREE.MeshPhysicalMaterial({ color: NUIT, roughness: 0.1, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.04 }));
     const visage = new THREE.Mesh(geo(new THREE.SphereGeometry(1, 64, 48)), verre);
-    visage.scale.set(0.8, 0.58, 0.46);
-    visage.position.set(0, 0.2, 0.62);
+    visage.scale.set(0.86, 0.58, 0.5);
+    visage.position.set(0, 0.34, 0.58);
     perso.add(visage);
 
     const lueur = mat(new THREE.MeshBasicMaterial({ color: LUEUR }));
     const yeux = new THREE.Group();
-    const oeilG = new THREE.Mesh(geo(new THREE.CapsuleGeometry(0.07, 0.15, 8, 16)), lueur);
+    const oeilG = new THREE.Mesh(geo(new THREE.CapsuleGeometry(0.075, 0.2, 8, 16)), lueur);
     const oeilD = new THREE.Mesh(oeilG.geometry, lueur);
-    oeilG.position.set(-0.26, 0, 0);
-    oeilD.position.set(0.26, 0, 0);
+    oeilG.position.set(-0.3, 0, 0);
+    oeilD.position.set(0.3, 0, 0);
     oeilG.scale.z = oeilD.scale.z = 0.5;
     yeux.add(oeilG, oeilD);
-    yeux.position.set(0, 0.28, 1.045);
+    yeux.position.set(0, 0.45, 1.065);
     perso.add(yeux);
 
-    const sourire = new THREE.Mesh(geo(new THREE.TorusGeometry(0.1, 0.018, 8, 32, Math.PI)), lueur);
+    const sourire = new THREE.Mesh(geo(new THREE.TorusGeometry(0.11, 0.02, 8, 32, Math.PI)), lueur);
     sourire.rotation.z = Math.PI;
-    sourire.position.set(0, 0.1, 1.06);
+    sourire.position.set(0, 0.27, 1.085);
     perso.add(sourire);
     const bouche = new THREE.Mesh(geo(new THREE.SphereGeometry(0.1, 24, 16)), lueur);
-    bouche.position.set(0, 0.06, 1.05);
+    bouche.position.set(0, 0.2, 1.08);
     bouche.visible = false;
     perso.add(bouche);
 
-    const joue = mat(new THREE.MeshBasicMaterial({ color: ORANGE, transparent: true, opacity: 0.5 }));
+    const joue = mat(new THREE.MeshBasicMaterial({ color: JOUE, transparent: true, opacity: 0.9 }));
     for (const s of [-1, 1]) {
-      const j = new THREE.Mesh(geo(new THREE.CircleGeometry(0.075, 24)), joue);
-      j.position.set(0.45 * s, 0.09, 1.0);
-      j.rotation.y = 0.5 * s;
+      const j = new THREE.Mesh(geo(new THREE.CircleGeometry(0.085, 24)), joue);
+      j.position.set(0.56 * s, 0.25, 0.97);
+      j.rotation.y = 0.6 * s;
       perso.add(j);
     }
 
-    // Emblème : une petite balance dorée sur la poitrine. Le fléau penche selon l'état,
+    // Filets dorés sur le ventre, qui contournent la balance et se rejoignent en dessous.
+    const or = mat(new THREE.MeshStandardMaterial({ color: OR, emissive: OR, emissiveIntensity: 0.3, roughness: 0.3, metalness: 0.4 }));
+    const trace = [[-62, -14], [-55, -30], [-45, -46], [-30, -58], [-14, -65], [0, -68]];
+    for (const s of [-1, 1]) {
+      const courbe = new THREE.CatmullRomCurve3(trace.map(([lon, lat]) => surface(lon * s, lat)));
+      perso.add(new THREE.Mesh(geo(new THREE.TubeGeometry(courbe, 48, 0.02, 8, false)), or));
+    }
+    const losange = new THREE.Mesh(geo(new THREE.SphereGeometry(0.07, 16, 12)), or);
+    losange.position.copy(surface(0, -69, 1.0));
+    losange.scale.set(1.6, 0.45, 0.5);
+    losange.rotation.x = 0.7;
+    perso.add(losange);
+
+    // Emblème : la balance dorée, posée sur le ventre. Le fléau penche selon l'état,
     // les plateaux restent à l'horizontale.
-    const or = mat(new THREE.MeshStandardMaterial({ color: OR, emissive: OR, emissiveIntensity: 0.22, roughness: 0.35, metalness: 0.35 }));
     const balance = new THREE.Group();
-    balance.position.set(0, -0.6, 0.86);
+    balance.position.set(0, -0.54, 0.87);
     balance.rotation.x = 0.38;
-    balance.scale.setScalar(1.3);
+    balance.scale.setScalar(1.42);
     perso.add(balance);
-    const pied = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.024, 0.03, 0.4, 12)), or);
-    pied.position.y = -0.04;
-    const socle = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.1, 0.12, 0.03, 24)), or);
-    socle.position.y = -0.25;
-    const axe = new THREE.Mesh(geo(new THREE.SphereGeometry(0.045, 16, 12)), or);
-    axe.position.y = 0.17;
+    const pied = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.022, 0.028, 0.3, 12)), or);
+    pied.position.y = -0.015;
+    const socle = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.09, 0.11, 0.028, 24)), or);
+    socle.position.y = -0.16;
+    const axe = new THREE.Mesh(geo(new THREE.SphereGeometry(0.04, 16, 12)), or);
+    axe.position.y = 0.14;
     balance.add(pied, socle, axe);
     const fleau = new THREE.Group();
-    fleau.position.y = 0.17;
-    const barre = new THREE.Mesh(geo(new THREE.BoxGeometry(0.62, 0.028, 0.03)), or);
-    fleau.add(barre);
-    const cuvette = geo(new THREE.SphereGeometry(0.1, 24, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2));
-    const fil = geo(new THREE.CylinderGeometry(0.004, 0.004, 0.2, 6));
+    fleau.position.y = 0.14;
+    fleau.add(new THREE.Mesh(geo(new THREE.BoxGeometry(0.62, 0.026, 0.03)), or));
+    const cuvette = geo(new THREE.SphereGeometry(0.09, 24, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2));
+    const fil = geo(new THREE.CylinderGeometry(0.004, 0.004, 0.15, 6));
     const plateaux = [-1, 1].map((s) => {
       const p = new THREE.Group();
-      p.position.set(0.3 * s, 0, 0);
+      p.position.set(0.29 * s, 0, 0);
       const l = new THREE.Mesh(fil, or);
-      l.position.y = -0.1;
+      l.position.y = -0.075;
       const c = new THREE.Mesh(cuvette, or);
-      c.position.y = -0.2;
+      c.position.y = -0.15;
       p.add(l, c);
       fleau.add(p);
       return p;
     });
     balance.add(fleau);
 
-    // Antenne : la plume de Maât, sa lueur dit ce qu'il fait.
-    const tige = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.026, 0.03, 0.26, 16)), peau);
-    tige.position.set(0, 1.18, 0);
-    perso.add(tige);
-    const matBoule = mat(new THREE.MeshStandardMaterial({ color: PLUME, emissive: ORANGE, emissiveIntensity: 0.6, roughness: 0.5 }));
+    // Écouteurs : un disque sombre cerclé d'or de chaque côté.
+    const anneau = geo(new THREE.TorusGeometry(0.2, 0.04, 12, 40));
+    const disque = geo(new THREE.CylinderGeometry(0.175, 0.175, 0.08, 32));
+    const ecouteurs = [-1, 1].map((s) => {
+      const g = new THREE.Group();
+      g.position.set(0.96 * s, 0.18, 0.22);
+      g.rotation.y = -0.6 * s;
+      const r = new THREE.Mesh(anneau, or);
+      r.rotation.y = Math.PI / 2;
+      const d = new THREE.Mesh(disque, verre);
+      d.rotation.z = Math.PI / 2;
+      g.add(r, d);
+      perso.add(g);
+      return g;
+    });
+
+    // Antenne : un fil sombre et la plume de Maât, dorée. Sa lueur dit ce qu'il fait.
+    const sombre = mat(new THREE.MeshStandardMaterial({ color: TIGE, roughness: 0.4, metalness: 0.2 }));
+    const base = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.075, 0.095, 0.06, 20)), sombre);
+    base.position.set(0, 1.0, 0);
+    const tige = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.015, 0.015, 0.26, 8)), sombre);
+    tige.position.set(0, 1.13, 0);
+    perso.add(base, tige);
+    const matBoule = mat(new THREE.MeshStandardMaterial({ color: FEUILLE, emissive: FEUILLE, emissiveIntensity: 0.6, roughness: 0.4 }));
     const boule = new THREE.Group();
-    boule.position.set(0, 1.34, 0);
-    boule.rotation.z = -0.28;
-    const barbes = new THREE.Mesh(geo(new THREE.SphereGeometry(1, 24, 16)), matBoule);
-    barbes.scale.set(0.14, 0.3, 0.035);
-    barbes.position.y = 0.2;
-    const rachis = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.01, 0.01, 0.6, 6)), matBoule);
-    rachis.position.y = 0.2;
-    boule.add(barbes, rachis);
+    boule.position.set(0, 1.25, 0);
+    const feuille = new THREE.Mesh(
+      geo(new THREE.ExtrudeGeometry(formeFeuille(), { depth: 0.03, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.012, bevelSegments: 3, curveSegments: 24 })),
+      matBoule,
+    );
+    feuille.position.z = -0.015;
+    boule.add(feuille);
+    boule.rotation.z = -0.32;
     perso.add(boule);
 
-    // Bras : pivot à l'épaule.
-    const bras = [-1, 1].map((s) => {
-      const pivot = new THREE.Group();
-      pivot.position.set(0.97 * s, 0.1, 0.1);
-      const b = new THREE.Mesh(geo(new THREE.CapsuleGeometry(0.075, 0.3, 8, 16)), peau);
-      b.position.y = -0.22;
-      pivot.add(b);
-      perso.add(pivot);
-      return pivot;
+    // Anneau doré et étoiles : ils apparaissent quand il écoute, réfléchit ou parle.
+    const dore = mat(new THREE.MeshBasicMaterial({ color: 0xffc94d, transparent: true, opacity: 0 }));
+    const orbite = new THREE.Group();
+    orbite.rotation.x = 1.2;
+    orbite.rotation.z = -0.3;
+    orbite.add(new THREE.Mesh(geo(new THREE.TorusGeometry(1.6, 0.03, 8, 96)), dore));
+    perso.add(orbite);
+    const matEtoile = mat(new THREE.MeshBasicMaterial({ color: 0xffc94d, transparent: true, opacity: 0, side: THREE.DoubleSide }));
+    const formeEtoileGeo = geo(new THREE.ShapeGeometry(formeEtoile()));
+    const etoiles = ([[-1.35, 0.95, 0.5, 0.2], [1.3, -0.15, 0.6, 0.17], [-1.0, -0.7, 0.7, 0.11], [1.0, 1.15, 0.4, 0.1]] as const).map(([x, y, z, r]) => {
+      const m = new THREE.Mesh(formeEtoileGeo, matEtoile);
+      m.position.set(x, y, z);
+      m.userData.r = r;
+      perso.add(m);
+      return m;
     });
 
     const ombre = new THREE.Mesh(geo(new THREE.PlaneGeometry(2.4, 2.4)), mat(new THREE.MeshBasicMaterial({ map: textureOmbre(), transparent: true, depthWrite: false })));
     ombre.rotation.x = -Math.PI / 2;
-    ombre.position.set(0, -1.4, 0);
+    ombre.position.set(0, -1.45, 0);
     scene.add(ombre);
+    const matSol = mat(new THREE.MeshBasicMaterial({ color: 0xffc94d, transparent: true, opacity: 0 }));
+    const sol = new THREE.Mesh(geo(new THREE.TorusGeometry(1.0, 0.014, 6, 80)), matSol);
+    sol.rotation.x = Math.PI / 2;
+    sol.position.set(0, -1.44, 0);
+    scene.add(sol);
 
     const taille = () => {
       const w = Math.max(1, el.clientWidth);
@@ -200,7 +275,7 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
     const amp = calme ? 0.25 : 1;
     const debut = performance.now();
     let dernier = debut;
-    const s = { tilt: 0, lx: 0, ly: 0, yeux: 1, lueur: 0.6, penche: 0, niveau: 0, fleau: 0 };
+    const s = { tilt: 0, lx: 0, ly: 0, yeux: 1, lueur: 0.6, penche: 0, niveau: 0, fleau: 0, orbite: 0 };
     let prochainClin = 2.5;
     let debutClin = -1;
 
@@ -223,6 +298,8 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       s.lueur = approcher(s.lueur, lueurC, k * 1.5);
       s.penche = approcher(s.penche, penche, k);
       s.niveau = approcher(s.niveau, e === "parole" ? niveauVoix.valeur : 0, dt * 18);
+      s.orbite = approcher(s.orbite, e === "repos" ? 0 : 1, dt * 3);
+
       let fleauC = Math.sin(t * 0.9) * 0.05 * amp;
       if (e === "ecoute") fleauC = 0.12 + niveauVoix.valeur * 0.3;
       else if (e === "reflexion") fleauC = Math.sin(t * 2.4) * 0.3 * amp;
@@ -246,7 +323,7 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       }
       yeux.scale.set(s.yeux, s.yeux * clin, 1);
       yeux.position.x = s.lx * 0.05;
-      yeux.position.y = 0.28 + s.ly * 0.04;
+      yeux.position.y = 0.45 + s.ly * 0.04;
 
       const ouvert = s.niveau > 0.05;
       sourire.visible = !ouvert;
@@ -254,10 +331,17 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
       bouche.scale.set(1 + s.niveau * 0.5, 0.12 + s.niveau * 1.4, 0.35);
 
       matBoule.emissiveIntensity = s.lueur;
-      boule.scale.setScalar(1 + (e === "reflexion" ? 0.18 * Math.sin(t * 8) : 0) + s.niveau * 0.25);
-      const geste = e === "parole" ? s.niveau : 0;
-      bras[0].rotation.z = 0.35 + Math.sin(t * 1.7 + 1) * 0.04 * amp + geste * 0.5 * Math.sin(t * 5) * amp;
-      bras[1].rotation.z = -0.35 - Math.sin(t * 1.7) * 0.04 * amp - geste * 0.5 * Math.sin(t * 5 + 1.5) * amp;
+      boule.scale.setScalar(1 + (e === "reflexion" ? 0.1 * Math.sin(t * 8) : 0) + s.niveau * 0.2);
+      boule.rotation.z = -0.32 + Math.sin(t * 1.5) * 0.05 * amp + (e === "ecoute" ? niveauVoix.valeur * 0.2 : 0);
+      const pouls = 1 + (e === "parole" ? s.niveau : e === "ecoute" ? niveauVoix.valeur : 0) * 0.18;
+      for (const g of ecouteurs) g.scale.setScalar(pouls);
+
+      dore.opacity = s.orbite * 0.85;
+      matSol.opacity = s.orbite * 0.5;
+      matEtoile.opacity = 0.35 + s.orbite * 0.65;
+      orbite.rotation.y = t * 0.6 * amp;
+      sol.scale.setScalar(1 + 0.06 * Math.sin(t * 2.2) * amp);
+      etoiles.forEach((m, i) => m.scale.setScalar(m.userData.r * (0.7 + 0.3 * Math.sin(t * 2.4 + i * 1.7) * amp)));
 
       renderer.render(scene, camera);
     });
