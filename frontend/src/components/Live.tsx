@@ -204,10 +204,11 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
           <span className="live-onde" aria-hidden="true" />
           <span className="live-onde" aria-hidden="true" />
           <span className="live-onde" aria-hidden="true" />
+          <span className="live-balayage" aria-hidden="true" />
+          <span className="live-orbite" aria-hidden="true"><b><i /><i /><i /></b></span>
           <Mascotte className="live-libra" etat={mascotte} />
           <span className="live-traits g" aria-hidden="true"><i /><i /><i /></span>
           <span className="live-traits d" aria-hidden="true"><i /><i /><i /></span>
-          {(etat === "transcription" || etat === "reflexion") && <span className="live-pense" aria-hidden="true"><i /><i /><i /></span>}
         </div>
 
         <div key={etat} className="live-texte" role="status" aria-live="polite">
