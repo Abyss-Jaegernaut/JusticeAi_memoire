@@ -249,9 +249,9 @@ export default function Mascotte({ etat, className = "" }: { etat: EtatMascotte;
     ombre.position.set(0, -1.45, 0);
     scene.add(ombre);
     const matSol = mat(new THREE.MeshBasicMaterial({ color: 0xffc94d, transparent: true, opacity: 0 }));
-    const sol = new THREE.Mesh(geo(new THREE.TorusGeometry(1.0, 0.014, 6, 80)), matSol);
+    const sol = new THREE.Mesh(geo(new THREE.TorusGeometry(0.88, 0.014, 6, 80)), matSol);
     sol.rotation.x = Math.PI / 2;
-    sol.position.set(0, -1.44, 0);
+    sol.position.set(0, -1.36, 0);
     scene.add(sol);
 
     const taille = () => {
