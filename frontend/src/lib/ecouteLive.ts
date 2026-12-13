@@ -13,17 +13,31 @@ const PREROULEMENT_MS = 700;
 const PAROLE_MIN_MS = 350;
 const ENONCE_MAX_S = 40;
 const DEBUT_NORMAL_MS = 150;
-const DEBUT_INTERRUPTION_MS = 300;
+const DEBUT_INTERRUPTION_MS = 450;
+const SOUPCON_MS = 120;
 
 const MODULE = `
 class CapteurLive extends AudioWorkletProcessor {
-  constructor() { super(); this.tampon = new Float32Array(1024); this.n = 0; }
+  constructor() {
+    super();
+    this.tampon = new Float32Array(1024); this.n = 0;
+    this.xp = 0; this.hp = 0; this.lp = 0; this.se = 0;
+    this.a = Math.exp(-2 * Math.PI * 180 / sampleRate);
+    this.k = 1 - Math.exp(-2 * Math.PI * 3400 / sampleRate);
+  }
   process(entrees) {
     const c = entrees[0] && entrees[0][0];
     if (c) {
       for (let i = 0; i < c.length; i++) {
-        this.tampon[this.n++] = c[i];
-        if (this.n === this.tampon.length) { this.port.postMessage(this.tampon.slice(0)); this.n = 0; }
+        const x = c[i];
+        this.hp = this.a * (this.hp + x - this.xp); this.xp = x;
+        this.lp += this.k * (this.hp - this.lp);
+        this.se += this.lp * this.lp;
+        this.tampon[this.n++] = x;
+        if (this.n === this.tampon.length) {
+          this.port.postMessage({ b: this.tampon.slice(0), e: Math.sqrt(this.se / this.n) });
+          this.n = 0; this.se = 0;
+        }
       }
     }
     return true;
@@ -69,6 +83,8 @@ function enWav16k(blocs: Float32Array[], cadence: number): Blob {
 export type RappelsEcoute = {
   // La parole commence. `interruption` : Libra était en train de parler (ou de lire) à ce moment.
   surDebutParole: (interruption: boolean) => void;
+  // Un son ressemble à de la parole pendant que Libra parle : on baisse sa voix en attendant de savoir (vrai) ou on la remonte (faux).
+  surSoupcon?: (actif: boolean) => void;
   // La personne a fini : voici ce qu'elle a dit.
   surEnonce: (wav: Blob) => void;
   // Vrai tant que Libra parle : on exige alors une parole plus nette pour l'interrompre.
@@ -145,8 +161,10 @@ export function useEcouteContinue(actif: boolean, rappels: RappelsEcoute) {
       let silenceMs = 0;
       let totalMs = 0;
       let interrompu = false;
+      let soupcon = false;
+      let echo = 0;
 
-      const remettre = () => { enParole = false; enonce = []; auDessus = 0; voixMs = 0; silenceMs = 0; totalMs = 0; interrompu = false; setParle(false); };
+      const remettre = () => { soupcon = false; enParole = false; enonce = []; auDessus = 0; voixMs = 0; silenceMs = 0; totalMs = 0; interrompu = false; setParle(false); };
       const finaliser = () => {
         const voix = voixMs;
         const blocs = enonce;
@@ -155,8 +173,10 @@ export function useEcouteContinue(actif: boolean, rappels: RappelsEcoute) {
       };
       terminerRef.current = () => { if (enParole) finaliser(); };
 
-      noeud.port.onmessage = (ev: MessageEvent<Float32Array>) => {
-        const bloc = ev.data;
+      noeud.port.onmessage = (ev: MessageEvent<{ b: Float32Array; e: number }>) => {
+        const bloc = ev.data.b;
+        // `bande` : énergie entre 180 Hz et 3,4 kHz, là où se trouve la voix. Un souffle, un ronflement ou un claquement y pèsent peu.
+        const bande = ev.data.e;
         const dt = (bloc.length / cadence) * 1000;
         let s = 0;
         for (let i = 0; i < bloc.length; i++) s += bloc[i] * bloc[i];
@@ -165,18 +185,25 @@ export function useEcouteContinue(actif: boolean, rappels: RappelsEcoute) {
         const libra = rap.current.libraParle();
         if (!libra) niveauVoix.valeur += (Math.min(1, rms * 5) - niveauVoix.valeur) * 0.4;
 
-        if (!enParole && (calibrage < 20 || rms < bruit * 2.5 + 0.004)) { bruit += (rms - bruit) * (calibrage < 20 ? 0.2 : 0.02); calibrage++; }
-        const seuil = Math.min(0.08, Math.max(0.015, bruit * 3.5));
-        const seuilLibra = Math.min(0.2, Math.max(0.05, bruit * 6));
+        const vocal = rms > 0 && bande / rms > 0.68;
+        if (!enParole && (calibrage < 20 || bande < bruit * 2.5 + 0.003)) { bruit += (bande - bruit) * (calibrage < 20 ? 0.2 : 0.02); calibrage++; }
+        const seuil = Math.min(0.08, Math.max(0.012, bruit * 3.5));
+        // Pendant que Libra parle, sa propre voix revient un peu dans le micro : on retient son niveau et on exige bien plus fort.
+        const seuilLibra = Math.min(0.25, Math.max(0.05, bruit * 6, echo * 1.8));
         const seuilActuel = libra && !enParole ? seuilLibra : seuil;
+        if (!libra) echo *= 0.9;
+        else if (!enParole && bande < seuilActuel) echo = Math.max(bande, echo * 0.99);
 
         if (!enParole) {
           anneau.push(bloc);
           anneauMs += dt;
           while (anneauMs > PREROULEMENT_MS && anneau.length > 1) { anneauMs -= (anneau[0].length / cadence) * 1000; anneau.shift(); }
-          auDessus = rms > seuilActuel ? auDessus + dt : Math.max(0, auDessus - dt * 0.5);
+          auDessus = bande > seuilActuel && vocal ? auDessus + dt : Math.max(0, auDessus - dt * 0.5);
+          const douteux = libra && auDessus >= SOUPCON_MS;
+          if (douteux !== soupcon) { soupcon = douteux; rap.current.surSoupcon?.(douteux); }
           if (auDessus >= (libra ? DEBUT_INTERRUPTION_MS : DEBUT_NORMAL_MS)) {
             enParole = true;
+            soupcon = false;
             interrompu = libra;
             enonce = anneau;
             anneau = [];
@@ -191,7 +218,7 @@ export function useEcouteContinue(actif: boolean, rappels: RappelsEcoute) {
         }
         enonce.push(bloc);
         totalMs += dt;
-        if (rms > seuil * 0.8) { silenceMs = 0; voixMs += dt; } else silenceMs += dt;
+        if (bande > seuil * 0.8) { silenceMs = 0; voixMs += dt; } else silenceMs += dt;
         if (silenceMs >= SILENCE_FIN_MS || totalMs > ENONCE_MAX_S * 1000) finaliser();
       };
 
