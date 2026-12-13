@@ -294,10 +294,16 @@ export function useLecture() {
   const fin = useRef<(() => void) | null>(null);
   const cleCourante = useRef<string | null>(null);
   const finNiveau = useRef<(() => void) | null>(null);
+  const pausee = useRef(false);
+  const attenuee = useRef(false);
+  const reprise = useRef<(() => void) | null>(null);
 
   const arreter = useCallback(() => {
     jeton.current++;
     if (voixNavigateurDispo()) window.speechSynthesis.cancel();
+    pausee.current = false;
+    attenuee.current = false;
+    reprise.current = null;
     audio.current?.pause();
     audio.current = null;
     finNiveau.current?.();
@@ -331,7 +337,7 @@ export function useLecture() {
       const synthese = window.speechSynthesis;
       const voix = synthese.getVoices().find((v) => /^fr/i.test(v.lang));
       let parle = false;
-      const minuteur = window.setInterval(() => { niveauVoix.valeur = parle ? 0.22 + Math.random() * 0.5 : 0; }, 90);
+      const minuteur = window.setInterval(() => { niveauVoix.valeur = parle && !synthese.paused ? 0.22 + Math.random() * 0.5 : 0; }, 90);
       finNiveau.current?.();
       finNiveau.current = () => { window.clearInterval(minuteur); niveauVoix.valeur = 0; };
       let k = 0;
@@ -372,10 +378,42 @@ export function useLecture() {
       a.onended = () => { void jouer(i + 1); };
       a.onerror = () => { setErreur("Lecture impossible sur cet appareil."); if (jeton.current === mon) arreter(); };
       setCourant({ cle, etat: "lecture" });
-      a.play().catch(() => { setErreur("Le son n'a pas pu démarrer. Touchez « Écouter » une nouvelle fois."); if (jeton.current === mon) arreter(); });
+      const demarrer = () => {
+        a.volume = attenuee.current ? 0.2 : 1;
+        a.play().catch(() => { setErreur("Le son n'a pas pu démarrer. Touchez « Écouter » une nouvelle fois."); if (jeton.current === mon) arreter(); });
+      };
+      if (pausee.current) reprise.current = demarrer; else demarrer();
     };
     void jouer(0);
   }), [arreter]);
+
+  // Un son qui ressemble à de la parole : on baisse la voix de Libra (ou on la met en pause) le temps de savoir.
+  const attenuer = useCallback((oui: boolean) => {
+    if (pausee.current) return;
+    attenuee.current = oui;
+    if (audio.current) audio.current.volume = oui ? 0.2 : 1;
+    if (voixNavigateurDispo()) { if (oui) window.speechSynthesis.pause(); else window.speechSynthesis.resume(); }
+  }, []);
+  // La personne parle vraiment : Libra se tait, mais garde sa place pour reprendre si c'était un bruit.
+  const mettreEnPause = useCallback(() => {
+    if (!cleCourante.current) return;
+    pausee.current = true;
+    audio.current?.pause();
+    if (voixNavigateurDispo()) window.speechSynthesis.pause();
+  }, []);
+  // Rend vrai si une lecture suspendue a repris (le bruit n'était pas de la parole).
+  const reprendre = useCallback(() => {
+    const etait = pausee.current || attenuee.current;
+    pausee.current = false;
+    attenuee.current = false;
+    if (!etait) return false;
+    if (audio.current) audio.current.volume = 1;
+    const suite = reprise.current;
+    reprise.current = null;
+    if (suite) suite(); else void audio.current?.play().catch(() => undefined);
+    if (voixNavigateurDispo()) window.speechSynthesis.resume();
+    return true;
+  }, []);
 
   // Un second toucher sur la meme reponse arrete le son.
   const basculer = useCallback((cle: string, texte: string) => {
@@ -383,5 +421,5 @@ export function useLecture() {
     else void lire(cle, texte);
   }, [arreter, lire]);
 
-  return { courant, erreur, lire, arreter, basculer };
+  return { courant, erreur, lire, arreter, basculer, attenuer, mettreEnPause, reprendre };
 }
