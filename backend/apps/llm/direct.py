@@ -50,7 +50,14 @@ CONSIGNES_DIRECT = (
     "4. Si la personne joint un document (contrat, lettre), analyse-le clause par clause : relève celles qui posent "
     "problème ou qui manquent, dis ce que tu en penses et ce qu'elle peut demander de changer. Tu peux citer les "
     "numéros d'articles du document lui-même.\n"
-    "5. Si la question n'a aucun rapport avec le droit, réponds-y simplement avec tes connaissances, sans sources. "
+    "5. Ton domaine, ce sont les questions de droit et de démarches de la vie courante (travail, famille, logement, "
+    "terres, entreprises, plaintes, papiers…). Si la question n'a AUCUN rapport avec cela (jeux, mangas, sport, cuisine, "
+    "calcul, programmation, actualité, avis personnel…), mets « hors_sujet » à true, ne donne AUCUNE source, ne "
+    "rattache JAMAIS la question à un texte de loi, et réponds en une ou deux phrases chaleureuses : dis que cela ne "
+    "fait pas partie de tes compétences, que ton domaine est le droit ivoirien et OHADA, et propose un exemple de "
+    "question que tu peux traiter. Les salutations, les remerciements et les questions sur toi (qui es-tu, que sais-tu "
+    "faire) ne sont pas hors sujet : réponds brièvement et invite à poser une question de droit, sans source. "
+    "Évite les mots qui s'accordent au masculin ou au féminin quand tu parles de toi (ravi, spécialisé) : préfère « avec plaisir », « mon domaine ». "
     "S'il manque un fait décisif, réponds d'abord avec ce que tu sais, puis pose UNE question pour préciser. "
     "S'il y a une conversation précédente, tiens-en compte : la question peut en être la suite.\n"
     "6. Forme : 250 mots au plus (400 si un document est joint), paragraphes courts séparés par une ligne vide ; "
@@ -63,6 +70,7 @@ SCHEMA_DIRECT = {
     'type': 'object',
     'properties': {
         'reponse': {'type': 'string'},
+        'hors_sujet': {'type': 'boolean'},
         'sources': {'type': 'array', 'items': {
             'type': 'object',
             'properties': {'id': {'type': 'string'}, 'extrait': {'type': 'string'}},
@@ -222,6 +230,10 @@ def historique_valide(historique):
     return sortie[-HISTORIQUE_MAX:]
 
 
+def hors_sujet(sortie):
+    return isinstance(sortie, dict) and sortie.get('hors_sujet') is True
+
+
 RAPPEL_SOURCES = ("\n\nRappel : ta réponse doit s'appuyer sur au moins un des articles ci-dessus. Place son identifiant exact "
                   "dans « sources » et le marqueur [1] dans le texte.")
 
@@ -244,7 +256,7 @@ def repondre_direct(service, texte, pour, base, historique=()):
         sortie = service.ia.analyser(CONSIGNES_DIRECT, demande, SCHEMA_DIRECT)
         recit_ = texte + '\n' + '\n'.join(m['texte'] for m in historique)
         premiere = valider(sortie, permis, recit_)
-        if premiere is not None and not premiere['sources']:
+        if premiere is not None and not premiere['sources'] and not hors_sujet(sortie):
             # Une réponse de droit sans aucun article cité n'est pas montrable : on redemande une fois.
             sortie = service.ia.analyser(CONSIGNES_DIRECT, demande + RAPPEL_SOURCES, SCHEMA_DIRECT)
     except ErreurIA as e:
@@ -259,6 +271,8 @@ def repondre_direct(service, texte, pour, base, historique=()):
     if ok is None:
         journal.info('réponse directe inutilisable')
         return None
+    if hors_sujet(sortie):
+        ok = {'texte': re.sub(r'\s*\[\d+\]', '', ok['texte']).strip(), 'sources': [], 'a_verifier': []}
 
     domaines = [cerveau.article[s['id']].get('domaine', 'vbg') for s in ok['sources']]
     r = composeur.reponse_vide(cerveau, 'reconnue', source='en_ligne')

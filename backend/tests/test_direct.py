@@ -104,6 +104,23 @@ class ReponseDirecteTests(SimpleTestCase):
         self.assertIn("Conversation jusqu'ici", vus[0])
         self.assertIn('licencié sans préavis', vus[0])
 
+    def test_question_hors_sujet_refusee_sans_source_ni_rappel(self):
+        appels = []
+
+        def appeler(consignes, demande, schema):
+            if 'reponse' in schema['properties']:
+                appels.append(demande)
+                a = articles_de(demande)
+                faux = [{'id': a[0]['id'], 'extrait': a[0]['debut']}] if a else []
+                return {'reponse': "Cela ne fait pas partie de mes compétences [1]. Je réponds aux questions de droit ivoirien.",
+                        'hors_sujet': True, 'sources': faux}
+            return fabrique()(consignes, demande, schema)
+        r = self.poser(appeler, texte="Entre Naruto et Sasuke, qui est le plus fort ?")
+        self.assertEqual(len(appels), 1)
+        self.assertEqual(r['direct']['sources'], [])
+        self.assertNotIn('[1]', r['direct']['texte'])
+        self.assertIn('pas partie de mes compétences', r['direct']['texte'])
+
     def test_reponse_sans_source_est_redemandee_une_fois(self):
         appels = []
 
