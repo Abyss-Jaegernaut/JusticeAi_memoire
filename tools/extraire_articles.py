@@ -107,11 +107,14 @@ def decouper(lignes):
 def traiter(ligne, domaines_ok):
     pdf = RACINE / ligne['fichier_local']
     base = {'id': ligne['id'], 'domaine': ligne['domaine'], 'fiabilite': ligne['fiabilite']}
-    if pdf.suffix.lower() != '.pdf' or not pdf.exists():
+    if pdf.suffix.lower() not in ('.pdf', '.txt') or not pdf.exists():
         return dict(base, pages=0, articles=0, premier='', dernier='', suspects=0, verdict='fichier absent ou non PDF')
     try:
         ocr = OCR / (ligne['id'] + '.txt')
-        pages, lignes = lignes_propres(lire_ocr(ocr) if ocr.exists() else pages_pdf(pdf))
+        if pdf.suffix.lower() == '.txt':  # page web convertie par importer_html.py : une seule "page"
+            pages, lignes = lignes_propres([[l for l in pdf.read_text(encoding='utf-8').splitlines() if not l.startswith('#')]])
+        else:
+            pages, lignes = lignes_propres(lire_ocr(ocr) if ocr.exists() else pages_pdf(pdf))
     except Exception as e:
         return dict(base, pages=0, articles=0, premier='', dernier='', suspects=0, verdict='erreur : %s' % type(e).__name__)
     if pages and len(lignes) < pages * 3:
