@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { niveauVoix, useEnregistrement, useLecture, voixDisponible } from "@/lib/voix";
+import { niveauVoix, transcrire, useLecture, voixDisponible } from "@/lib/voix";
+import { useEcouteContinue } from "@/lib/ecouteLive";
 import { IcCoche, IcFermer, IcMicro, IcStop } from "./Icones";
 import Mascotte, { type EtatMascotte } from "./Mascotte";
 
-// Mode « Live » : un écran dédié à la conversation à voix haute avec Libra.
-// On touche le micro, on parle, on touche « J'ai fini » ; Libra transcrit, comprend, cherche dans les textes puis répond à voix haute.
+// Mode « Live » : un écran dédié à la conversation à voix haute avec Libra, mains libres.
+// Le micro reste ouvert : on parle quand on veut, Libra comprend quand on fait une pause, cherche dans les textes puis répond à voix haute.
+// Parler pendant qu'elle répond (ou réfléchit) l'interrompt : elle écoute la nouvelle demande. Le bouton rond coupe le micro si besoin.
 // Chaque étape a son état, son message et son animation. On coupe à tout moment (bouton, croix ou Échap).
 // Il ne s'ouvre pour de bon que si le serveur a la voix (/sante : voix).
 
-type Etat = "verification" | "indisponible" | "accueil" | "attente" | "ecoute" | "transcription" | "comprend" | "reflexion" | "lecture";
+type Etat = "verification" | "indisponible" | "attente" | "accueil" | "ecoute" | "muet" | "transcription" | "comprend" | "reflexion" | "lecture";
 
 const ETAPES = ["Écoute", "Compris", "Recherche", "Réponse"];
 const RANG: Partial<Record<Etat, number>> = { ecoute: 0, transcription: 0, comprend: 1, reflexion: 2, lecture: 3 };
@@ -18,13 +20,14 @@ const RANG: Partial<Record<Etat, number>> = { ecoute: 0, transcription: 0, compr
 const TEXTES: Record<Etat, [string, string]> = {
   verification: ["Un instant…", "Je vérifie que la voix est prête."],
   indisponible: ["La voix n'est pas disponible", "Le serveur n'a pas la voix, le micro est absent ou la page n'est pas sécurisée. La voix en dioula, baoulé et agni est en préparation. En attendant, écrivez votre question."],
-  accueil: ["Bonjour, je suis Libra", "Je réponds à vos questions sur le droit ivoirien. Je vous écoute juste après."],
-  attente: ["Posez votre question", "Touchez le micro quand vous voulez parler."],
-  ecoute: ["Je vous écoute", "Parlez naturellement, je suis là."],
+  attente: ["J'ouvre le micro", "Autorisez-le si votre navigateur le demande."],
+  accueil: ["Bonjour, je suis Libra", "Je réponds à vos questions sur le droit ivoirien. Parlez quand vous voulez, je vous écoute."],
+  ecoute: ["Je vous écoute", "Parlez quand vous voulez, je réponds dès que vous faites une pause."],
+  muet: ["Micro coupé", "Touchez le micro pour me parler de nouveau."],
   transcription: ["Je note ce que vous dites", "Quelques secondes."],
-  comprend: ["J'ai compris", "Voici votre question. Si ce n'est pas ça, je recommence."],
+  comprend: ["J'ai compris", "Voici votre question. Si ce n'est pas ça, dites-le ou touchez « Ce n'est pas ça »."],
   reflexion: ["Attends, je réfléchis…", "Je cherche dans les lois ivoiriennes et les textes OHADA."],
-  lecture: ["Voici ma réponse", "Je vous la lis. Touchez pour m'interrompre."],
+  lecture: ["Voici ma réponse", "Parlez pour m'interrompre."],
 };
 
 const SALUT = "Bonjour, je suis Libra. Je réponds à vos questions sur le droit ivoirien. Je vous écoute, posez-moi votre question.";
@@ -38,6 +41,7 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
   const [dispo, setDispo] = useState<boolean | null>(null);
   const [reflechit, setReflechit] = useState(false);
   const [comprend, setComprend] = useState(false);
+  const [transcrit, setTranscrit] = useState(false);
   const [dit, setDit] = useState("");
   const [reponse, setReponse] = useState("");
   const [souci, setSouci] = useState("");
@@ -46,22 +50,25 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
   const ferme = useRef<HTMLButtonElement>(null);
   const vivant = useRef(true);
   const manche = useRef(0);
+  const enonce = useRef(0);
   const salue = useRef(false);
-  const vides = useRef(0);
+  const libraParle = useRef(false);
   const fil = useRef<HTMLDivElement>(null);
   const lecture = useLecture();
   // À l'écran, on retire les renvois [1] [2] des articles : ils gênent la lecture et sont déjà absents de la voix.
   const affichee = useMemo(() => reponse.replace(/\s*\[\d+(?:[\s,;-]*\d+)*\]/g, "").replace(/\s+([.,;:!?])/g, "$1").replace(/\s+-\s+(?=[A-ZÀ-Ý])/g, "\n• ").trim(), [reponse]);
 
-  // Écoute automatique : le micro s'ouvre tout seul, et se referme après une pause dans la parole.
-  const ouvrirMicro = useRef<() => void>(() => undefined);
-  function ecouter() {
-    window.setTimeout(() => { if (vivant.current) ouvrirMicro.current(); }, 250);
+  // Une nouvelle demande remplace ce qui était en cours : recherche, réponse lue, transcription en route.
+  function annulerEnCours() {
+    manche.current += 1;
+    enonce.current += 1;
+    setComprend(false);
+    setReflechit(false);
+    setTranscrit(false);
+    lecture.arreter();
   }
 
   async function traiter(t: string) {
-    if (!t.trim()) { setSouci("Je n'ai rien entendu. Parlez quand vous voulez, je vous écoute."); ecouter(); return; }
-    vides.current = 0;
     const num = ++manche.current;
     const actuelle = () => vivant.current && manche.current === num;
     setDit(t);
@@ -73,7 +80,7 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     void lecture.lire(CLE_ATTENTE, PHRASE_ATTENTE); // Libra prévient qu'elle réfléchit ; la vraie réponse la remplacera
     try {
       const texte = await onQuestion(t);
-      if (texte && actuelle()) { setReponse(texte); setReflechit(false); await lecture.lire("live", texte); if (actuelle()) ecouter(); }
+      if (texte && actuelle()) { setReponse(texte); setReflechit(false); await lecture.lire("live", texte); }
     } catch {
       if (actuelle()) setSouci("Je n'ai pas pu répondre. Réessayez.");
     } finally {
@@ -81,25 +88,37 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     }
   }
 
-  // « Ce n'est pas ça » : la question transcrite est fausse, on abandonne cette manche et on laisse la personne reparler.
+  async function recevoir(wav: Blob) {
+    annulerEnCours();
+    const mon = enonce.current;
+    setTranscrit(true);
+    setSouci("");
+    try {
+      const t = await transcrire(wav);
+      if (!vivant.current || enonce.current !== mon) return;
+      setTranscrit(false);
+      void traiter(t);
+    } catch (e) {
+      if (!vivant.current || enonce.current !== mon) return;
+      setTranscrit(false);
+      setSouci(e instanceof Error ? e.message : "Je n'ai pas bien entendu. Pouvez-vous répéter ?");
+    }
+  }
+
+  // « Ce n'est pas ça » : la question transcrite est fausse, on abandonne et on laisse la personne reparler.
   function refaire() {
-    manche.current += 1;
-    setComprend(false);
-    setReflechit(false);
+    annulerEnCours();
     setDit("");
     setReponse("");
     setSouci("");
-    lecture.arreter();
-    ecouter();
   }
 
-  const rec = useEnregistrement((t) => { void traiter(t); }, dispo === true);
-  const { demarrer } = rec;
-  useEffect(() => { ouvrirMicro.current = () => { void demarrer("", true); }; }, [demarrer]);
-  // Bruit sans parole reconnue : on rouvre l'écoute (trois fois au plus de suite), au lieu de laisser la personne relancer.
-  useEffect(() => {
-    if (rec.erreur && /rien entendu/i.test(rec.erreur) && vides.current < 3) { vides.current += 1; ecouter(); }
-  }, [rec.erreur]);
+  const micro = useEcouteContinue(dispo === true, {
+    libraParle: () => libraParle.current,
+    surDebutParole: (interruption) => { if (interruption) lecture.arreter(); },
+    surEnonce: (wav) => { void recevoir(wav); },
+  });
+  useEffect(() => { libraParle.current = lecture.courant?.etat === "lecture"; });
 
   useEffect(() => {
     vivant.current = true;
@@ -107,21 +126,21 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     return () => { vivant.current = false; };
   }, []);
 
-  // À l'ouverture, Libra se présente à voix haute (une seule fois) puis laisse la parole.
+  // À l'ouverture, Libra se présente à voix haute (une seule fois) pendant que le micro s'ouvre.
   const { lire } = lecture;
   useEffect(() => {
-    if (dispo === true && rec.dispo && !salue.current) {
+    if (dispo === true && !salue.current) {
       salue.current = true;
-      void lire(CLE_SALUT, SALUT).then(() => { if (vivant.current && manche.current === 0) ecouter(); });
+      void lire(CLE_SALUT, SALUT);
     }
-  }, [dispo, rec.dispo, lire]);
+  }, [dispo, lire]);
 
   useEffect(() => {
     (principal.current ?? ferme.current)?.focus();
     const touche = (e: KeyboardEvent) => { if (e.key === "Escape") onCouper(); };
     window.addEventListener("keydown", touche);
     return () => window.removeEventListener("keydown", touche);
-  }, [onCouper, dispo, rec.dispo]);
+  }, [onCouper, dispo, micro.supporte]);
 
   // Quand la réponse arrive, le fil défile jusqu'au début de sa bulle : on lit Libra, pas la question.
   useEffect(() => {
@@ -141,33 +160,29 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
     return () => cancelAnimationFrame(id);
   }, []);
 
+  const salutEnCours = lecture.courant?.cle === CLE_SALUT;
   const etat: Etat = dispo === null ? "verification"
-    : !dispo || !rec.dispo ? "indisponible"
-    : rec.ecoute ? "ecoute"
-    : rec.traitement ? "transcription"
+    : !dispo || !micro.supporte || micro.erreur ? "indisponible"
+    : micro.parle ? "ecoute"
+    : transcrit ? "transcription"
     : comprend ? "comprend"
-    : lecture.courant?.cle === CLE_SALUT ? "accueil"
+    : salutEnCours ? "accueil"
     : reflechit || lecture.courant?.etat === "chargement" ? "reflexion"
     : lecture.courant && lecture.courant.cle !== CLE_ATTENTE ? "lecture"
-    : "attente";
-  const message = souci || rec.erreur || (etat === "reflexion" || etat === "accueil" ? "" : lecture.erreur);
-  const [titre, aide] = etat === "ecoute" && rec.entendu ? ["Je vous entends", "Faites une pause et je cherche la réponse."] : TEXTES[etat];
+    : micro.muet ? "muet"
+    : !micro.pret ? "attente"
+    : "ecoute";
+  const message = souci || micro.erreur || (etat === "reflexion" || etat === "accueil" ? "" : lecture.erreur);
+  const [titre, aide] = etat === "ecoute" && micro.parle ? ["Je vous entends", "Faites une pause et je cherche la réponse."] : TEXTES[etat];
   const rang = RANG[etat] ?? -1;
+  const libraDit = lecture.courant?.etat === "lecture" && lecture.courant.cle !== CLE_ATTENTE;
   const mascotte: EtatMascotte = etat === "ecoute" ? "ecoute"
     : etat === "comprend" ? "compris"
     : etat === "transcription" || etat === "reflexion" ? "reflexion"
-    : etat === "lecture" || (etat === "accueil" && lecture.courant?.etat === "lecture") ? "parole"
+    : etat === "lecture" || (etat === "accueil" && libraDit) ? "parole"
     : "repos";
   const occupe = etat === "transcription" || etat === "comprend" || etat === "reflexion";
-  const pret = etat === "attente" || etat === "accueil";
-
-  function parler() {
-    lecture.arreter();
-    setDit("");
-    setReponse("");
-    setSouci("");
-    void rec.demarrer("", true);
-  }
+  const interrompre = etat === "lecture" || (etat === "accueil" && libraDit);
 
   return (
     <div ref={racine} className="live-ecran" role="dialog" aria-modal="true" aria-labelledby="live-titre" data-etat={etat} data-fil={dit || affichee ? "oui" : "non"}>
@@ -198,7 +213,7 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
         <div key={etat} className="live-texte" role="status" aria-live="polite">
           <h2 id="live-titre">{titre}</h2>
           <p>{aide}</p>
-          {(etat === "ecoute" || etat === "lecture" || (etat === "accueil" && lecture.courant?.etat === "lecture")) && (
+          {(etat === "ecoute" || etat === "lecture" || (etat === "accueil" && libraDit)) && (
             <span className="live-barres" aria-hidden="true">
               {BARRES.map((k, i) => <i key={i} style={{ "--k": k, "--i": i } as CSSProperties} />)}
             </span>
@@ -216,15 +231,16 @@ export default function Live({ onCouper, onQuestion }: { onCouper: () => void; o
       </div>
 
       <footer className="live-bas">
-        {pret && <button ref={principal} type="button" className="live-main" onClick={parler} aria-label="Parler"><IcMicro /></button>}
-        {etat === "ecoute" && <button ref={principal} type="button" className="live-main actif" onClick={rec.arreter} aria-label="J'ai fini"><IcCoche /></button>}
-        {etat === "lecture" && <button ref={principal} type="button" className="live-main" onClick={lecture.arreter} aria-label="Interrompre"><IcStop /></button>}
-        {occupe && <span className="live-main attend" role="status" aria-label="En cours"><i className="tourne" /></span>}
-        {pret && <span className="live-main-nom">Parler</span>}
-        {etat === "ecoute" && <span className="live-main-nom">J&apos;ai fini</span>}
-        {etat === "lecture" && <span className="live-main-nom">Interrompre</span>}
-        {occupe && <span className="live-main-nom">Un instant…</span>}
-        {etat === "ecoute" && <button type="button" className="live-lien" onClick={rec.annuler}>Annuler</button>}
+        {micro.parle && <button ref={principal} type="button" className="live-main actif" onClick={micro.terminer} aria-label="J'ai fini"><IcCoche /></button>}
+        {!micro.parle && interrompre && <button ref={principal} type="button" className="live-main" onClick={lecture.arreter} aria-label="Interrompre"><IcStop /></button>}
+        {!micro.parle && occupe && <span className="live-main attend" role="status" aria-label="En cours"><i className="tourne" /></span>}
+        {!micro.parle && !interrompre && !occupe && etat !== "indisponible" && etat !== "verification" && (
+          <button ref={principal} type="button" className={`live-main${micro.muet ? " coupe" : ""}`} onClick={micro.basculerMuet} aria-pressed={micro.muet} aria-label={micro.muet ? "Réactiver le micro" : "Couper le micro"}><IcMicro /></button>
+        )}
+        {micro.parle && <span className="live-main-nom">J&apos;ai fini</span>}
+        {!micro.parle && interrompre && <span className="live-main-nom">Interrompre</span>}
+        {!micro.parle && occupe && <span className="live-main-nom">Un instant…</span>}
+        {!micro.parle && !interrompre && !occupe && etat !== "indisponible" && etat !== "verification" && <span className="live-main-nom">{micro.muet ? "Micro coupé" : "Micro actif"}</span>}
         {(etat === "comprend" || etat === "reflexion") && <button type="button" className="live-lien" onClick={refaire}>Ce n&apos;est pas ça</button>}
         <button type="button" className="live-couper-bas" onClick={onCouper}>{etat === "indisponible" || etat === "verification" ? "Fermer" : "Couper le Live"}</button>
       </footer>
