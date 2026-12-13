@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { DOMAINES } from "@/config/domaines";
 import { NUMERO_ECOUTE_VBG } from "@/config/vbg";
 import { lireDetails } from "@/lib/api";
-import { lienArticle } from "@/lib/biblio";
+import { joliTitre, lienArticle } from "@/lib/biblio";
 import type { Details, Reponse } from "@/lib/types";
 
 interface Props {
@@ -28,7 +28,7 @@ function Liste({ titre, elements }: { titre: string; elements: string[] }) {
 }
 
 // Nom court d'une loi : on retire la date et les precisions entre parentheses.
-const nomCourt = (loi: string) => loi.replace(/\s*\(.*$/, "").replace(/\s+/g, " ").trim();
+const nomCourt = (loi: string) => joliTitre(loi.replace(/\s*\(.*$/, "").replace(/\s+/g, " ").trim());
 
 // Une reponse de Justice AI : l'essentiel d'abord, puis chaque point avec le texte de loi qui le fonde ; ou situation proposee et questions.
 export default function Resultat({ reponse: r, reponses, occupe, onConfirmer, onRefuser, onRepondre }: Props) {
@@ -53,7 +53,7 @@ export default function Resultat({ reponse: r, reponses, occupe, onConfirmer, on
   const article = (id: string) => details?.articles.find((x) => x.id === id);
 
   return (
-    <div className="resultat" aria-busy={occupe}>
+    <div className="reponse-ia" aria-busy={occupe}>
       {r.danger_possible && (
         <p className="danger" role="alert">
           Si vous ou un proche êtes en danger maintenant, appelez le <a href={`tel:${NUMERO_ECOUTE_VBG}`}>{NUMERO_ECOUTE_VBG}</a> (gratuit) ou la police (110, 111, 170).
@@ -86,7 +86,6 @@ export default function Resultat({ reponse: r, reponses, occupe, onConfirmer, on
                       <Link className="source-lien" href={lienArticle(p.id)} target="_blank" rel="noopener">Lire l&apos;article</Link>
                     </div>
                     <blockquote className="citation">« {p.extrait} »</blockquote>
-                    {det?.a_valider && <span className="badge">Texte en attente de relecture par un juriste</span>}
                   </div>
                 </li>
               );
@@ -111,7 +110,6 @@ export default function Resultat({ reponse: r, reponses, occupe, onConfirmer, on
         r.explication.split("\n\n").map((p, i) => <p key={i}>{p}</p>)
       )}
       {!ex && r.pour_votre_cas && <p className="pour-cas">{r.pour_votre_cas}</p>}
-      {r.a_valider && r.confirmee && <span className="badge">Fiche en attente de relecture par un juriste</span>}
 
       {r.confirmee && r.questions.filter((q) => !(q.id in reponses)).map((q) => (
         <section key={q.id} className="carte">
@@ -126,7 +124,7 @@ export default function Resultat({ reponse: r, reponses, occupe, onConfirmer, on
 
       {!ex && aLire.length > 0 && (
         <>
-          <h2 className="sous-titre">{r.confirmee ? "Textes de loi concernés" : "Textes proches, à lire et à faire vérifier"}</h2>
+          <h2 className="sous-titre">{r.confirmee ? "Textes de loi concernés" : "Textes proches de votre question"}</h2>
           <ul className="points">
             {aLire.map((id) => {
               const det = article(id);
@@ -143,7 +141,6 @@ export default function Resultat({ reponse: r, reponses, occupe, onConfirmer, on
                       <summary>Voir le texte</summary>
                       <div className="texte-complet">{det.texte}</div>
                     </details>
-                    {det.a_valider && <span className="badge">Texte en attente de relecture par un juriste</span>}
                   </div>
                 </li>
               );

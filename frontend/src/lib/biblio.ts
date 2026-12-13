@@ -43,7 +43,7 @@ export function basculerFavori(f: Favori): boolean {
 
 // ---- Export d'un article.
 const echapper = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] as string));
-const PIED = "Source : Justice AI. Texte d'information, à faire vérifier par un juriste.";
+const PIED = "Source : Justice AI.";
 
 function page(a: ArticleDetail): string {
   return `<h1>${echapper(a.reference)}</h1><h3>${echapper(a.loi)}</h3><p style="white-space:pre-wrap;line-height:1.6">${echapper(a.texte)}</p><hr><small>${PIED}</small>`;
@@ -70,4 +70,17 @@ export function telechargerWord(a: ArticleDetail) {
 
 export async function copier(a: ArticleDetail): Promise<boolean> {
   try { await navigator.clipboard.writeText(`${a.reference} — ${a.loi}\n\n${a.texte}\n\n${PIED}`); return true; } catch { return false; }
+}
+
+// Titres du registre : « Decret-1999-594-application-domaine-foncier-rural » devient « Décret n° 1999-594 : application domaine foncier rural ».
+export function joliTitre(t: string): string {
+  let s = t.trim().replace(/\.pdf?$/i, "").replace(/-\d+-\d+$/, "").replace(/-[0-9a-f]{6}$/, "");
+  if (!/\s/.test(s) || (s.match(/-/g) ?? []).length >= 3) s = s.replace(/-/g, " ").replace(/\s+/g, " ");
+  const m = /^(decret|loi|arrete|ordonnance)[ -](\d{4})[ -](\d+)[ -]?(.*)$/i.exec(s);
+  if (m) {
+    const nom = { decret: "Décret", loi: "Loi", arrete: "Arrêté", ordonnance: "Ordonnance" }[m[1].toLowerCase() as "decret"];
+    s = `${nom} n° ${m[2]}-${m[3]}${m[4] ? " : " + m[4].replace(/-/g, " ") : ""}`;
+  }
+  if (s === s.toUpperCase() && /[A-Z]{3}/.test(s)) s = s.charAt(0) + s.slice(1).toLowerCase();
+  return s;
 }

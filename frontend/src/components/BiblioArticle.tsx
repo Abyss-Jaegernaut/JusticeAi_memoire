@@ -30,12 +30,11 @@ function Contenu() {
         {erreur && <p className="erreur-bib" role="alert">{erreur}</p>}
         {a && (
           <>
-            <nav className="fil" aria-label="Fil d'Ariane">
+            <nav className="ariane" aria-label="Fil d'Ariane">
               <Link href="/bibliotheque">Bibliothèque</Link> › <Link href={lienTexte(a.doc)}>{a.loi}</Link> › <span>{a.reference}</span>
             </nav>
             <h1>{a.reference}</h1>
             <p className="meta"><span className="pastille">{libelle(a.domaine)}</span> <span className="compte">{a.loi} · article {a.position} sur {a.sur}</span></p>
-            {a.a_valider && <p className="avis">Ce texte est en cours de relecture par un juriste.</p>}
             <article className="texte-loi">{a.texte}</article>
 
             <div className="actions-article" role="group" aria-label="Actions sur l'article">

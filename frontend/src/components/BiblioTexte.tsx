@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
-import { IcLoupe } from "./Icones";
+import { IcFermer, IcLoupe } from "./Icones";
 import { libelle } from "./Bibliotheque";
 import Surligne from "./Surligne";
-import { chercher, lienArticle, lireTexte, type ArticleResume, type TexteDetail } from "@/lib/biblio";
+import { chercher, joliTitre, lienArticle, lireTexte, type ArticleResume, type TexteDetail } from "@/lib/biblio";
 
 const PAGE = 100;
 
@@ -44,25 +44,28 @@ function Contenu() {
 
   return (
     <div className="page">
-      <div className="page-verre page-large">
-        <nav className="fil" aria-label="Fil d'Ariane"><Link href="/bibliotheque">Bibliothèque</Link> › <span>{t ? libelle(t.domaine) : "…"}</span></nav>
+      <div className="page-verre page-large biblio">
+        <nav className="ariane" aria-label="Fil d'Ariane"><Link href="/bibliotheque">Bibliothèque</Link> › <span>{t ? libelle(t.domaine) : "…"}</span></nav>
         {erreur && <p className="erreur-bib" role="alert">{erreur}</p>}
         {t && (
           <>
-            <h1 className="titre-texte">{t.titre}</h1>
-            <p className="compte">{t.articles.length} article{t.articles.length > 1 ? "s" : ""}{t.sections && t.sections.length > 0 ? ` · ${t.sections.length} parties` : ""}</p>
-            <label className="recherche-page">
+            <header className="biblio-tete texte-tete">
+              <h1>{joliTitre(t.titre)}</h1>
+              <span className="compte">{t.articles.length} article{t.articles.length > 1 ? "s" : ""}</span>
+            </header>
+            <div className="biblio-recherche">
               <IcLoupe />
-              <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setN(PAGE); }} placeholder="Chercher dans ce texte : un mot (« stage », « préavis ») ou un numéro" aria-label="Chercher dans ce texte" />
-            </label>
+              <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setN(PAGE); }} placeholder="Chercher dans ce texte" aria-label="Chercher dans ce texte" />
+              {q && <button type="button" className="icone-simple" onClick={() => setQ("")} aria-label="Effacer la recherche"><IcFermer width={16} height={16} /></button>}
+            </div>
             {trouves && <p className="compte">{liste.length} article{liste.length > 1 ? "s" : ""} pour « {trouves.q} »</p>}
-            <ul className="livres">
+            <ul className="resultats">
               {liste.slice(0, n).map((a) => (
                 <li key={a.id}>
                   {!trouves && sections.get(a.id)?.map((titre) => <div key={titre} className="section-titre">{titre}</div>)}
-                  <Link className="livre" href={lienArticle(a.id)}>
-                    <b>{a.reference}</b>
-                    <span><Surligne texte={a.apercu} mots={trouves?.mots} />…</span>
+                  <Link className="resultat" href={lienArticle(a.id)}>
+                    <span className="resultat-tete"><b>{a.reference}</b></span>
+                    <span className="extrait"><Surligne texte={a.apercu} mots={trouves?.mots} />…</span>
                   </Link>
                 </li>
               ))}

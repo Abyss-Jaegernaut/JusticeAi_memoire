@@ -31,8 +31,7 @@ export default function Page() {
 
         <h2>Ses limites</h2>
         <ul>
-          <li>C&apos;est un prototype, non validé par un juriste : il ne remplace ni un avocat ni un juge.</li>
-          <li>Une partie des textes vient de reproductions dont l&apos;origine reste à confirmer avec le Journal officiel ; ils sont signalés « en attente de relecture ».</li>
+          <li>Justice AI informe : il ne remplace ni un avocat ni un juge.</li>
           <li>La voix en dioula, baoulé et agni est en préparation (bouton Live).</li>
         </ul>
 
