@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { analyser, ErreurApi, lireDocument } from "@/lib/api";
 import { useDictee } from "@/lib/dictee";
+import { garderDocument, lireDocumentStocke } from "@/lib/documents";
 import { useSession, type Echange, type Pour } from "@/lib/session";
 import { CARTES } from "@/config/accueil";
 import { noterUsage } from "@/lib/reglages";
@@ -34,6 +35,16 @@ export default function Chat() {
 
   // Salutation selon l'heure de l'appareil.
   useEffect(() => { const h = new Date().getHours(); setSalut(h >= 5 && h < 18 ? "Bonjour" : "Bonsoir"); }, []);
+
+  // Un document choisi dans « Mes documents » revient ici, pret a recevoir une question.
+  useEffect(() => {
+    let id: string | null = null;
+    try { id = sessionStorage.getItem("mj-joindre"); sessionStorage.removeItem("mj-joindre"); } catch { /* stockage indisponible */ }
+    if (!id) return;
+    void lireDocumentStocke(id).then((d) => {
+      if (d) setPiece({ nom: d.nom, etat: "ok", texte: d.texte, message: `${d.pages} page${d.pages > 1 ? "s" : ""} lue${d.pages > 1 ? "s" : ""}` });
+    }).catch(() => undefined);
+  }, []);
 
   // Descend au dernier message quand le fil change.
   useEffect(() => {
@@ -84,6 +95,7 @@ export default function Chat() {
     setPiece({ nom: f.name, etat: "lecture", texte: "", message: "" });
     try {
       const r = await lireDocument(f);
+      void garderDocument(r.fichier, r.texte, r.pages).catch(() => undefined);
       setPiece({ nom: f.name, etat: "ok", texte: r.texte, message: `${r.pages} page${r.pages > 1 ? "s" : ""} lue${r.pages > 1 ? "s" : ""}${r.confiance !== null && r.confiance < 60 ? " · image peu nette, vérifiez le texte" : ""}${r.tronque ? " · début du document seulement" : ""}` });
     } catch (e) {
       setPiece({ nom: f.name, etat: "erreur", texte: "", message: e instanceof ErreurApi ? e.message : "Impossible de lire ce fichier." });
@@ -161,7 +173,7 @@ export default function Chat() {
         <>
           <div className="defilement" ref={zone}>
             <div className="colonne">
-              <div className="fil" aria-live="polite" aria-label="Conversation">
+              <div className="conversation" aria-live="polite" aria-label="Conversation">
                 {fil.map((e) => (
                   <div key={e.id} className="echange">
                     <div className="msg-moi">

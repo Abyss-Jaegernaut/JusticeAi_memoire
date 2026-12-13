@@ -64,7 +64,7 @@ async function reduire(f: File): Promise<File> {
   } catch { return f; }
 }
 
-export async function lireDocument(fichier: File): Promise<DocumentLu> {
+export async function lireDocument(fichier: File): Promise<DocumentLu & { fichier: File }> {
   const f = await reduire(fichier);
   if (f.size > 8 * 1024 * 1024) throw new ErreurApi(413, "Fichier trop lourd (8 Mo au maximum).");
   const forme = new FormData();
@@ -77,5 +77,5 @@ export async function lireDocument(fichier: File): Promise<DocumentLu> {
     try { message = ((await r.json()) as { erreur?: string }).erreur ?? message; } catch { /* corps vide */ }
     throw new ErreurApi(r.status, message);
   }
-  return (await r.json()) as DocumentLu;
+  return { ...((await r.json()) as DocumentLu), fichier: f };
 }
