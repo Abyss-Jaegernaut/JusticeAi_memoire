@@ -104,6 +104,21 @@ class ReponseDirecteTests(SimpleTestCase):
         self.assertIn("Conversation jusqu'ici", vus[0])
         self.assertIn('licencié sans préavis', vus[0])
 
+    def test_reponse_sans_source_est_redemandee_une_fois(self):
+        appels = []
+
+        def appeler(consignes, demande, schema):
+            if 'reponse' in schema['properties']:
+                appels.append(demande)
+                if len(appels) == 1:
+                    return {'reponse': 'Vous avez des droits.', 'sources': []}
+            return fabrique()(consignes, demande, schema)
+        r = self.poser(appeler)
+        self.assertEqual(len(appels), 2)
+        self.assertIn('Rappel', appels[1])
+        self.assertEqual(len(r['direct']['sources']), 1)
+
+
 
 class OutilsDirectTests(SimpleTestCase):
     PERMIS = {'a1': {'reference': 'Article 13.12', 'texte': "Le contrat stage-école n'est pas rémunéré. Toutefois, l'entreprise peut allouer une indemnité."}}

@@ -222,6 +222,10 @@ def historique_valide(historique):
     return sortie[-HISTORIQUE_MAX:]
 
 
+RAPPEL_SOURCES = ("\n\nRappel : ta réponse doit s'appuyer sur au moins un des articles ci-dessus. Place son identifiant exact "
+                  "dans « sources » et le marqueur [1] dans le texte.")
+
+
 def repondre_direct(service, texte, pour, base, historique=()):
     """La réponse directe au format commun, ou None pour passer au parcours précédent."""
     cerveau = service.cerveau
@@ -236,8 +240,13 @@ def repondre_direct(service, texte, pour, base, historique=()):
         requetes = reformuler(service, recherche)
         ids = candidats(service, recherche, requetes, base.get('a_verifier') or [])[:CANDIDATS_MAX]
         permis = {i: cerveau.article[i] for i in ids}
-        sortie = service.ia.analyser(CONSIGNES_DIRECT, rediger(texte, pour, list(permis.values()), historique),
-                                     SCHEMA_DIRECT)
+        demande = rediger(texte, pour, list(permis.values()), historique)
+        sortie = service.ia.analyser(CONSIGNES_DIRECT, demande, SCHEMA_DIRECT)
+        recit_ = texte + '\n' + '\n'.join(m['texte'] for m in historique)
+        premiere = valider(sortie, permis, recit_)
+        if premiere is not None and not premiere['sources']:
+            # Une réponse de droit sans aucun article cité n'est pas montrable : on redemande une fois.
+            sortie = service.ia.analyser(CONSIGNES_DIRECT, demande + RAPPEL_SOURCES, SCHEMA_DIRECT)
     except ErreurIA as e:
         journal.warning('ia indisponible : %s', e)
         return None
