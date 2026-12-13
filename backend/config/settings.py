@@ -68,6 +68,15 @@ IA_SECOURS_MODELE = os.environ.get('IA_SECOURS_MODELE', '')
 IA_SECOURS_CLE = os.environ.get('IA_SECOURS_CLE', '')
 IA_SECOURS_URL = os.environ.get('IA_SECOURS_URL', '')
 
+# Voix (dictée et lecture à voix haute) : mêmes clés Gemini que l'IA, sauf VOIX_CLE.
+VOIX_CLE = os.environ.get('VOIX_CLE', '')
+VOIX_MODELE_STT = os.environ.get('VOIX_MODELE_STT') or IA_MODELE
+VOIX_MODELE_TTS = os.environ.get('VOIX_MODELE_TTS', 'gemini-3.8-flash-tts')
+VOIX_VOIX = os.environ.get('VOIX_VOIX', 'Kore')
+VOIX_DELAI_S = float(os.environ.get('VOIX_DELAI_S', '25'))
+VOIX_MAX_SECONDES = int(os.environ.get('VOIX_MAX_SECONDES', '60'))
+VOIX_LIMITE_PAR_JOUR = int(os.environ.get('VOIX_LIMITE_PAR_JOUR', '300'))
+
 TAILLE_MAX_TEXTE = int(os.environ.get('TAILLE_MAX_TEXTE', '2000'))
 LIMITE_PAR_MINUTE = int(os.environ.get('LIMITE_PAR_MINUTE', '20'))
 # Adresses des proxys dont on accepte X-Forwarded-For.
