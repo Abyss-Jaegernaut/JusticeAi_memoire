@@ -13,6 +13,7 @@ export interface Reponse {
   articles: ArticleCite[];
   explication: string;
   pour_votre_cas?: string;
+  direct?: { texte: string; sources: { id: string; extrait: string }[]; a_verifier?: string[] };
   explicatif?: { resume: string; points: { id: string; extrait: string; explication: string }[]; non_traite: string[] };
   questions: Question[];
   demarches: string[];

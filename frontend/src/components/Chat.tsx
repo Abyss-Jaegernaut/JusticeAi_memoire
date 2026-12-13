@@ -17,6 +17,19 @@ const HAUTEUR_MAX = 176;
 interface Piece { nom: string; etat: "lecture" | "ok" | "erreur"; texte: string; message: string }
 
 // Chat Justice AI : la saisie se resume a « + », le texte, le micro et un bouton qui est Live quand on n'a rien ecrit, Envoyer sinon.
+// Les derniers messages de la discussion, avant l'echange en cours.
+function historiqueDe(fil: Echange[], courant: number) {
+  const h: { role: "moi" | "ia"; texte: string }[] = [];
+  for (const x of fil) {
+    if (x.id === courant) break;
+    h.push({ role: "moi", texte: x.texte });
+    const r = x.reponse;
+    const t = r ? (r.direct?.texte ?? r.explicatif?.resume ?? r.explication) : "";
+    if (t) h.push({ role: "ia", texte: t });
+  }
+  return h.slice(-6);
+}
+
 export default function Chat() {
   const { actif, actifId, brouillon, setBrouillon, ajouter, maj } = useSession();
   const pour: Pour = "moi"; // la question est toujours posée pour soi : les conseils sont les mêmes
@@ -66,7 +79,7 @@ export default function Chat() {
     maj(discussionId, e.id, { occupe: true, erreur: "" });
     try {
       const debut = performance.now();
-      const r = await analyser(e.texte, e.pour, { situation_id: situationId, reponses, refus }, e.document);
+      const r = await analyser(e.texte, e.pour, { situation_id: situationId, reponses, refus }, e.document, historiqueDe(fil, e.id));
       noterUsage(performance.now() - debut, Boolean((r as { ia_utilisee?: boolean }).ia_utilisee));
       maj(discussionId, e.id, { reponse: r, reponses, occupe: false });
     } catch (err) {

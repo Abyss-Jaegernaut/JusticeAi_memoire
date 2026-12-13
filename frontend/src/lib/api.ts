@@ -14,8 +14,10 @@ export async function versionCerveau(): Promise<string> {
   return versionCache;
 }
 
-export async function analyser(texte: string, pour: "moi" | "proche", contexte: Contexte, document = ""): Promise<Reponse> {
-  const corps = { cerveau_version: await versionCerveau(), texte, pour, contexte, ...(document ? { document } : {}) };
+export interface MessageAnterieur { role: "moi" | "ia"; texte: string }
+
+export async function analyser(texte: string, pour: "moi" | "proche", contexte: Contexte, document = "", historique: MessageAnterieur[] = []): Promise<Reponse> {
+  const corps = { cerveau_version: await versionCerveau(), texte, pour, contexte, ...(document ? { document } : {}), ...(historique.length ? { historique } : {}) };
   const r = await fetch("/api/v1/analyser", {
     method: "POST",
     headers: { "content-type": "application/json" },
