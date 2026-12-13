@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { appliquer, majPrefs, prefs, usePrefs, type ThemePref } from "@/lib/reglages";
 import { useSession, type Discussion } from "@/lib/session";
 import FondVideo from "./FondVideo";
-import { IcEpingle, IcFermer, IcInfo, IcLivre, IcLoupe, IcMenu, IcNouvelle, IcPanneau, IcReglages } from "./Icones";
+import { IcEpingle, IcFermer, IcImage, IcInfo, IcLivre, IcLoupe, IcMenu, IcModele, IcNouvelle, IcPanneau, IcReglages } from "./Icones";
 
 function Logo({ className = "logo-svg" }: { className?: string }) {
   return <span className={className} style={{ display: "inline-block" }}><LogoSvg /></span>;
@@ -32,7 +32,7 @@ export { Logo };
 
 const THEMES: [ThemePref, string][] = [["auto", "Auto"], ["light", "Clair"], ["dark", "Sombre"]];
 
-// Habillage de toutes les pages : fond video, barre laterale en verre (comme ChatGPT ou Claude), zone principale.
+// Habillage de toutes les pages : fond video, barre laterale plate pleine hauteur (comme ChatGPT et Gemini), zone principale.
 export default function Coque({ children }: { children: ReactNode }) {
   const chemin = usePathname();
   const routeur = useRouter();
@@ -90,16 +90,20 @@ export default function Coque({ children }: { children: ReactNode }) {
     </div>
   );
 
+  const lien = (href: string, nom: string, icone: ReactNode) => (
+    <Link href={href} className="menu-element" aria-current={chemin === href || chemin.startsWith(href + "/") ? "page" : undefined} onClick={fermer} title={nom}>
+      {icone}<span>{nom}</span>
+    </Link>
+  );
+
   return (
     <div className="coque">
       <FondVideo />
       <aside className={`lateral${reduit ? " reduit" : ""}${ouvert ? " ouvert" : ""}`} aria-label="Navigation">
         <div className="lateral-tete">
-          <button type="button" className="logo-bouton" onClick={() => setReduit((r) => !r)} aria-label={reduit ? "Ouvrir la barre latérale" : "Réduire la barre latérale"}>
-            <Logo />
-            <span className="logo-nom">Justice AI</span>
-          </button>
-          <button type="button" className="lateral-fermer" onClick={() => (ouvert ? fermer() : setReduit(true))} aria-label="Fermer la barre latérale">
+          <span className="marque"><Logo /><span className="logo-nom">Justice AI</span></span>
+          <button type="button" className="lateral-bascule" onClick={() => (ouvert ? fermer() : setReduit((r) => !r))}
+            aria-label={ouvert ? "Fermer le menu" : reduit ? "Ouvrir la barre latérale" : "Réduire la barre latérale"} title={reduit ? "Ouvrir la barre latérale" : "Réduire la barre latérale"}>
             {ouvert ? <IcFermer width={20} height={20} /> : <IcPanneau width={20} height={20} />}
           </button>
         </div>
@@ -107,9 +111,9 @@ export default function Coque({ children }: { children: ReactNode }) {
         <button type="button" className="menu-element menu-nouvelle" onClick={onNouvelle} title="Nouvelle discussion">
           <IcNouvelle /><span>Nouvelle discussion</span>
         </button>
-        <Link href="/bibliotheque" className="menu-element" aria-current={chemin === "/bibliotheque" ? "page" : undefined} onClick={fermer} title="Bibliothèque juridique">
-          <IcLivre /><span>Bibliothèque</span>
-        </Link>
+        {lien("/bibliotheque", "Bibliothèque", <IcLivre />)}
+        {lien("/redaction", "Rédaction", <IcModele />)}
+        {lien("/documents", "Mes documents", <IcImage />)}
         {discussions.length > 0 && (
           <label className="recherche">
             <IcLoupe />
@@ -141,7 +145,7 @@ export default function Coque({ children }: { children: ReactNode }) {
               </div>
             </div>
           )}
-          <button type="button" className="compte-bouton" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-haspopup="menu" title="Menu">
+          <button type="button" className="compte-bouton" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-haspopup="menu" title="Justice AI">
             <span className="avatar-compte"><Logo /></span>
             <span className="compte-texte"><b>Justice AI</b><small>Assistant juridique</small></span>
           </button>
@@ -152,7 +156,7 @@ export default function Coque({ children }: { children: ReactNode }) {
       <div className="principal">
         <div className="barre-mobile">
           <button type="button" className="rond" onClick={() => setOuvert(true)} aria-label="Ouvrir le menu"><IcMenu /></button>
-          <span className="logo-bouton"><Logo /><span className="logo-nom">Justice AI</span></span>
+          <span className="marque"><Logo /><span className="logo-nom">Justice AI</span></span>
           <button type="button" className="rond" onClick={onNouvelle} aria-label="Nouvelle discussion"><IcNouvelle /></button>
         </div>
         {children}
