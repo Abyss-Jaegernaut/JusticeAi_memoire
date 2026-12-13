@@ -1,15 +1,15 @@
-Mode : pipeline  |  50 questions, dont 50 avec au moins un article attendu
-hit@1  :  70.0 %
-hit@3  :  92.0 %
-hit@5  :  96.0 %
-hit@10 :  98.0 %
-hit@14 :  98.0 %
-MRR   : 0.814
+Mode : pipeline  |  56 questions, dont 56 avec au moins un article attendu
+hit@1  :  66.1 %
+hit@3  :  89.3 %
+hit@5  :  96.4 %
+hit@10 :  98.2 %
+hit@14 :  98.2 %
+MRR   : 0.785
   affaires  hit@5  90.0 %  (10 questions)
   civil     hit@5 100.0 %  (1 questions)
-  famille   hit@5 100.0 %  (6 questions)
-  foncier   hit@5  80.0 %  (5 questions)
-  penal     hit@5 100.0 %  (8 questions)
+  famille   hit@5 100.0 %  (9 questions)
+  foncier   hit@5  85.7 %  (7 questions)
+  penal     hit@5 100.0 %  (9 questions)
   travail   hit@5 100.0 %  (20 questions)
 Manqués au rang 5 : 2
   - [affaires] Comment dissoudre une société ? -> rang 8 ; premiers : Article 179 Acte uniforme relatif  | Article 51 Acte uniforme relatif  | Article 51 Loi-1997-519-societes-

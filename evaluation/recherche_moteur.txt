@@ -1,26 +1,28 @@
-Mode : moteur  |  50 questions, dont 50 avec au moins un article attendu
-hit@1  :  44.0 %
-hit@3  :  72.0 %
-hit@5  :  76.0 %
-hit@10 :  86.0 %
-hit@14 :  86.0 %
-MRR   : 0.593
+Mode : moteur  |  56 questions, dont 56 avec au moins un article attendu
+hit@1  :  46.4 %
+hit@3  :  69.6 %
+hit@5  :  75.0 %
+hit@10 :  85.7 %
+hit@14 :  87.5 %
+MRR   : 0.599
   affaires  hit@5  60.0 %  (10 questions)
   civil     hit@5 100.0 %  (1 questions)
-  famille   hit@5  66.7 %  (6 questions)
-  foncier   hit@5  80.0 %  (5 questions)
-  penal     hit@5  62.5 %  (8 questions)
+  famille   hit@5  55.6 %  (9 questions)
+  foncier   hit@5  85.7 %  (7 questions)
+  penal     hit@5  66.7 %  (9 questions)
   travail   hit@5  90.0 %  (20 questions)
-Manqués au rang 5 : 12
+Manqués au rang 5 : 14
   - [travail] Ai-je droit à une prime à la fin de mon CDD ? -> rang None ; premiers : Article 53 Code du travail ivoiri | Article 6 Code du travail ivoiri | Article 840 Acte uniforme revise r
   - [travail] Mon employeur doit-il me déclarer à la CNPS ? -> rang 52 ; premiers : Article 9 Decret-2012-1123-appli | Article 2 DELIBERATION-N°-004-FI | Article 78 Code du travail ivoiri
   - [affaires] Quel est le capital minimum pour créer une SARL ? -> rang 8 ; premiers : Article 5 Décret n°2018-397 reva | Article 368 Acte uniforme revise r | Article 387 Acte uniforme revise r
   - [affaires] Comment récupérer rapidement une créance impayée ? -> rang 41 ; premiers : Article 91 Acte uniforme portant  | Article 134 Acte uniforme portant  | Article 69 Acte uniforme portant 
   - [affaires] Comment dissoudre une société ? -> rang 15 ; premiers : Article 179 Acte uniforme relatif  | Article 366 Acte uniforme relatif  | Article 178 Acte uniforme relatif 
-  - [affaires] Mon entreprise ne peut plus payer ses dettes, que faire ? -> rang 52 ; premiers : Article 30 Acte uniforme portant  | Article 23 Acte uniforme portant  | Article 611 Code civil, tome II (2
-  - [foncier] Un étranger peut-il acheter une terre au village ? -> rang 50 ; premiers : Article 12 Loi n 98-750 du 23 dec | Article 6 Decret n 99-595 du 13  | Article 56 Code civil, tome I (20
+  - [affaires] Mon entreprise ne peut plus payer ses dettes, que faire ? -> rang 49 ; premiers : Article 30 Acte uniforme portant  | Article 23 Acte uniforme portant  | Article 611 Code civil, tome II (2
+  - [foncier] Un étranger peut-il acheter une terre au village ? -> rang 51 ; premiers : Article 12 Loi n 98-750 du 23 dec | Article 6 Decret n 99-595 du 13  | Article 56 Code civil, tome I (20
   - [famille] Mon mari est décédé, qui hérite de ses biens ? -> rang 8 ; premiers : Article 21 Protocole de Maputo —  | Article 539 Code civil, tome II (2 | Article 28 Loi n° 2019-573 du 26 
   - [famille] Le père n'a pas reconnu mon enfant, que faire ? -> rang 7 ; premiers : Article 10 Code civil, tome I (20 | Article 6 Code civil, tome I (20 | Article 3 Code civil, tome I (20
   - [penal] Mon mari me frappe, que dit la loi ? -> rang None ; premiers : Article 383 Code pénal ivoirien (é | Article 55 Loi n 2019-570 relativ | Article 256 LOI INSTITUANT CODE UR
   - [penal] Quelle est la peine pour un vol ? -> rang 6 ; premiers : Article 459 Nouveau Code penal (20 | Article 478 Nouveau Code penal (20 | Article 123 Nouveau Code penal (20
-  - [penal] Que risque quelqu'un qui m'insulte ou me diffame sur Faceboo -> rang 6 ; premiers : Article 60 nouveau Loi n° 2013-451 modifi | Article 183 nouveau Nouveau Code penal (20 | Articles 1er et 2 Arrêté n° 0075/MEN/DEL
+  - [penal] Que risque quelqu'un qui m'insulte ou me diffame sur Faceboo -> rang 7 ; premiers : Article 60 nouveau Loi n° 2013-451 modifi | Article 183 nouveau Nouveau Code penal (20 | Articles 1er et 2 Arrêté n° 0075/MEN/DEL
+  - [famille] Combien de temps faut-il être marié pour divorcer d'un commu -> rang 13 ; premiers : Article 40 Loi n 2022-793 du 13 o | Article 41 Loi n 2022-793 du 13 o | Article 4 Code civil, tome I (20
+  - [famille] Quelles sont les conséquences d'un divorce pour les enfants  -> rang 10 ; premiers : Article 57 Loi n 2022-793 du 13 o | Article 10 Loi n 2022-793 du 13 o | Article 45 Loi n 2022-793 du 13 o

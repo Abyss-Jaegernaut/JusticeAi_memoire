@@ -20,6 +20,17 @@ Objectif : vérifier que, pour une question posée avec des mots de tous les jou
 
 Objectifs fixés : hit@5 ≥ 90 % et MRR ≥ 0,80 : atteints.
 
+### Après l'ajout de lois (13/12/2026), jeu élargi à 56 questions
+
+Six questions s'ajoutent (divorce 2022-793, ordonnance de protection 2021-894, foncier rural 2013-655 et 2004-412). Le corpus passe de 8 310 à 8 330 articles : quatre lois sont ajoutées, et le bloc « divorce » du Code civil tome I, qui reprenait déjà la loi 2022-793, est retiré pour ne pas la compter deux fois.
+
+| Version | hit@1 | hit@5 | hit@10 | MRR |
+|---|---|---|---|---|
+| Moteur seul | 46 % | 75 % | 86 % | 0,60 |
+| Chat (reformulations + fusion) | 66 % | 96 % | 98 % | 0,785 |
+
+Le hit@5 reste au-dessus de l'objectif ; le MRR (0,785) passe légèrement sous 0,80, car les six nouvelles questions sont plus difficiles à classer en tête (par exemple, la durée de mariage exigée pour le divorce à l'amiable arrive au rang 4).
+
 ## Limites
 
 - Le réglage a été choisi sur ces 50 questions : il faut l'éprouver sur de nouvelles questions avant de conclure à la généralisation.

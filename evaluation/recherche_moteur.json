@@ -1,31 +1,33 @@
 {
  "resume": [
-  "Mode : moteur  |  50 questions, dont 50 avec au moins un article attendu",
-  "hit@1  :  44.0 %",
-  "hit@3  :  72.0 %",
-  "hit@5  :  76.0 %",
-  "hit@10 :  86.0 %",
-  "hit@14 :  86.0 %",
-  "MRR   : 0.593",
+  "Mode : moteur  |  56 questions, dont 56 avec au moins un article attendu",
+  "hit@1  :  46.4 %",
+  "hit@3  :  69.6 %",
+  "hit@5  :  75.0 %",
+  "hit@10 :  85.7 %",
+  "hit@14 :  87.5 %",
+  "MRR   : 0.599",
   "  affaires  hit@5  60.0 %  (10 questions)",
   "  civil     hit@5 100.0 %  (1 questions)",
-  "  famille   hit@5  66.7 %  (6 questions)",
-  "  foncier   hit@5  80.0 %  (5 questions)",
-  "  penal     hit@5  62.5 %  (8 questions)",
+  "  famille   hit@5  55.6 %  (9 questions)",
+  "  foncier   hit@5  85.7 %  (7 questions)",
+  "  penal     hit@5  66.7 %  (9 questions)",
   "  travail   hit@5  90.0 %  (20 questions)",
-  "Manqués au rang 5 : 12",
+  "Manqués au rang 5 : 14",
   "  - [travail] Ai-je droit à une prime à la fin de mon CDD ? -> rang None ; premiers : Article 53 Code du travail ivoiri | Article 6 Code du travail ivoiri | Article 840 Acte uniforme revise r",
   "  - [travail] Mon employeur doit-il me déclarer à la CNPS ? -> rang 52 ; premiers : Article 9 Decret-2012-1123-appli | Article 2 DELIBERATION-N°-004-FI | Article 78 Code du travail ivoiri",
   "  - [affaires] Quel est le capital minimum pour créer une SARL ? -> rang 8 ; premiers : Article 5 Décret n°2018-397 reva | Article 368 Acte uniforme revise r | Article 387 Acte uniforme revise r",
   "  - [affaires] Comment récupérer rapidement une créance impayée ? -> rang 41 ; premiers : Article 91 Acte uniforme portant  | Article 134 Acte uniforme portant  | Article 69 Acte uniforme portant ",
   "  - [affaires] Comment dissoudre une société ? -> rang 15 ; premiers : Article 179 Acte uniforme relatif  | Article 366 Acte uniforme relatif  | Article 178 Acte uniforme relatif ",
-  "  - [affaires] Mon entreprise ne peut plus payer ses dettes, que faire ? -> rang 52 ; premiers : Article 30 Acte uniforme portant  | Article 23 Acte uniforme portant  | Article 611 Code civil, tome II (2",
-  "  - [foncier] Un étranger peut-il acheter une terre au village ? -> rang 50 ; premiers : Article 12 Loi n 98-750 du 23 dec | Article 6 Decret n 99-595 du 13  | Article 56 Code civil, tome I (20",
+  "  - [affaires] Mon entreprise ne peut plus payer ses dettes, que faire ? -> rang 49 ; premiers : Article 30 Acte uniforme portant  | Article 23 Acte uniforme portant  | Article 611 Code civil, tome II (2",
+  "  - [foncier] Un étranger peut-il acheter une terre au village ? -> rang 51 ; premiers : Article 12 Loi n 98-750 du 23 dec | Article 6 Decret n 99-595 du 13  | Article 56 Code civil, tome I (20",
   "  - [famille] Mon mari est décédé, qui hérite de ses biens ? -> rang 8 ; premiers : Article 21 Protocole de Maputo —  | Article 539 Code civil, tome II (2 | Article 28 Loi n° 2019-573 du 26 ",
   "  - [famille] Le père n'a pas reconnu mon enfant, que faire ? -> rang 7 ; premiers : Article 10 Code civil, tome I (20 | Article 6 Code civil, tome I (20 | Article 3 Code civil, tome I (20",
   "  - [penal] Mon mari me frappe, que dit la loi ? -> rang None ; premiers : Article 383 Code pénal ivoirien (é | Article 55 Loi n 2019-570 relativ | Article 256 LOI INSTITUANT CODE UR",
   "  - [penal] Quelle est la peine pour un vol ? -> rang 6 ; premiers : Article 459 Nouveau Code penal (20 | Article 478 Nouveau Code penal (20 | Article 123 Nouveau Code penal (20",
-  "  - [penal] Que risque quelqu'un qui m'insulte ou me diffame sur Faceboo -> rang 6 ; premiers : Article 60 nouveau Loi n° 2013-451 modifi | Article 183 nouveau Nouveau Code penal (20 | Articles 1er et 2 Arrêté n° 0075/MEN/DEL"
+  "  - [penal] Que risque quelqu'un qui m'insulte ou me diffame sur Faceboo -> rang 7 ; premiers : Article 60 nouveau Loi n° 2013-451 modifi | Article 183 nouveau Nouveau Code penal (20 | Articles 1er et 2 Arrêté n° 0075/MEN/DEL",
+  "  - [famille] Combien de temps faut-il être marié pour divorcer d'un commu -> rang 13 ; premiers : Article 40 Loi n 2022-793 du 13 o | Article 41 Loi n 2022-793 du 13 o | Article 4 Code civil, tome I (20",
+  "  - [famille] Quelles sont les conséquences d'un divorce pour les enfants  -> rang 10 ; premiers : Article 57 Loi n 2022-793 du 13 o | Article 10 Loi n 2022-793 du 13 o | Article 45 Loi n 2022-793 du 13 o"
  ],
  "cas": [
   {
@@ -950,7 +952,7 @@
    "domaine": "affaires",
    "question": "Mon entreprise ne peut plus payer ses dettes, que faire ?",
    "attendus": 33,
-   "rang": 52,
+   "rang": 49,
    "requetes": [],
    "premiers": [
     {
@@ -1090,6 +1092,11 @@
    "requetes": [],
    "premiers": [
     {
+     "id": "pc-2021-12-08-d2021-785-procedure-acd-d19fbf#article-13",
+     "loi": "2021-12-08 D2021-785 Procedure ACD",
+     "ref": "Article 13"
+    },
+    {
      "id": "pc-2021-12-08-d2021-785-procedure-acd-d19fbf#article-23",
      "loi": "2021-12-08 D2021-785 Procedure ACD",
      "ref": "Article 23"
@@ -1098,11 +1105,6 @@
      "id": "pc-loi-instituant-code-urbanisme-et-domaine-foncier-urbain-693b40#article-224",
      "loi": "LOI INSTITUANT CODE URBANISME ET DOMAINE FONCIER U",
      "ref": "Article 224"
-    },
-    {
-     "id": "pc-2021-12-08-d2021-785-procedure-acd-d19fbf#article-13",
-     "loi": "2021-12-08 D2021-785 Procedure ACD",
-     "ref": "Article 13"
     },
     {
      "id": "pc-2021-12-08-d2021-785-procedure-acd-d19fbf#article-7",
@@ -1120,7 +1122,7 @@
    "domaine": "foncier",
    "question": "Un étranger peut-il acheter une terre au village ?",
    "attendus": 1,
-   "rang": 50,
+   "rang": 51,
    "requetes": [],
    "premiers": [
     {
@@ -1188,7 +1190,7 @@
    "domaine": "foncier",
    "question": "Que sont les droits coutumiers sur la terre ?",
    "attendus": 9,
-   "rang": 2,
+   "rang": 4,
    "requetes": [],
    "premiers": [
     {
@@ -1197,9 +1199,9 @@
      "ref": "Article 272"
     },
     {
-     "id": "ci-loi-98-750-foncier-rural#article-8",
-     "loi": "Loi n 98-750 du 23 decembre 1998 relative au domai",
-     "ref": "Article 8"
+     "id": "ci-loi-2013-655-foncier-rural#article-1",
+     "loi": "Loi n 2013-655 du 13 septembre 2013 relative au de",
+     "ref": "Article 1"
     },
     {
      "id": "pc-rci-code-2019-forestier-a277db#article-25",
@@ -1256,33 +1258,33 @@
    "domaine": "famille",
    "question": "Comment divorcer d'un commun accord ?",
    "attendus": 9,
-   "rang": 2,
+   "rang": 1,
    "requetes": [],
    "premiers": [
+    {
+     "id": "ci-loi-2022-793-divorce#article-4",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 4"
+    },
     {
      "id": "ci-code-civil-1-2023#b1-article-4",
      "loi": "Code civil, tome I (2023)",
      "ref": "Article 4"
     },
     {
-     "id": "ci-code-civil-1-2023#b6-article-4",
-     "loi": "Code civil, tome I (2023)",
-     "ref": "Article 4"
-    },
-    {
-     "id": "ci-code-civil-1-2023#b6-article-24",
-     "loi": "Code civil, tome I (2023)",
-     "ref": "Article 24"
-    },
-    {
-     "id": "ci-code-civil-1-2023#b6-article-10",
-     "loi": "Code civil, tome I (2023)",
+     "id": "ci-loi-2022-793-divorce#article-10",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
      "ref": "Article 10"
     },
     {
-     "id": "ci-code-civil-1-2023#b6-article-14",
-     "loi": "Code civil, tome I (2023)",
-     "ref": "Article 14"
+     "id": "ci-loi-2022-793-divorce#article-30",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 30"
+    },
+    {
+     "id": "ci-loi-2022-793-divorce#article-24",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 24"
     }
    ]
   },
@@ -1367,13 +1369,8 @@
      "ref": "Article 453"
     },
     {
-     "id": "ci-code-civil-1-2023#b6-article-42",
-     "loi": "Code civil, tome I (2023)",
-     "ref": "Article 42"
-    },
-    {
-     "id": "ci-code-civil-1-2023#b6-article-51",
-     "loi": "Code civil, tome I (2023)",
+     "id": "ci-loi-2022-793-divorce#article-51",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
      "ref": "Article 51"
     },
     {
@@ -1385,6 +1382,11 @@
      "id": "ci_cp_art452",
      "loi": "Code pénal ivoirien (éd. 2025 consolidée)",
      "ref": "Article 452"
+    },
+    {
+     "id": "pc-decret-95-690-greve-service-public-2e2c83#article-123",
+     "loi": "Décret 95-690 Grève service public",
+     "ref": "Article 123"
     }
    ]
   },
@@ -1562,7 +1564,7 @@
    "domaine": "penal",
    "question": "Que risque quelqu'un qui m'insulte ou me diffame sur Facebook ?",
    "attendus": 3,
-   "rang": 6,
+   "rang": 7,
    "requetes": [],
    "premiers": [
     {
@@ -1725,6 +1727,210 @@
      "id": "ci-code-penal-2025#article-541",
      "loi": "Nouveau Code penal (2025)",
      "ref": "Article 541"
+    }
+   ]
+  },
+  {
+   "domaine": "famille",
+   "question": "Combien de temps faut-il être marié pour divorcer d'un commun accord ?",
+   "attendus": 1,
+   "rang": 13,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-loi-2022-793-divorce#article-40",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 40"
+    },
+    {
+     "id": "ci-loi-2022-793-divorce#article-41",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 41"
+    },
+    {
+     "id": "ci-code-civil-1-2023#b1-article-4",
+     "loi": "Code civil, tome I (2023)",
+     "ref": "Article 4"
+    },
+    {
+     "id": "ci-loi-2022-793-divorce#article-10",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 10"
+    },
+    {
+     "id": "ci-loi-2022-793-divorce#article-50",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 50"
+    }
+   ]
+  },
+  {
+   "domaine": "famille",
+   "question": "Quelles sont les conséquences d'un divorce pour les enfants ?",
+   "attendus": 6,
+   "rang": 10,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-loi-2022-793-divorce#article-57",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 57"
+    },
+    {
+     "id": "ci-loi-2022-793-divorce#article-10",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 10"
+    },
+    {
+     "id": "ci-loi-2022-793-divorce#article-45",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 45"
+    },
+    {
+     "id": "ci-loi-2022-793-divorce#article-5",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 5"
+    },
+    {
+     "id": "ci-loi-2022-793-divorce#article-40",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 40"
+    }
+   ]
+  },
+  {
+   "domaine": "famille",
+   "question": "Peut-on se séparer sans divorcer ?",
+   "attendus": 12,
+   "rang": 2,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-loi-2022-793-divorce#article-43",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 43"
+    },
+    {
+     "id": "ci-loi-2022-793-divorce#article-49",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 49"
+    },
+    {
+     "id": "ci-loi-2022-793-divorce#article-27",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 27"
+    },
+    {
+     "id": "ci-loi-2022-793-divorce#article-41",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 41"
+    },
+    {
+     "id": "ci-loi-2022-793-divorce#article-57",
+     "loi": "Loi n 2022-793 du 13 octobre 2022 relative au divo",
+     "ref": "Article 57"
+    }
+   ]
+  },
+  {
+   "domaine": "penal",
+   "question": "Comment obtenir une ordonnance de protection contre mon conjoint violent ?",
+   "attendus": 17,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci_loi2021_894_art7",
+     "loi": "Loi n° 2021-894 du 21 décembre 2021 (Mesures de pr",
+     "ref": "Article 7"
+    },
+    {
+     "id": "ci-loi-2021-894-ordonnance-protection#article-7",
+     "loi": "Loi n 2021-894 du 21 decembre 2021 relative aux me",
+     "ref": "Article 7"
+    },
+    {
+     "id": "ci_loi2021_894_art10",
+     "loi": "Loi n° 2021-894 du 21 décembre 2021 (Mesures de pr",
+     "ref": "Article 10"
+    },
+    {
+     "id": "ci_loi2021_894_art3",
+     "loi": "Loi n° 2021-894 du 21 décembre 2021 (Mesures de pr",
+     "ref": "Article 3"
+    },
+    {
+     "id": "ci-loi-2021-894-ordonnance-protection#article-3",
+     "loi": "Loi n 2021-894 du 21 decembre 2021 relative aux me",
+     "ref": "Article 3"
+    }
+   ]
+  },
+  {
+   "domaine": "foncier",
+   "question": "Combien de temps pour faire constater mes droits coutumiers sur une terre ?",
+   "attendus": 1,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-loi-2013-655-foncier-rural#article-1",
+     "loi": "Loi n 2013-655 du 13 septembre 2013 relative au de",
+     "ref": "Article 1"
+    },
+    {
+     "id": "pc-loi-instituant-code-urbanisme-et-domaine-foncier-urbain-693b40#article-272",
+     "loi": "LOI INSTITUANT CODE URBANISME ET DOMAINE FONCIER U",
+     "ref": "Article 272"
+    },
+    {
+     "id": "ci-loi-98-750-foncier-rural#article-8",
+     "loi": "Loi n 98-750 du 23 decembre 1998 relative au domai",
+     "ref": "Article 8"
+    },
+    {
+     "id": "ci-loi-2019-868-foncier-rural-an#article-4-nouveau",
+     "loi": "Loi modificative du domaine foncier rural (2019-86",
+     "ref": "Article 4 nouveau"
+    },
+    {
+     "id": "ci-loi-98-750-foncier-rural#article-6",
+     "loi": "Loi n 98-750 du 23 decembre 1998 relative au domai",
+     "ref": "Article 6"
+    }
+   ]
+  },
+  {
+   "domaine": "foncier",
+   "question": "Que deviennent les droits de propriété acquis avant la loi sur le foncier rural par un non-Ivoirien ?",
+   "attendus": 3,
+   "rang": 1,
+   "requetes": [],
+   "premiers": [
+    {
+     "id": "ci-loi-2019-868-foncier-rural-an#article-26-nouveau",
+     "loi": "Loi modificative du domaine foncier rural (2019-86",
+     "ref": "Article 26 nouveau"
+    },
+    {
+     "id": "ci-loi-2004-412-foncier-rural#article-26",
+     "loi": "Loi n 2004-412 du 14 aout 2004 portant amendement ",
+     "ref": "Article 26"
+    },
+    {
+     "id": "pc-decret-droit-foncier-2023-238-2067a5#article-4",
+     "loi": "decret droit foncier 2023-238",
+     "ref": "Article 4"
+    },
+    {
+     "id": "ci-loi-98-750-foncier-rural#article-26",
+     "loi": "Loi n 98-750 du 23 decembre 1998 relative au domai",
+     "ref": "Article 26"
+    },
+    {
+     "id": "ci-decret-99-595-consolidation-concessions#article-11",
+     "loi": "Decret n 99-595 du 13 octobre 1999 fixant la proce",
+     "ref": "Article 11"
     }
    ]
   }

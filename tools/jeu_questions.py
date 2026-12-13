@@ -113,4 +113,17 @@ CAS = [
      ["penal", "code du travail"], [r"harcelement sexuel"]),
     ("penal", "Peut-on se défendre si on est attaqué ?",
      ["penal"], [r"legitime defense"]),
+    # ---- lois ajoutees le 13/12/2026 (lot 2) ----
+    ("famille", "Combien de temps faut-il être marié pour divorcer d'un commun accord ?",
+     ["2022-793", "divorce"], [r"deux \(2\) ans de mariage"]),
+    ("famille", "Quelles sont les conséquences d'un divorce pour les enfants ?",
+     ["2022-793", "divorce"], [r"(enfant|mineur).{0,200}(autorite parentale|garde|residence)|(autorite parentale|garde).{0,200}enfant"]),
+    ("famille", "Peut-on se séparer sans divorcer ?",
+     ["2022-793", "divorce"], [r"separation de corps"]),
+    ("penal", "Comment obtenir une ordonnance de protection contre mon conjoint violent ?",
+     ["2021-894", "protection des victimes"], [r"ordonnance de protection"]),
+    ("foncier", "Combien de temps pour faire constater mes droits coutumiers sur une terre ?",
+     ["2013-655", "droits coutumiers"], [r"dix \(10\) ans"]),
+    ("foncier", "Que deviennent les droits de propriété acquis avant la loi sur le foncier rural par un non-Ivoirien ?",
+     ["2004-412", "foncier"], [r"conditions d'acces a la propriete.{0,100}maintenus|droits de propriete.{0,200}maintenus"]),
 ]
