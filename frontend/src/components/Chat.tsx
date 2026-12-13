@@ -3,12 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { analyser, ErreurApi, lireDocument } from "@/lib/api";
 import { useDictee } from "@/lib/dictee";
+import type { Reponse } from "@/lib/types";
+import { texteLisible, useEnregistrement, useLecture, voixDisponible } from "@/lib/voix";
 import { garderDocument, lireDocumentStocke } from "@/lib/documents";
 import { useSession, type Echange, type Pour } from "@/lib/session";
 import { CARTES } from "@/config/accueil";
 import { noterUsage } from "@/lib/reglages";
 import { Logo } from "./Coque";
-import { IcAppareil, IcCoche, IcEnvoyer, IcFermer, IcFichier, IcMicro, IcOndes, IcPlus } from "./Icones";
+import { IcAppareil, IcCoche, IcEnvoyer, IcFermer, IcFichier, IcHautParleur, IcMicro, IcOndes, IcPlus, IcStop } from "./Icones";
 import Live from "./Live";
 import Resultat from "./Resultat";
 
@@ -44,7 +46,15 @@ export default function Chat() {
   const photoRef = useRef<HTMLInputElement>(null);
   const fil = actif?.fil ?? [];
   const vide = fil.length === 0;
-  const dictee = useDictee((t) => { setBrouillon(t); requestAnimationFrame(() => { if (champ.current) ajuster(champ.current); }); });
+  const [voixOk, setVoixOk] = useState(false);
+  useEffect(() => { void voixDisponible().then(setVoixOk); }, []);
+  const surTexte = (t: string) => { setBrouillon(t); requestAnimationFrame(() => { if (champ.current) ajuster(champ.current); }); };
+  // Si le serveur a la voix, le micro enregistre et le serveur transcrit (tous navigateurs) ; sinon, dictée du navigateur.
+  const enreg = useEnregistrement(surTexte, voixOk);
+  const navigateur = useDictee(surTexte);
+  const dictee = enreg.dispo ? enreg : navigateur;
+  const traitement = enreg.dispo && enreg.traitement;
+  const lecture = useLecture();
 
   // Salutation selon l'heure de l'appareil.
   useEffect(() => { const h = new Date().getHours(); setSalut(h >= 5 && h < 18 ? "Bonjour" : "Bonsoir"); }, []);
@@ -75,24 +85,34 @@ export default function Chat() {
     return () => { document.removeEventListener("mousedown", hors); document.removeEventListener("keydown", touche); };
   }, [menuPlus]);
 
-  async function interroger(discussionId: number, e: Echange, situationId: string | null, reponses: Record<string, string>, refus = false) {
+  async function interroger(discussionId: number, e: Echange, situationId: string | null, reponses: Record<string, string>, refus = false): Promise<Reponse | null> {
     maj(discussionId, e.id, { occupe: true, erreur: "" });
     try {
       const debut = performance.now();
       const r = await analyser(e.texte, e.pour, { situation_id: situationId, reponses, refus }, e.document, historiqueDe(fil, e.id));
       noterUsage(performance.now() - debut, Boolean((r as { ia_utilisee?: boolean }).ia_utilisee));
       maj(discussionId, e.id, { reponse: r, reponses, occupe: false });
+      return r;
     } catch (err) {
       maj(discussionId, e.id, { occupe: false, erreur: err instanceof ErreurApi ? err.message : "Impossible de joindre le serveur." });
+      return null;
     }
+  }
+
+  // Question dite dans la fenêtre Live : elle rejoint la discussion, et on rend le texte de la réponse pour le lire.
+  async function poserLive(texte: string): Promise<string> {
+    const { discussionId, echange } = ajouter(texte, pour);
+    const r = await interroger(discussionId, echange, null, {});
+    return r ? texteLisible(r) : "";
   }
 
   const pret = Boolean(brouillon.trim()) || piece?.etat === "ok";
   const occupe = fil.some((e) => e.occupe);
 
   function envoyer() {
-    if (!pret || piece?.etat === "lecture") return;
+    if (!pret || piece?.etat === "lecture" || traitement || (enreg.dispo && enreg.ecoute)) return;
     dictee.arreter();
+    lecture.arreter();
     const question = brouillon.trim();
     const joint = piece?.etat === "ok" ? piece : null;
     const { discussionId, echange } = ajouter(question || "Que dit la loi sur ce document ?", pour, joint ? { document: joint.texte, fichier: joint.nom } : undefined);
@@ -144,10 +164,12 @@ export default function Chat() {
         </div>
         <label htmlFor="recit" className="visuellement-cache">Votre question</label>
         <textarea id="recit" ref={champ} value={brouillon} rows={1} maxLength={2000} autoComplete="off" spellCheck
-          placeholder={dictee.ecoute ? "Je vous écoute…" : piece?.etat === "ok" ? "Votre question ?" : "Posez votre question"}
+          placeholder={traitement ? "Transcription…" : dictee.ecoute ? "Je vous écoute…" : piece?.etat === "ok" ? "Votre question ?" : "Posez votre question"}
           onChange={(ev) => { setBrouillon(ev.target.value); ajuster(ev.target); }}
           onKeyDown={(ev) => { if (ev.key === "Enter" && !ev.shiftKey && !ev.nativeEvent.isComposing) { ev.preventDefault(); if (!occupe) envoyer(); } }} />
-        {dictee.ecoute ? (
+        {traitement ? (
+          <span className="rond" role="status" aria-label="Transcription en cours"><i className="tourne" /></span>
+        ) : dictee.ecoute ? (
           <>
             <span className="barres-voix" aria-hidden="true"><i /><i /><i /><i /></span>
             <button type="button" className="rond" onClick={dictee.annuler} aria-label="Annuler la dictée" title="Annuler"><IcFermer /></button>
@@ -202,6 +224,17 @@ export default function Chat() {
                             onRefuser={() => interroger(actifId!, e, null, {}, true)}
                             onRepondre={(q, choix) => interroger(actifId!, e, e.reponse?.situation_id ?? null, { ...e.reponses, [q]: choix })} />
                         )}
+                        {voixOk && e.reponse && !e.occupe && texteLisible(e.reponse) && (() => {
+                          const cle = `e${e.id}`;
+                          const etat = lecture.courant?.cle === cle ? lecture.courant.etat : null;
+                          return (
+                            <button type="button" className="ecouter" aria-pressed={etat === "lecture"} onClick={() => lecture.basculer(cle, texteLisible(e.reponse!))}
+                              aria-label={etat ? "Arrêter la lecture" : "Écouter la réponse à voix haute"}>
+                              {etat === "chargement" ? <i className="tourne" /> : etat === "lecture" ? <IcStop /> : <IcHautParleur />}
+                              <span>{etat === "chargement" ? "Préparation…" : etat === "lecture" ? "Arrêter" : "Écouter"}</span>
+                            </button>
+                          );
+                        })()}
                         {e.occupe && !e.reponse && <span className="attente" role="status" aria-label="Justice AI réfléchit"><i /><i /><i /></span>}
                         {e.erreur && (
                           <p className="erreur" role="alert">{e.erreur}{" "}
@@ -218,9 +251,9 @@ export default function Chat() {
           <div className="saisie-zone">{saisie}</div>
         </>
       )}
-      {dictee.erreur && <p className="mention erreur-dictee" role="alert">{dictee.erreur}</p>}
+      {(dictee.erreur || lecture.erreur) && <p className="mention erreur-dictee" role="alert">{dictee.erreur || lecture.erreur}</p>}
       <p className="mention">Justice AI peut se tromper : vérifiez les articles cités.</p>
-      {live && <Live onCouper={() => setLive(false)} />}
+      {live && <Live onCouper={() => setLive(false)} onQuestion={poserLive} />}
     </div>
   );
 }
