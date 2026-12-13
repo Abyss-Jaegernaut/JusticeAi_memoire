@@ -688,6 +688,8 @@ mark { background: rgba(255, 213, 79, .35); color: inherit; border-radius: 3px; 
 .live-main.actif::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgba(240, 176, 48, .7); transform: scale(calc(1 + var(--n) * .45)); transition: transform .07s linear; }
 .live-main.attend { background: var(--verre-fort); color: var(--texte); box-shadow: none; border: 1px solid var(--bord); }
 .live-main.attend .tourne { width: 30px; height: 30px; }
+.live-main.coupe { background: var(--verre-fort); color: var(--texte-2); box-shadow: none; border: 1px solid var(--bord); }
+.live-main.coupe::after { content: ""; position: absolute; width: 46px; height: 3px; border-radius: 2px; background: #d6453d; transform: rotate(-45deg); }
 .live-main-nom { font-size: 13.5px; font-weight: 600; color: var(--texte-2); }
 .live-lien { background: none; border: 0; color: var(--texte-3); font-size: 13px; text-decoration: underline; padding: 4px 8px; }
 .live-couper-bas { min-height: 42px; padding: 0 24px; border-radius: 999px; border: 0; font-weight: 600; font-size: 14px; color: #fff; background: #d6453d; }
